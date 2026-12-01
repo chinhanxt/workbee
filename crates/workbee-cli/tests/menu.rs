@@ -1,4 +1,4 @@
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 use std::path::PathBuf;
 
 use assert_cmd::cargo::cargo_bin_cmd;
@@ -24,7 +24,7 @@ fn menu_on_windows_points_to_explorer_and_exits_2() {
         .stderr(contains("Workbee trong Explorer"));
 }
 
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 #[test]
 fn menu_without_a_running_gui_reports_a_reason_and_exits_1() {
     let d = tempfile::tempdir().unwrap();
@@ -44,7 +44,7 @@ fn menu_without_a_running_gui_reports_a_reason_and_exits_1() {
         .stderr(contains("không khởi động được"));
 }
 
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 #[test]
 fn menu_accepts_a_newline_separated_list_when_no_positional_paths_are_given() {
     let d = tempfile::tempdir().unwrap();
@@ -66,7 +66,7 @@ fn menu_accepts_a_newline_separated_list_when_no_positional_paths_are_given() {
         .stderr(contains("không khởi động được"));
 }
 
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 #[test]
 fn menu_forwards_positional_and_newline_paths_to_the_running_server() {
     use std::sync::{Arc, Mutex};
@@ -112,7 +112,7 @@ fn menu_forwards_positional_and_newline_paths_to_the_running_server() {
 // ---- --uris: URI file: từ Dolphin (%U) ----
 
 // WHY unix: URI `file:///tmp/...` chỉ có nghĩa với đường dẫn kiểu Unix; `--uris` chỉ do trình quản lý file Linux dùng.
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 #[test]
 fn file_uris_decode_spaces_hash_plus_and_unicode_into_pathbufs() {
     let uris = [
@@ -135,7 +135,7 @@ fn file_uris_decode_spaces_hash_plus_and_unicode_into_pathbufs() {
 }
 
 // WHY unix: URI `file:///tmp/...` chỉ có nghĩa với đường dẫn kiểu Unix; `--uris` chỉ do trình quản lý file Linux dùng.
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 #[test]
 fn remote_malformed_and_non_local_uris_are_rejected_with_the_offending_uri() {
     for bad in [
@@ -155,7 +155,7 @@ fn empty_uri_list_is_rejected() {
     assert!(file_uris_to_paths(&[]).is_err());
 }
 
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 #[test]
 fn menu_uris_are_converted_before_reaching_the_running_server() {
     use std::sync::{Arc, Mutex};
@@ -198,7 +198,7 @@ fn menu_uris_are_converted_before_reaching_the_running_server() {
     server.shutdown().unwrap();
 }
 
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 #[test]
 fn menu_uris_reject_remote_schemes_and_mixing_with_other_inputs_with_exit_2() {
     let d = tempfile::tempdir().unwrap();
@@ -227,7 +227,7 @@ fn menu_uris_reject_remote_schemes_and_mixing_with_other_inputs_with_exit_2() {
     }
 }
 
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 #[test]
 fn menu_with_a_non_utf8_file_name_explains_it_instead_of_starting_the_gui() {
     use std::os::unix::ffi::OsStrExt;
@@ -359,7 +359,7 @@ fn action_request_carries_the_action_id_and_the_paths() {
     server.shutdown().unwrap();
 }
 
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 #[test]
 fn action_request_starts_the_gui_when_nothing_is_listening() {
     use std::os::unix::fs::PermissionsExt;
@@ -390,7 +390,7 @@ fn action_request_starts_the_gui_when_nothing_is_listening() {
     server.shutdown().unwrap();
 }
 
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 #[test]
 fn action_that_cannot_reach_the_gui_is_reported_with_a_desktop_notification() {
     use std::os::unix::fs::PermissionsExt;
