@@ -2,6 +2,8 @@ name: release
 on:
   push:
     tags: ['v*']
+  # WHY chạy tay: dựng và QC đủ bản cài 3 nền tảng (artifact) mà không phát hành; chỉ tag v* mới đăng Release.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -50,7 +52,8 @@ jobs:
       - id: version
         shell: pwsh
         run: |
-          $version = python scripts/ci/check_version.py $env:GITHUB_REF_NAME
+          $tag = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME } else { $null }
+          $version = if ($tag) { python scripts/ci/check_version.py $tag } else { python scripts/ci/check_version.py }
           if ($LASTEXITCODE -ne 0) { exit 1 }
           "version=$version" >> $env:GITHUB_OUTPUT
       - run: ./scripts/ci/setup-windows-deps.ps1
@@ -100,11 +103,17 @@ jobs:
       # WHY dừng sớm: tag, Cargo.toml và tauri.conf.json phải cùng một phiên bản trước khi dựng gì.
       - id: version
         run: |
-          version="$(python3 scripts/ci/check_version.py "$GITHUB_REF_NAME")"
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            version="$(python3 scripts/ci/check_version.py "$GITHUB_REF_NAME")"
+          else
+            version="$(python3 scripts/ci/check_version.py)"
+          fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
       - run: scripts/ci/setup-macos-deps.sh ${{ matrix.arch }}
       - run: npm ci && npm run build
         working-directory: crates/workbee-gui/ui
+      # WHY: GUI gọi CLI `workbee` cạnh nó (kiểm/cài tích hợp); externalBin của tauri.macos.conf.json chép vào gói.
+      - run: scripts/ci/stage-macos-cli.sh ${{ matrix.target }} release
       # WHY chạy ở crates/workbee-gui: CLI Tauri tìm tauri.conf.json ở thư mục hiện tại và tự gộp tauri.macos.conf.json.
       # WHY custom-protocol: thiếu nó thì binary nạp localhost:5173 thay vì nhúng ui/dist.
       - run: ui/node_modules/.bin/tauri build --target ${{ matrix.target }} --bundles app,dmg --features custom-protocol
@@ -112,6 +121,10 @@ jobs:
       - run: |
           app="$(ls -d target/${{ matrix.target }}/release/bundle/macos/*.app | head -n 1)"
           test -f "$app/Contents/Resources/pdfium/libpdfium.dylib"
+          test -x "$app/Contents/MacOS/workbee"
+          # WHY: bản x64 dựng chéo trên máy arm64; kiểm đúng kiến trúc để người dùng Intel không nhận nhầm bản.
+          want=$([ "${{ matrix.arch }}" = x64 ] && echo x86_64 || echo arm64)
+          for bin in "$app"/Contents/MacOS/*; do test "$(lipo -archs "$bin")" = "$want"; done
           dmg="$(ls target/${{ matrix.target }}/release/bundle/dmg/*.dmg | head -n 1)"
           mkdir -p dist
           out="dist/Workbee-${{ steps.version.outputs.version }}-macos-${{ matrix.arch }}.dmg"
@@ -141,8 +154,26 @@ jobs:
           name: smoke-windows
           path: smoke/
 
+  # WHY chặn phát hành: dmg phải mở, chạy CLI đi kèm, đọc PDF bằng PDFium đi kèm, xử lý Word và mở GUI trên macOS thật.
+  smoke-macos:
+    needs: macos
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: macos-dmg-arm64
+          path: dist
+      - run: scripts/ci/smoke-macos.sh "$(ls dist/Workbee-*-macos-arm64.dmg | head -n 1)" smoke
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: smoke-macos
+          path: smoke/
+
   publish:
-    needs: [tarball, windows, smoke-windows, macos]
+    if: github.ref_type == 'tag'
+    needs: [tarball, windows, smoke-windows, macos, smoke-macos]
     runs-on: ubuntu-latest
     permissions:
       contents: write

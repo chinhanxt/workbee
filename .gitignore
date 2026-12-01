@@ -17,3 +17,6 @@ installer/output/
 /bin-release/
 /.claude/
 __pycache__/
+
+# CLI đặt cạnh GUI trong gói macOS (scripts/ci/stage-macos-cli.sh), sinh lúc dựng.
+crates/workbee-gui/binaries/

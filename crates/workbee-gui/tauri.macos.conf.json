@@ -1,7 +1,10 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "bundle": {
-    "targets": ["app", "dmg"],
+    "targets": [
+      "app",
+      "dmg"
+    ],
     "category": "Productivity",
     "resources": {
       "../../third_party/pdfium/lib/libpdfium.dylib": "pdfium/libpdfium.dylib",
@@ -12,6 +15,9 @@
       "minimumSystemVersion": "11.0",
       "signingIdentity": "-",
       "hardenedRuntime": false
-    }
+    },
+    "externalBin": [
+      "binaries/workbee"
+    ]
   }
 }

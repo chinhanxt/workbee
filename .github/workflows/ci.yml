@@ -80,6 +80,8 @@ jobs:
       - run: scripts/ci/setup-macos-deps.sh arm64
       - run: npm ci && npm run build
         working-directory: crates/workbee-gui/ui
+      # WHY trước clippy: tauri-build đòi file externalBin (CLI cạnh GUI) của tauri.macos.conf.json tồn tại.
+      - run: scripts/ci/stage-macos-cli.sh aarch64-apple-darwin debug
       - run: cargo clippy --workspace --all-targets -- -D warnings
       # WHY không cài ffmpeg: test media tự bỏ qua khi máy không có ffmpeg, như job Linux trước bước ffmpeg gọn.
       - run: cargo test --workspace
