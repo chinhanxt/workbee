@@ -36,11 +36,11 @@
 .cmd-block code {
   flex: 1;
   min-width: 0;
-  overflow-x: auto;
   padding: 0;
   background: transparent;
   font-size: 13px;
-  white-space: nowrap;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* ---------------------------------------------------------------- Số trang: chọn vị trí trên trang */
@@ -412,7 +412,7 @@
 
 /* ---------------------------------------------------------------- Bảng dữ liệu */
 .table-scroll {
-  overflow-x: auto;
+  overflow: hidden;
   border: 1px solid var(--divider);
   border-radius: var(--radius-md);
 }
@@ -432,10 +432,10 @@
   font-size: 12px;
   font-weight: 500;
   text-align: left;
-  white-space: nowrap;
 }
 
 .data-table td {
+  overflow-wrap: anywhere;
   padding: 10px 14px;
   border-top: 1px solid var(--divider);
   vertical-align: top;

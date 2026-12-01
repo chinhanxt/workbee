@@ -134,7 +134,7 @@ function Step(props: { n: number; title: string; summary?: string; state: "activ
 function DataTable({ info }: { info: Inspect }): JSX.Element {
   return (
     <div class="data-table-wrap">
-      <table class="data-table">
+      <table class="merge-table">
         <thead>
           <tr>
             <th class="data-table__index">#</th>

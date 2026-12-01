@@ -1,6 +1,6 @@
 // Component giao diện cơ bản theo Material 3 (phong cách Google Workspace).
 import type { ComponentChildren, JSX } from "preact";
-import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useRef } from "preact/hooks";
 import { ICONS, type IconName } from "../icons";
 
 // ------------------------------------------------------------------ Icon
@@ -255,20 +255,11 @@ export function Segmented<T extends string>(props: {
   );
 }
 
-// ------------------------------------------------------------------ Tabs gạch chân có chỉ báo trượt
+// ------------------------------------------------------------------ Tabs: chip tự xuống dòng, không cuộn ngang
 
 export function Tabs<T extends string>(props: { value: T; tabs: readonly (readonly [T, string])[]; onChange: (v: T) => void }): JSX.Element {
-  const host = useRef<HTMLDivElement>(null);
-  const [indicator, setIndicator] = useState<{ left: number; width: number }>({ left: 0, width: 0 });
-  useLayoutEffect(() => {
-    const el: HTMLElement | null | undefined = host.current?.querySelector<HTMLElement>('[aria-selected="true"]');
-    if (el) {
-      setIndicator({ left: el.offsetLeft + 12, width: Math.max(el.offsetWidth - 24, 16) });
-      el.scrollIntoView({ block: "nearest", inline: "nearest" });
-    }
-  }, [props.value, props.tabs.length]);
   return (
-    <div class="tabs" role="tablist" ref={host}>
+    <div class="tabs" role="tablist">
       {props.tabs.map(([v, t]) => (
         <button
           key={v}
@@ -279,10 +270,10 @@ export function Tabs<T extends string>(props: { value: T; tabs: readonly (readon
           onPointerDown={ripple}
           onClick={() => props.onChange(v)}
         >
+          {props.value === v && <Icon name="check" />}
           {t}
         </button>
       ))}
-      <span class="tabs__indicator" style={{ left: `${indicator.left}px`, width: `${indicator.width}px` }} />
     </div>
   );
 }

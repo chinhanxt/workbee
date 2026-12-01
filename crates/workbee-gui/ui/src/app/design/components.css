@@ -320,8 +320,9 @@
 
 .switch__thumb {
   position: absolute;
-  top: 6px;
-  left: 6px;
+  /* WHY 4px: núm nằm trong viền 2px của rãnh, 2 + 4 + 6 = 12 = tâm của rãnh cao 24px. */
+  top: 4px;
+  left: 4px;
   width: 12px;
   height: 12px;
   border-radius: 50%;
@@ -414,47 +415,43 @@
   color: var(--on-secondary-container);
 }
 
-/* ---------------------------------------------------------------- Thẻ phụ (tabs gạch chân) */
+/* ---------------------------------------------------------------- Thẻ phụ: chip tự xuống dòng, luôn thấy đủ mục */
 .tabs {
-  position: relative;
   display: flex;
-  gap: 4px;
-  overflow-x: auto;
-  border-bottom: 1px solid var(--divider);
-  scrollbar-width: none;
-}
-
-.tabs::-webkit-scrollbar {
-  display: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 4px;
 }
 
 .tab {
-  position: relative;
-  flex: none;
-  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
   padding: 0 16px;
-  border: 0;
-  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-  background: transparent;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-full);
+  background: var(--surface);
   color: var(--on-surface-variant);
   font-size: 14px;
   font-weight: 500;
-  transition: color var(--dur-short) var(--ease-standard);
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-medium) var(--ease-standard),
+    border-color var(--dur-medium) var(--ease-standard),
+    color var(--dur-medium) var(--ease-standard);
+}
+
+.tab .icon {
+  width: 18px;
+  height: 18px;
+  margin-left: -6px;
 }
 
 .tab[aria-selected="true"] {
-  color: var(--primary);
-}
-
-.tabs__indicator {
-  position: absolute;
-  bottom: 0;
-  height: 3px;
-  border-radius: 3px 3px 0 0;
-  background: var(--primary);
-  transition:
-    left var(--dur-medium) var(--ease-emphasized-decel),
-    width var(--dur-medium) var(--ease-emphasized-decel);
+  border-color: transparent;
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
 }
 
 /* ---------------------------------------------------------------- Chip */

@@ -130,7 +130,8 @@
 /* ---------------------------------------------------------------- Bảng giá trị trùng */
 .xl-table-wrap {
   max-height: 320px;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   border: 1px solid var(--divider);
   border-radius: var(--radius-md);
 }

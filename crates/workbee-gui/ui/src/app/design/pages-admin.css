@@ -74,33 +74,32 @@
 }
 
 /* ---------------------------------------------------------------- Bảng xem trước dữ liệu */
-.data-table-wrap {
+.merge-table-wrap {
   max-height: 320px;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   border: 1px solid var(--divider);
   border-radius: var(--radius-md);
 }
 
-.data-table {
-  width: max-content;
-  min-width: 100%;
+.merge-table {
+  width: 100%;
+  table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
   font-size: 13px;
 }
 
-.data-table th,
-.data-table td {
-  max-width: 260px;
-  padding: 8px 14px;
-  overflow: hidden;
+.merge-table th,
+.merge-table td {
+  padding: 8px 12px;
   border-bottom: 1px solid var(--divider);
   text-align: left;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  vertical-align: top;
 }
 
-.data-table th {
+.merge-table th {
   position: sticky;
   top: 0;
   z-index: 1;
@@ -109,16 +108,16 @@
   font-weight: 500;
 }
 
-.data-table tbody tr:nth-child(even) td {
+.merge-table tbody tr:nth-child(even) td {
   background: color-mix(in srgb, var(--surface-container) 45%, var(--surface));
 }
 
-.data-table tbody tr:last-child td {
+.merge-table tbody tr:last-child td {
   border-bottom: 0;
 }
 
-.data-table td.data-table__index,
-.data-table th.data-table__index {
+.merge-table td.merge-table__index,
+.merge-table th.merge-table__index {
   width: 1%;
   color: var(--on-surface-muted);
   text-align: right;

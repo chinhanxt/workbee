@@ -12,6 +12,8 @@ pub const KHAY_WINDOW_LABEL: &str = "khay";
 pub const SETTINGS_WINDOW_LABEL: &str = "settings";
 /// Cửa sổ chính "Tiện ích văn phòng" (Word, Excel, chữ tiếng Việt, cấu hình Office). Tạo lười như Cài đặt.
 pub const OFFICE_WINDOW_LABEL: &str = "van-phong";
+/// Kích thước mặc định của cửa sổ chính (điểm ảnh logic).
+const OFFICE_LOGICAL_SIZE: (f64, f64) = (1180.0, 780.0);
 /// Popup tiến trình của việc chạy từ menu. Tạo lười ở lần hiện đầu tiên (như Cài đặt): khởi động chỉ dựng Khay.
 pub const PROGRESS_WINDOW_LABEL: &str = "tien-trinh";
 /// Kích thước popup (điểm ảnh logic).
@@ -275,11 +277,50 @@ fn office_window(app: &AppHandle) -> Result<WebviewWindow, String> {
         WebviewUrl::App("office.html".into()),
     )
     .title("Workbee — Tiện ích văn phòng")
-    .inner_size(1040.0, 720.0)
+    .inner_size(OFFICE_LOGICAL_SIZE.0, OFFICE_LOGICAL_SIZE.1)
     .min_inner_size(480.0, 520.0)
     .visible(false)
     .build()
     .map_err(|error| format!("Không tạo được cửa sổ Tiện ích văn phòng: {error}"))
+}
+
+/// Kích thước cửa sổ chính vừa vùng làm việc của màn hình (chừa lề), rồi đặt vào giữa vùng đó.
+fn fit_and_center(window: &WebviewWindow) {
+    let monitor = window
+        .current_monitor()
+        .ok()
+        .flatten()
+        .or_else(|| window.primary_monitor().ok().flatten());
+    let Some(monitor) = monitor else {
+        if let Err(error) = window.center() {
+            tracing::warn!(error = %error, "không căn giữa được cửa sổ chính: {error}");
+        }
+        return;
+    };
+    let area = monitor.work_area();
+    let scale = monitor.scale_factor();
+    let (width, height) = fit_window_size(
+        (area.size.width, area.size.height),
+        (
+            (OFFICE_LOGICAL_SIZE.0 * scale).round() as u32,
+            (OFFICE_LOGICAL_SIZE.1 * scale).round() as u32,
+        ),
+    );
+    if let Err(error) = window.set_size(tauri::PhysicalSize::new(width, height)) {
+        tracing::warn!(error = %error, "không đặt được kích thước cửa sổ chính: {error}");
+    }
+    let x = area.position.x + ((area.size.width.saturating_sub(width)) / 2) as i32;
+    let y = area.position.y + ((area.size.height.saturating_sub(height)) / 2) as i32;
+    if let Err(error) = window.set_position(PhysicalPosition::new(x, y)) {
+        tracing::warn!(error = %error, "không đặt được vị trí cửa sổ chính: {error}");
+    }
+}
+
+/// Kích thước mong muốn thu lại cho vừa 92% vùng làm việc (màn hình nhỏ không bị tràn ra ngoài).
+pub fn fit_window_size(work_area: (u32, u32), wanted: (u32, u32)) -> (u32, u32) {
+    let max_w = (f64::from(work_area.0) * 0.92) as u32;
+    let max_h = (f64::from(work_area.1) * 0.92) as u32;
+    (wanted.0.min(max_w).max(1), wanted.1.min(max_h).max(1))
 }
 
 /// Hiện cửa sổ chính Tiện ích văn phòng và đưa lên trước (cùng cách với Cài đặt).
@@ -288,9 +329,7 @@ pub fn open_office(app: &AppHandle) -> Result<(), String> {
     let window = office_window(app)?;
     let first_show = !window.is_visible().unwrap_or(false);
     if first_show {
-        if let Err(error) = window.center() {
-            tracing::warn!(error = %error, "không căn giữa được cửa sổ văn phòng: {error}");
-        }
+        fit_and_center(&window);
     }
     if let Err(error) = window.unminimize() {
         tracing::warn!(error = %error, "không bỏ thu nhỏ được cửa sổ văn phòng: {error}");
@@ -302,6 +341,10 @@ pub fn open_office(app: &AppHandle) -> Result<(), String> {
     window
         .show()
         .map_err(|error| format!("Không hiện được cửa sổ Tiện ích văn phòng: {error}"))?;
+    if first_show {
+        // WHY lần nữa sau show: trên X11/GNOME cửa sổ chưa hiện thì trình quản lý cửa sổ bỏ qua lệnh đặt vị trí.
+        fit_and_center(&window);
+    }
     if let Err(error) = window.set_focus() {
         tracing::warn!(error = %error, "không đưa được cửa sổ văn phòng lên trước: {error}");
     }
@@ -388,6 +431,12 @@ mod progress_tests {
         assert!(!should_show_progress(7, Some(&snapshot(7, false)), false));
         assert!(!should_show_progress(7, None, false));
         assert!(!should_show_progress(7, Some(&snapshot(7, true)), true));
+    }
+
+    #[test]
+    fn main_window_shrinks_to_fit_small_screens() {
+        assert_eq!(super::fit_window_size((1920, 1050), (1180, 780)), (1180, 780));
+        assert_eq!(super::fit_window_size((1280, 680), (1180, 780)), (1177, 625));
     }
 
     #[test]
