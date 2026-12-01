@@ -2,8 +2,11 @@
 import type { ComponentType, JSX } from "preact";
 import { EmptyState, PageHead } from "../components/ui";
 import { HomePage } from "./HomePage";
+import { MailMergePage } from "./MailMergePage";
+import { Nd30Page } from "./Nd30Page";
 import { pageById, type PageMeta } from "./registry";
 import { SpecPage } from "./SpecPage";
+import { TemplatesPage } from "./TemplatesPage";
 import { TextPage } from "./TextPage";
 
 export type PageComponent = ComponentType<{ meta: PageMeta }>;
@@ -13,6 +16,9 @@ export const PAGE_COMPONENTS: Record<string, PageComponent> = {
   excel: SpecPage,
   encoding: SpecPage,
   text: TextPage,
+  "mail-merge": MailMergePage,
+  nd30: Nd30Page,
+  templates: TemplatesPage,
 };
 
 function Pending({ meta }: { meta: PageMeta }): JSX.Element {

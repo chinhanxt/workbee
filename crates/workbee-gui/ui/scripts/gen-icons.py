@@ -21,7 +21,7 @@ terminal save edit event person_search group pin tag format_list_bulleted find_i
 compare_arrows track_changes label drag_handle pause replay bolt notifications open_in_full close_fullscreen
 format_color_text water_drop text_rotate_up stacks table grid_on account_tree subject short_text wrap_text
 format_align_center format_align_left format_bold format_italic article contract receipt_long assignment request_quote stylus_note
-signature approval
+signature approval healing
 """.split()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
