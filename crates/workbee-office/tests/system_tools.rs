@@ -38,7 +38,13 @@ fn installs_fonts_per_user_on_each_platform() {
     run(&win, SystemAction::InstallFonts);
     let font = win_root
         .path()
-        .join("home/AppData/Local/Microsoft/Windows/Fonts/HLHOCTRO.TTF");
+        .join("home")
+        .join("AppData")
+        .join("Local")
+        .join("Microsoft")
+        .join("Windows")
+        .join("Fonts")
+        .join("HLHOCTRO.TTF");
     assert!(font.is_file());
     assert_eq!(
         reg.get(

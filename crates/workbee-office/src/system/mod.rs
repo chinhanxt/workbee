@@ -211,9 +211,9 @@ impl<'a> Host<'a> {
             .or_else(|| env_path("HOME"))
             .or_else(|| env_path("USERPROFILE"))
             .unwrap_or_else(std::env::temp_dir);
-        let app_data = env_path("APPDATA").unwrap_or_else(|| home.join("AppData/Roaming"));
-        let local_app_data = env_path("LOCALAPPDATA").unwrap_or_else(|| home.join("AppData/Local"));
-        let xdg_data = env_path("XDG_DATA_HOME").unwrap_or_else(|| home.join(".local/share"));
+        let app_data = env_path("APPDATA").unwrap_or_else(|| join_all(&home, "AppData/Roaming"));
+        let local_app_data = env_path("LOCALAPPDATA").unwrap_or_else(|| join_all(&home, "AppData/Local"));
+        let xdg_data = env_path("XDG_DATA_HOME").unwrap_or_else(|| join_all(&home, ".local/share"));
         let xdg_config = env_path("XDG_CONFIG_HOME").unwrap_or_else(|| home.join(".config"));
         let office_markers = match os {
             Os::Windows => {
@@ -228,9 +228,9 @@ impl<'a> Host<'a> {
                             .iter()
                             .flat_map(move |v| {
                                 [
-                                    d.join("Microsoft Office/root").join(v).join("WINWORD.EXE"),
+                                    join_all(d, "Microsoft Office/root").join(v).join("WINWORD.EXE"),
                                     d.join("Microsoft Office").join(v).join("WINWORD.EXE"),
-                                    d.join("Microsoft Office/root").join(v).join("EXCEL.EXE"),
+                                    join_all(d, "Microsoft Office/root").join(v).join("EXCEL.EXE"),
                                     d.join("Microsoft Office").join(v).join("EXCEL.EXE"),
                                 ]
                             })
@@ -240,7 +240,7 @@ impl<'a> Host<'a> {
             Os::MacOs => vec![
                 PathBuf::from("/Applications/Microsoft Word.app"),
                 PathBuf::from("/Applications/Microsoft Excel.app"),
-                home.join("Applications/Microsoft Word.app"),
+                join_all(&home, "Applications/Microsoft Word.app"),
             ],
             Os::Linux => Vec::new(),
         };
@@ -263,9 +263,9 @@ impl<'a> Host<'a> {
         let home = root.join("home");
         Host {
             os,
-            app_data: home.join("AppData/Roaming"),
-            local_app_data: home.join("AppData/Local"),
-            xdg_data: home.join(".local/share"),
+            app_data: join_all(&home, "AppData/Roaming"),
+            local_app_data: join_all(&home, "AppData/Local"),
+            xdg_data: join_all(&home, ".local/share"),
             xdg_config: home.join(".config"),
             data_dir: root.join("workbee-data"),
             office_markers: vec![root.join("office-installed")],
@@ -282,8 +282,8 @@ impl<'a> Host<'a> {
     /// Thư mục add-in tự chạy của Word/Excel; Linux không có Office nên `None`.
     pub fn startup_dir(&self, app: OfficeApp) -> Option<PathBuf> {
         match (self.os, app) {
-            (Os::Windows, OfficeApp::Word) => Some(self.app_data.join("Microsoft/Word/STARTUP")),
-            (Os::Windows, OfficeApp::Excel) => Some(self.app_data.join("Microsoft/Excel/XLSTART")),
+            (Os::Windows, OfficeApp::Word) => Some(join_all(&self.app_data, "Microsoft/Word/STARTUP")),
+            (Os::Windows, OfficeApp::Excel) => Some(join_all(&self.app_data, "Microsoft/Excel/XLSTART")),
             (Os::MacOs, app) => Some(
                 self.mac_office()
                     .join("User Content/Startup")
@@ -295,13 +295,13 @@ impl<'a> Host<'a> {
 
     /// Thư mục AddIns cũ của Office trên Windows.
     pub fn legacy_addins_dir(&self) -> Option<PathBuf> {
-        (self.os == Os::Windows).then(|| self.app_data.join("Microsoft/AddIns"))
+        (self.os == Os::Windows).then(|| join_all(&self.app_data, "Microsoft/AddIns"))
     }
 
     /// Normal.dotm của Word.
     pub fn normal_template(&self) -> Option<PathBuf> {
         match self.os {
-            Os::Windows => Some(self.app_data.join("Microsoft/Templates/Normal.dotm")),
+            Os::Windows => Some(join_all(&self.app_data, "Microsoft/Templates/Normal.dotm")),
             Os::MacOs => Some(self.mac_office().join("User Content/Templates/Normal.dotm")),
             Os::Linux => None,
         }
@@ -310,16 +310,16 @@ impl<'a> Host<'a> {
     /// Thư mục font của người dùng hiện tại (không cần quyền quản trị).
     pub fn font_dir(&self) -> PathBuf {
         match self.os {
-            Os::Windows => self.local_app_data.join("Microsoft/Windows/Fonts"),
-            Os::MacOs => self.home.join("Library/Fonts"),
-            Os::Linux => self.xdg_data.join("fonts/workbee-tieu-hoc"),
+            Os::Windows => join_all(&self.local_app_data, "Microsoft/Windows/Fonts"),
+            Os::MacOs => join_all(&self.home, "Library/Fonts"),
+            Os::Linux => join_all(&self.xdg_data, "fonts/workbee-tieu-hoc"),
         }
     }
 
     /// File từ điển tự tạo tiếng Việt.
     pub fn dictionary_path(&self) -> PathBuf {
         match self.os {
-            Os::Windows => self.app_data.join("Microsoft/UProof/Vietnam.dic"),
+            Os::Windows => join_all(&self.app_data, "Microsoft/UProof/Vietnam.dic"),
             Os::MacOs => self.mac_office().join("Vietnam.dic"),
             Os::Linux => self
                 .xdg_config
@@ -530,6 +530,15 @@ fn format_timestamp(secs: u64) -> String {
         rem % 3600 / 60,
         rem % 60
     )
+}
+
+/// Ghép đường dẫn tương đối viết bằng `/` theo từng thành phần, để trên Windows ra đúng `\`
+/// (giá trị ghi vào registry phải là đường dẫn chuẩn, không lẫn hai kiểu dấu).
+pub(crate) fn join_all(base: &std::path::Path, relative: &str) -> std::path::PathBuf {
+    relative
+        .split('/')
+        .filter(|part| !part.is_empty())
+        .fold(base.to_path_buf(), |path, part| path.join(part))
 }
 
 #[cfg(test)]
