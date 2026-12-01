@@ -393,3 +393,63 @@ h3.of-card-title {
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+/* Màn hình PDF / OCR: trạng thái bộ máy, danh sách file có thứ tự. */
+.of-engine-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.of-badge {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--background);
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.of-badge.is-ok {
+  background: color-mix(in oklab, var(--primary) 12%, var(--surface));
+  color: var(--primary);
+}
+
+.of-file-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.of-file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.3rem 0.4rem 0.3rem 0.7rem;
+  border-radius: 0.5rem;
+  background: var(--background);
+}
+
+.of-file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.of-chip-x:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.btn.is-active {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+input[type="color"].of-input {
+  width: 4rem;
+  padding: 0.15rem;
+}

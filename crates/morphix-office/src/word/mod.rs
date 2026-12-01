@@ -13,6 +13,7 @@ mod sections;
 mod security;
 mod text;
 mod toc;
+pub mod watermark;
 
 use crate::error::Result;
 use crate::package::Package;
@@ -20,6 +21,7 @@ use crate::task::*;
 
 pub use pages::parse_page_list;
 pub use text::transform_text;
+pub use watermark::{add_watermark, remove_watermark, WatermarkStyle};
 
 /// Font, cỡ chữ, khổ giấy, lề, giãn dòng, cách đoạn, thụt lề.
 pub fn format(pkg: &mut Package, o: &WordFormatOptions) -> Result<Outcome> {
