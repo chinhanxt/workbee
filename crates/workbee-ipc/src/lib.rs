@@ -435,7 +435,12 @@ fn read_request_line(stream: Stream, deadline: Instant) -> io::Result<Vec<u8>> {
             })?;
         // WHY: đặt lại timeout từng lần đọc bằng thời gian còn lại biến nó thành hạn chót tổng.
         #[cfg(unix)]
-        reader.get_ref().set_recv_timeout(Some(remaining))?;
+        if reader.get_ref().set_recv_timeout(Some(remaining)).is_err() {
+            // WHY: macOS trả EINVAL khi đặt SO_RCVTIMEO lên socket mà phía gửi đã đóng (client ghi một dòng
+            // rồi đóng ngay), dù dữ liệu vẫn nằm trong bộ đệm. Khi đó đọc kiểu không chặn và tự canh hạn chót
+            // bằng vòng WouldBlock bên dưới, thay vì bỏ yêu cầu hợp lệ.
+            reader.get_ref().set_nonblocking(true)?;
+        }
         // WHY: lần đọc bị ngắt được thử lại như `read_line`, để tín hiệu không làm rơi yêu cầu hợp lệ.
         let chunk = match reader.fill_buf() {
             Ok(chunk) => chunk,
