@@ -73,3 +73,30 @@ describe("settings", () => {
     expect(() => integrationRows({})).toThrow();
   });
 });
+
+import { suggestColumn as pickColumn } from "../src/app/lib/excel";
+
+describe("suggestColumn", () => {
+  const sheet = {
+    name: "DS",
+    state: "visible",
+    hidden: false,
+    rows: 4,
+    columns: [
+      { letter: "A", header: "STT", sample: [] },
+      { letter: "B", header: "Họ và tên", sample: [] },
+      { letter: "C", header: "Số tiền", sample: [] },
+      { letter: "D", header: "Ngày sinh", sample: [] },
+      { letter: "E", header: "SĐT", sample: [] },
+      { letter: "F", header: "Số CCCD", sample: [] },
+    ],
+  };
+  it("chọn đúng cột theo việc", () => {
+    expect(pickColumn(sheet as never, "split_name")).toBe("B");
+    expect(pickColumn(sheet as never, "number_words")).toBe("C");
+    expect(pickColumn(sheet as never, "age")).toBe("D");
+    expect(pickColumn(sheet as never, "phone")).toBe("E");
+    expect(pickColumn(sheet as never, "duplicates")).toBe("F");
+    expect(pickColumn(sheet as never, "join")).toBe("A");
+  });
+});

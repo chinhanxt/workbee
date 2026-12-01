@@ -12,6 +12,7 @@ import {
   columnArgs,
   EXCEL_EXT,
   firstNamedColumn,
+  suggestColumn,
   humanSize,
   OFFICE_EXT,
   savedPercent,
@@ -86,7 +87,7 @@ async function inspect(path: string): Promise<void> {
     const keep: SheetSummary | undefined = result.sheets.find((s) => s.name === col.sheet.value);
     const chosen: SheetSummary | undefined = keep ?? result.sheets.find((s) => !s.hidden) ?? result.sheets[0];
     col.sheet.value = chosen?.name ?? "";
-    if (!chosen?.columns.some((c) => c.letter === col.column.value)) col.column.value = firstNamedColumn(chosen);
+    if (!chosen?.columns.some((c) => c.letter === col.column.value) || keep === undefined) col.column.value = suggestColumn(chosen, col.op.value);
     col.joinColumns.value = col.joinColumns.value.filter((l) => chosen?.columns.some((c) => c.letter === l));
   } catch (error: unknown) {
     col.sheets.value = null;
@@ -283,7 +284,7 @@ function ColumnsTab(): JSX.Element {
                   onPointerDown={ripple}
                   onClick={() => {
                     col.sheet.value = s.name;
-                    col.column.value = firstNamedColumn(s);
+                    col.column.value = suggestColumn(s, col.op.value);
                     col.joinColumns.value = [];
                   }}
                 >
@@ -324,6 +325,7 @@ function ColumnsTab(): JSX.Element {
                 onPointerDown={ripple}
                 onClick={() => {
                   col.op.value = o.id;
+                  col.column.value = suggestColumn(col.sheets.value?.find((x) => x.name === col.sheet.value), o.id);
                   col.header.value = "";
                 }}
               >

@@ -1,5 +1,6 @@
 // Gọi lõi Rust qua Tauri và các kiểu dữ liệu dùng chung.
 import { invoke } from "@tauri-apps/api/core";
+import { documentDir, join } from "@tauri-apps/api/path";
 import { open, save } from "@tauri-apps/plugin-dialog";
 
 export interface FileReport {
@@ -42,8 +43,17 @@ export async function pickFolder(): Promise<string | null> {
   return typeof picked === "string" ? picked : null;
 }
 
+/** Hộp Lưu. Tên trơn (không kèm thư mục) thì mở sẵn ở thư mục Tài liệu thay vì thư mục chạy app. */
 export async function pickSave(defaultPath: string, extensions: readonly string[], name: string = "Tài liệu"): Promise<string | null> {
-  return save({ defaultPath, filters: [{ name, extensions: [...extensions] }] });
+  let start: string = defaultPath;
+  if (!/[\\/]/.test(defaultPath)) {
+    try {
+      start = await join(await documentDir(), defaultPath);
+    } catch {
+      start = defaultPath;
+    }
+  }
+  return save({ defaultPath: start, filters: [{ name, extensions: [...extensions] }] });
 }
 
 export function baseName(path: string): string {

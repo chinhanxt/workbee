@@ -90,6 +90,27 @@ export function savedPercent(before: number, after: number): number {
   return Math.round(((before - after) / before) * 100);
 }
 
+/** Từ khoá tiêu đề cột hợp với từng việc (so không dấu), để chọn sẵn đúng cột. */
+const COLUMN_HINTS: Record<string, RegExp> = {
+  split_name: /ho\s*(va)?\s*ten|^ten\b|ho ten|name/,
+  proper_name: /ho\s*(va)?\s*ten|^ten\b|ho ten|name/,
+  phone: /sdt|so dien thoai|dien thoai|di dong|phone|mobile/,
+  number_words: /so tien|thanh tien|tien|luong|tong|amount/,
+  age: /ngay sinh|nam sinh|ngay vao|ngay|date/,
+  duplicates: /cccd|cmnd|dinh danh|ma\b|ma so|so hieu|id\b/,
+};
+
+function foldVi(text: string): string {
+  return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().trim();
+}
+
+/** Cột nên chọn sẵn cho việc `op`: tiêu đề khớp từ khoá của việc, không có thì cột đầu tiên có tiêu đề. */
+export function suggestColumn(sheet: SheetSummary | undefined, op: string): string {
+  const hint: RegExp | undefined = COLUMN_HINTS[op];
+  const match = hint ? sheet?.columns.find((c) => hint.test(foldVi(c.header))) : undefined;
+  return match?.letter ?? firstNamedColumn(sheet);
+}
+
 /** Cột đầu tiên có tiêu đề, để chọn sẵn. */
 export function firstNamedColumn(sheet: SheetSummary | undefined): string {
   return sheet?.columns.find((c) => c.header !== "")?.letter ?? sheet?.columns[0]?.letter ?? "A";

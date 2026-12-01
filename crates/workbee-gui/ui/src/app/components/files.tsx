@@ -60,6 +60,26 @@ export function FileIcon({ path, isDir = false }: { path: string; isDir?: boolea
   );
 }
 
+/** Mô tả loại tệp cho người dùng: "Word, Excel hoặc PDF" thay vì danh sách đuôi tệp. */
+export function describeExtensions(extensions: readonly string[]): string {
+  const names: string[] = [];
+  const add = (name: string): void => {
+    if (!names.includes(name)) names.push(name);
+  };
+  for (const ext of extensions) {
+    const kind: Kind = kindOf(`x.${ext}`);
+    if (kind === "word") add(ext === "odt" || ext === "rtf" ? "văn bản" : "Word");
+    else if (kind === "excel") add(ext === "csv" ? "CSV" : "Excel");
+    else if (kind === "pdf") add("PDF");
+    else if (kind === "slides") add("PowerPoint");
+    else if (kind === "image") add("ảnh");
+    else if (kind === "text") add(ext === "md" ? "Markdown" : "TXT");
+    else add(`.${ext}`);
+  }
+  if (names.length <= 1) return names[0] ?? "tệp";
+  return `${names.slice(0, -1).join(", ")} hoặc ${names[names.length - 1]}`;
+}
+
 // ------------------------------------------------------------------ Danh sách file theo trang
 
 export interface PickedFile {
@@ -144,7 +164,7 @@ export function FilePicker(props: {
         </div>
         <div class="stack stack--sm" style={{ alignItems: "center" }}>
           <p class="t-title">{props.title ?? "Kéo thả tệp vào đây"}</p>
-          <p class="t-body muted">{props.hint ?? `Hỗ trợ ${props.extensions.map((e) => `.${e}`).join(", ")}`}</p>
+          <p class="t-body muted">{props.hint ?? `Tệp ${describeExtensions(props.extensions)}`}</p>
         </div>
         {buttons}
       </div>
@@ -203,7 +223,7 @@ export function SingleFile(props: { label: string; value: string | null; extensi
         <button type="button" class="dropzone dropzone--compact interactive" style={{ cursor: "pointer" }} onClick={pick}>
           <span class="row t-body muted">
             <Icon name={props.folder ? "folder_open" : "upload_file"} />
-            {props.folder ? "Chọn thư mục" : `Chọn tệp (${props.extensions.map((e) => `.${e}`).join(", ")})`}
+            {props.folder ? "Chọn thư mục" : `Chọn tệp ${describeExtensions(props.extensions)}`}
           </span>
         </button>
       ) : (

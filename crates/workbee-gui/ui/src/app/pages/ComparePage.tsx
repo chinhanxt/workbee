@@ -3,6 +3,7 @@ import "../design/pages-docs.css";
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { signal } from "@preact/signals";
+import { ActionBar } from "../components/feedback";
 import { filesOf, FilePicker, SingleFile, useDrop } from "../components/files";
 import { Button, EmptyState, IconButton, Notice, PageHead, Panel, Segmented, Skeleton, Switch, Tabs, TextInput } from "../components/ui";
 import { baseName, errorText, extensionOf, pickSave, reveal, tool } from "../lib/ipc";
@@ -238,6 +239,12 @@ function CompareTab(): JSX.Element {
       setBusy(false);
     }
   };
+  // Đủ hai bản (hoặc đổi tuỳ chọn) thì so sánh ngay, không bắt bấm thêm.
+  useEffect(() => {
+    if (fileA.value === null || fileB.value === null) return;
+    const timer: number = window.setTimeout(() => void run(), 250);
+    return () => window.clearTimeout(timer);
+  }, [fileA.value, fileB.value, o.granularity, o.ignoreCase, o.ignoreSpace]);
   const pick = (setter: (p: string | null) => void) => (path: string | null) => {
     setter(path);
     result.value = null;
@@ -282,14 +289,6 @@ function CompareTab(): JSX.Element {
             <Switch label="Không phân biệt chữ hoa, thường" checked={o.ignoreCase} onChange={(v) => (options.value = { ...o, ignoreCase: v })} />
             <Switch label="Bỏ qua khác biệt khoảng trắng" checked={o.ignoreSpace} onChange={(v) => (options.value = { ...o, ignoreSpace: v })} />
           </div>
-          <div class="row">
-            <Button variant="filled" icon="difference" disabled={!ready} onClick={() => void run()}>
-              So sánh
-            </Button>
-            <Button variant="outlined" icon="track_changes" disabled={!ready} onClick={() => void exportDoc()}>
-              Xuất bản so sánh (Track Changes)
-            </Button>
-          </div>
           <p class="t-body-sm muted">Bản so sánh là tệp Word theo bản B, đánh dấu chèn/xoá bằng Theo dõi thay đổi thật. Phần thân văn bản được đánh dấu; đầu/chân trang chỉ hiện trong kết quả xem ở đây.</p>
         </div>
       </Panel>
@@ -304,6 +303,14 @@ function CompareTab(): JSX.Element {
         </Panel>
       )}
       {result.value !== null && <CompareResult reply={result.value} />}
+      <ActionBar owner="compare" note={fileA.value === null || fileB.value === null ? "Chọn đủ bản A và bản B — so sánh chạy ngay khi đủ." : null}>
+        <Button variant="outlined" icon="track_changes" disabled={!ready} onClick={() => void exportDoc()}>
+          Xuất bản so sánh (Track Changes)
+        </Button>
+        <Button variant="filled" icon="difference" disabled={!ready} onClick={() => void run()}>
+          So sánh lại
+        </Button>
+      </ActionBar>
     </>
   );
 }
