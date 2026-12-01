@@ -7,7 +7,9 @@
 pub mod admin;
 pub mod error;
 pub mod excel;
+pub mod excel_tools;
 pub mod macros;
+pub mod media_compress;
 pub mod output;
 pub mod package;
 pub mod pdf;

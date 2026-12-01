@@ -33,6 +33,7 @@ pub fn run_tool(
     ctx: &mut ToolContext<'_>,
 ) -> Result<serde_json::Value> {
     use crate::admin::{mail_merge, nd30_check, templates};
+    use crate::excel_tools::{columns, combine, inspect};
     use crate::pdf;
     match name {
         // Văn bản hành chính
@@ -55,6 +56,15 @@ pub fn run_tool(
         "watermark_remove" => pdf::watermark::remove(args(name, value)?, ctx).and_then(reply),
         "ocr_status" => reply(pdf::ocr::status()),
         "ocr_run" => pdf::ocr::run(args(name, value)?, ctx).and_then(reply),
+        // Excel nâng cao: theo cột, gộp/tách, hiện sheet ẩn.
+        "xl_inspect" => inspect::inspect(args(name, value)?).and_then(reply),
+        "xl_column" => columns::run(args(name, value)?).and_then(reply),
+        "xl_stack" => combine::stack(args(name, value)?, ctx).and_then(reply),
+        "xl_combine_sheets" => combine::combine_sheets(args(name, value)?, ctx).and_then(reply),
+        "xl_split_sheets" => combine::split_sheets(args(name, value)?, ctx).and_then(reply),
+        "xl_unhide" => combine::unhide(args(name, value)?, ctx).and_then(reply),
+        // Nén ảnh trong Word/Excel/PowerPoint.
+        "media_compress" => crate::media_compress::run(args(name, value)?, ctx).and_then(reply),
         _ => Err(OfficeError::Invalid(format!("Không có công cụ {name}."))),
     }
 }
