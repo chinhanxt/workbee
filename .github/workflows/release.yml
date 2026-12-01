@@ -1,0 +1,173 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  tarball:
+    needs: test
+    runs-on: ubuntu-latest
+    # WHY Ubuntu 22.04: glibc 2.35 là mức tối thiểu bản cài bằng lệnh curl hứa hỗ trợ.
+    container: ubuntu:22.04
+    steps:
+      - run: apt-get update && apt-get install -y --no-install-recommends git ca-certificates curl
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        with:
+          toolchain: stable
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+      - run: scripts/ci/setup-build-deps.sh
+      - run: npm ci
+        working-directory: crates/morphix-gui/ui
+      # WHY /tmp/dist: trong container, runner.temp trỏ đường dẫn máy chủ; build-tarball.sh cấm đầu ra trong repo.
+      - run: scripts/build-tarball.sh /tmp/dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: tarball
+          path: /tmp/dist/morphix-x86_64-linux.tar.gz*
+          if-no-files-found: error
+
+  windows:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        with:
+          toolchain: stable
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+      # WHY dừng sớm: tag, Cargo.toml và tauri.conf.json phải cùng một phiên bản trước khi dựng gì.
+      - id: version
+        shell: pwsh
+        run: |
+          $version = python scripts/ci/check_version.py $env:GITHUB_REF_NAME
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          "version=$version" >> $env:GITHUB_OUTPUT
+      - run: ./scripts/ci/setup-windows-deps.ps1
+        shell: pwsh
+      - run: npm ci && npm run build
+        working-directory: crates/morphix-gui/ui
+      # WHY custom-protocol: thiếu nó thì binary nạp localhost:5173 thay vì nhúng ui/dist.
+      - run: cargo build --locked --release -p morphix-cli -p morphix-gui -p morphix-shell --features morphix-gui/custom-protocol
+      # WHY: như bản Linux, thiếu custom-protocol thì binary nạp localhost:5173 và cửa sổ báo lỗi kết nối.
+      - run: ./scripts/ci/check-gui-embeds-ui.ps1 -Binary target/release/morphix-gui.exe
+        shell: pwsh
+      - run: ./scripts/ci/package-windows.ps1 -Version "${{ steps.version.outputs.version }}" -OutDir dist
+        shell: pwsh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: windows-setup
+          path: dist/MorphixSetup.exe*
+          if-no-files-found: error
+      # WHY chỉ là artifact của workflow: gói này tải tay lên Partner Center, không phát hành trên GitHub.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: store-msix
+          path: dist/Morphix-*.msix
+          if-no-files-found: error
+
+  # WHY hai kiến trúc riêng: PDFium chỉ có bản arm64 và x64 tách rời, và mỗi .app chỉ mang đúng một libpdfium.dylib.
+  macos:
+    needs: test
+    runs-on: macos-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - target: aarch64-apple-darwin
+            arch: arm64
+          - target: x86_64-apple-darwin
+            arch: x64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        with:
+          toolchain: stable
+          targets: ${{ matrix.target }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+      # WHY dừng sớm: tag, Cargo.toml và tauri.conf.json phải cùng một phiên bản trước khi dựng gì.
+      - id: version
+        run: |
+          version="$(python3 scripts/ci/check_version.py "$GITHUB_REF_NAME")"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - run: scripts/ci/setup-macos-deps.sh ${{ matrix.arch }}
+      - run: npm ci && npm run build
+        working-directory: crates/morphix-gui/ui
+      # WHY chạy ở crates/morphix-gui: CLI Tauri tìm tauri.conf.json ở thư mục hiện tại và tự gộp tauri.macos.conf.json.
+      # WHY custom-protocol: thiếu nó thì binary nạp localhost:5173 thay vì nhúng ui/dist.
+      - run: ui/node_modules/.bin/tauri build --target ${{ matrix.target }} --bundles app,dmg --features custom-protocol
+        working-directory: crates/morphix-gui
+      - run: |
+          app="$(ls -d target/${{ matrix.target }}/release/bundle/macos/*.app | head -n 1)"
+          test -f "$app/Contents/Resources/pdfium/libpdfium.dylib"
+          dmg="$(ls target/${{ matrix.target }}/release/bundle/dmg/*.dmg | head -n 1)"
+          mkdir -p dist
+          out="dist/Morphix-${{ steps.version.outputs.version }}-macos-${{ matrix.arch }}.dmg"
+          cp "$dmg" "$out"
+          (cd dist && shasum -a 256 "$(basename "$out")" > "$(basename "$out").sha256")
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: macos-dmg-${{ matrix.arch }}
+          path: dist/Morphix-*.dmg*
+          if-no-files-found: error
+
+  # WHY chặn phát hành: exe phải cài, chạy, mở GUI, nhận việc từ menu và gỡ sạch trên Windows thật trước khi người dùng tải.
+  smoke-windows:
+    needs: windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: windows-setup
+          path: dist
+      - shell: pwsh
+        run: ./scripts/ci/smoke-windows-installer.ps1 -Setup dist/MorphixSetup.exe -Out smoke
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: smoke-windows
+          path: smoke/
+
+  publish:
+    needs: [tarball, windows, smoke-windows, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: tarball
+          path: dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: windows-setup
+          path: dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: macos-dmg-arm64
+          path: dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: macos-dmg-x64
+          path: dist
+      # WHY kiểm trước: thiếu exe hay dmg thì Release vẫn phát hành được nhưng trang tải về sẽ 404.
+      - run: |
+          test -f dist/MorphixSetup.exe && test -f dist/MorphixSetup.exe.sha256
+          ls dist/Morphix-*-macos-arm64.dmg dist/Morphix-*-macos-x64.dmg
+      - run: gh release create "$GITHUB_REF_NAME" dist/* scripts/install.sh --title "Morphix $GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

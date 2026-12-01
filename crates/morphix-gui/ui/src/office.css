@@ -1,0 +1,395 @@
+/* Cửa sổ Tiện ích văn phòng: thanh bên trái + vùng làm việc cuộn được. Dùng token của styles.css. */
+.of-shell {
+  display: grid;
+  grid-template-columns: 13.5rem 1fr;
+  height: 100vh;
+  font-size: 0.875rem;
+}
+
+.of-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 0.75rem;
+  background: var(--surface);
+  border-right: 1px solid var(--border-strong);
+}
+
+.of-brand {
+  display: flex;
+  flex-direction: column;
+  padding: 0 0.5rem 0.9rem;
+}
+
+.of-brand strong {
+  color: var(--primary);
+  font-size: 1.15rem;
+}
+
+.of-brand span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.of-nav {
+  height: 2.4rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.of-nav:hover {
+  background: var(--item-hover);
+}
+
+.of-nav[aria-current="true"] {
+  background: color-mix(in oklab, var(--primary) 12%, var(--surface));
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.of-side-foot {
+  margin-top: auto;
+  padding: 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.of-main {
+  overflow-y: auto;
+  padding: 1rem 1.25rem 2rem;
+}
+
+.of-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-width: 62rem;
+}
+
+.of-tabs {
+  flex-wrap: wrap;
+}
+
+.of-card,
+.of-targets,
+.of-results {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.of-card-title {
+  margin: 0 0 0.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+h3.of-card-title {
+  font-size: 0.95rem;
+}
+
+.of-card-desc {
+  margin: 0 0 0.8rem;
+  color: var(--muted);
+}
+
+.of-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.75rem 1rem;
+}
+
+.of-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.of-field-margins,
+.of-field-check {
+  grid-column: 1 / -1;
+}
+
+.of-label {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.of-input {
+  height: 2.2rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.55rem;
+  background: var(--surface);
+  color: var(--foreground);
+  font: inherit;
+}
+
+.of-input:focus,
+.of-textarea:focus {
+  outline: 2px solid color-mix(in oklab, var(--primary) 45%, transparent);
+  outline-offset: 0;
+}
+
+.of-number {
+  width: 6rem;
+}
+
+.of-inline,
+.of-row-gap,
+.of-margins {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.of-margin {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.of-margin .of-number {
+  width: 4.5rem;
+}
+
+.of-unit,
+.of-hint,
+.of-empty {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.of-hint,
+.of-empty {
+  margin: 0;
+}
+
+.of-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+}
+
+.of-check input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--primary);
+}
+
+.of-note {
+  margin: 0.8rem 0 0;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.55rem;
+  background: var(--background);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.of-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.of-small {
+  min-height: 2rem;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+.of-danger {
+  color: var(--danger);
+}
+
+.of-progress {
+  margin-top: 0.8rem;
+}
+
+.of-targets-head,
+.of-results-head,
+.of-output {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.of-output {
+  justify-content: flex-start;
+  margin-top: 0.7rem;
+}
+
+.of-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.of-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: 22rem;
+  padding: 0.2rem 0.3rem 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--background);
+}
+
+.of-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.of-chip.is-muted {
+  opacity: 0.5;
+}
+
+.of-chip-x {
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.of-chip-x:hover {
+  background: var(--secondary);
+}
+
+.of-result-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.of-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.5rem;
+  background: var(--background);
+}
+
+.of-result.is-failed .of-result-msg {
+  color: var(--error-strong);
+}
+
+.of-result-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.of-result-name {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.of-result-msg {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.of-banner-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--primary) 10%, var(--surface));
+  color: var(--primary);
+}
+
+.banner-error {
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.of-text-panes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.of-textarea {
+  min-height: 14rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--foreground);
+  font: inherit;
+  resize: vertical;
+}
+
+.of-tool-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.of-tool-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.of-sys-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 0.85rem;
+}
+
+.of-sys-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.of-sys-card .of-actions {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.of-wide,
+.of-sys-card:has(.of-grid) {
+  grid-column: 1 / -1;
+}
+
+.of-results:empty {
+  display: none;
+}
+
+.of-main .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

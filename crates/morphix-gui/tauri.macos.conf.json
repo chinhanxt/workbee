@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "targets": ["app", "dmg"],
+    "category": "Productivity",
+    "resources": {
+      "../../third_party/pdfium/lib/libpdfium.dylib": "pdfium/libpdfium.dylib",
+      "../../third_party/pdfium/LICENSE": "pdfium/LICENSE",
+      "../../third_party/pdfium/licenses": "pdfium/licenses"
+    },
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "signingIdentity": "-",
+      "hardenedRuntime": false
+    }
+  }
+}

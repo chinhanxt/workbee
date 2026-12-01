@@ -1,0 +1,6 @@
+# Phụ thuộc nhị phân của bản macOS, tải lúc dựng bởi scripts/ci/setup-macos-deps.sh (không commit file tải về).
+# PDFium: cùng bản chromium/7881 với bản Linux và Windows, mỗi kiến trúc một gói.
+PDFIUM_ARM64_URL=https://github.com/bblanchon/pdfium-binaries/releases/download/chromium%2F7881/pdfium-mac-arm64.tgz
+PDFIUM_ARM64_SHA256=52e94ca5aa8847934330daf3f8150c190682c5ca93831468794f8b90d4392e40
+PDFIUM_X64_URL=https://github.com/bblanchon/pdfium-binaries/releases/download/chromium%2F7881/pdfium-mac-x64.tgz
+PDFIUM_X64_SHA256=6dedf83990e0e3d6b7c93c9e7589c5a126b0ae14b7464d76120cff7a26afb18b
