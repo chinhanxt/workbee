@@ -410,6 +410,41 @@ h3.of-card-title {
 }
 
 .of-badge.is-ok {
+/* Văn bản hành chính: bảng xem trước trộn thư, chip trường, mức lỗi NĐ30, lưới mẫu văn bản. */
+.of-table-wrap {
+  max-height: 16rem;
+  overflow: auto;
+  margin: 0.6rem 0 0.3rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.55rem;
+}
+
+.of-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.of-table th,
+.of-table td {
+  padding: 0.3rem 0.55rem;
+  border-bottom: 1px solid var(--border-strong);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.of-table th {
+  position: sticky;
+  top: 0;
+  background: var(--background);
+  font-weight: 600;
+}
+
+.of-muted {
+  color: var(--muted);
+}
+
+.of-chip-ok {
   background: color-mix(in oklab, var(--primary) 12%, var(--surface));
   color: var(--primary);
 }
@@ -452,4 +487,70 @@ h3.of-card-title {
 input[type="color"].of-input {
   width: 4rem;
   padding: 0.15rem;
+.of-chip-bad {
+  background: var(--error-bg);
+  color: var(--error-strong);
+}
+
+.of-warn {
+  color: var(--error-strong);
+}
+
+.of-ok {
+  margin: 0.3rem 0 0;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.of-level {
+  display: inline-block;
+  margin-right: 0.2rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.of-level-error {
+  background: var(--error-bg);
+  color: var(--error-strong);
+}
+
+.of-level-warn {
+  background: #fff4e5;
+  color: #b45309;
+}
+
+.of-level-hint {
+  background: var(--secondary);
+  color: var(--muted);
+}
+
+.of-template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0.5rem;
+}
+
+.of-template-card {
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--foreground);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.of-template-card:hover {
+  background: var(--item-hover);
+}
+
+.of-template-card[aria-selected="true"] {
+  border-color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 10%, var(--surface));
+  color: var(--primary);
+  font-weight: 600;
 }

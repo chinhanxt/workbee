@@ -32,8 +32,18 @@ pub fn run_tool(
     value: serde_json::Value,
     ctx: &mut ToolContext<'_>,
 ) -> Result<serde_json::Value> {
+    use crate::admin::{mail_merge, nd30_check, templates};
     use crate::pdf;
     match name {
+        // Văn bản hành chính
+        "merge_inspect" => mail_merge::inspect(args(name, value)?).and_then(reply),
+        "merge_fields" => mail_merge::fields(args(name, value)?).and_then(reply),
+        "merge_run" => mail_merge::run(args(name, value)?, ctx).and_then(reply),
+        "nd30_check" => nd30_check::check(args(name, value)?).and_then(reply),
+        "nd30_fix" => nd30_check::fix(args(name, value)?, ctx).and_then(reply),
+        "template_list" => reply(templates::list()),
+        "template_create" => templates::create(args(name, value)?).and_then(reply),
+        // PDF, chữ chìm, OCR
         "pdf_engines" => reply(pdf::engine::detect().status()),
         "pdf_convert" => pdf::convert::convert(args(name, value)?, ctx).and_then(reply),
         "pdf_merge" => pdf::ops::merge(args(name, value)?, ctx).and_then(reply),
