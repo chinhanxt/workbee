@@ -292,8 +292,24 @@ pub fn quit(app: AppHandle) -> Result<(), String> {
     Ok(())
 }
 
+/// Thời gian tối đa cho thoát êm; quá hạn thì tự kết thúc tiến trình.
+const QUIT_DEADLINE: std::time::Duration = std::time::Duration::from_secs(5);
+
 /// Đường thoát duy nhất: `RunEvent::Exit` trong `lib.rs` mới dừng dịch vụ, nên nút Thoát và khay cùng đi qua đây.
 pub fn request_quit(app: &AppHandle) {
+    // WHY chốt an toàn: trên Windows từng gặp app nhận lệnh thoát mà không tắt (bộ gỡ phải taskkill, lần
+    // mở sau không giành được kênh IPC). Việc đang chạy đã được huỷ ở `RunEvent::Exit`; quá hạn thì kết thúc
+    // hẳn tiến trình để người dùng không bị kẹt một bản Workbee chạy ngầm.
+    let spawned = std::thread::Builder::new()
+        .name("workbee-quit-deadline".into())
+        .spawn(|| {
+            std::thread::sleep(QUIT_DEADLINE);
+            tracing::error!(deadline = ?QUIT_DEADLINE, "thoát êm quá hạn, kết thúc tiến trình");
+            std::process::exit(0);
+        });
+    if let Err(error) = spawned {
+        tracing::error!(%error, "không tạo được luồng canh hạn thoát");
+    }
     app.exit(0);
 }
 

@@ -217,9 +217,11 @@ fn shutdown_services(app: &AppHandle) {
     let state = app.state::<AppState>();
     // WHY first: đặt cờ trước mọi join để callback IPC đang chạy không gọi cửa sổ nữa.
     state.exiting.store(true, Ordering::SeqCst);
+    tracing::info!("đang thoát: dừng việc đang chạy");
     if let Err(reason) = state.jobs.shutdown() {
         tracing::error!(%reason, "luồng việc bị panic khi thoát");
     }
+    tracing::info!("đang thoát: dừng kênh IPC");
     // WHY take: `IpcServer::shutdown` nhận quyền sở hữu, và khoá không được giữ trong lúc join.
     let server = lock_ipc_server(&state).take();
     if let Some(server) = server {
@@ -385,8 +387,13 @@ pub fn run(startup: StartupRequest) -> Result<(), String> {
         .build(tauri::generate_context!())
         .expect("error while building workbee application")
         .run(|app, event| {
-            if let RunEvent::Exit = event {
-                shutdown_services(app);
+            match event {
+                RunEvent::ExitRequested { code, .. } => tracing::info!(?code, "đã nhận yêu cầu thoát của vòng sự kiện"),
+                RunEvent::Exit => {
+                    shutdown_services(app);
+                    tracing::info!("đã dừng dịch vụ, thoát");
+                }
+                _ => {}
             }
         });
     Ok(())
