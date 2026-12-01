@@ -40,6 +40,16 @@ pub fn run(
     progress: &mut dyn FnMut(usize, usize),
     cancelled: &dyn Fn() -> bool,
 ) -> Result<Vec<FileReport>> {
+    run_streaming(request, progress, &mut |_| {}, cancelled)
+}
+
+/// Như `run`, thêm `item` nhận kết quả từng file ngay khi xong để giao diện hiện dần.
+pub fn run_streaming(
+    request: &OfficeRequest,
+    progress: &mut dyn FnMut(usize, usize),
+    item: &mut dyn FnMut(&FileReport),
+    cancelled: &dyn Fn() -> bool,
+) -> Result<Vec<FileReport>> {
     let files = expand_targets(request.task.family(), &request.targets)?;
     if files.is_empty() {
         return Err(OfficeError::Invalid(
@@ -83,6 +93,7 @@ pub fn run(
             },
         };
         tracing::info!(file = %file.display(), ok = report.ok, message = %report.message, "office task");
+        item(&report);
         reports.push(report);
     }
     progress(reports.len(), total);

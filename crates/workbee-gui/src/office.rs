@@ -11,6 +11,8 @@ use tauri::{AppHandle, Emitter};
 
 /// Sự kiện tiến trình gửi về cửa sổ văn phòng.
 pub const OFFICE_PROGRESS_EVENT: &str = "office-progress";
+/// Kết quả từng file, gửi ngay khi file đó xong (giao diện hiện dần).
+pub const OFFICE_ITEM_EVENT: &str = "office-item";
 
 /// WHY static: cửa sổ văn phòng chỉ chạy một việc một lúc; cờ huỷ và cờ đang chạy không cần gắn với
 /// `AppState` của việc chuyển đổi (hai hàng đợi độc lập).
@@ -67,7 +69,13 @@ pub async fn office_run(request: serde_json::Value, app: AppHandle) -> Result<Ve
                 tracing::warn!(%error, "không gửi được tiến trình văn phòng");
             }
         };
-        workbee_office::run(&request, &mut progress, &|| CANCEL.load(Ordering::SeqCst))
+        let item_app = app.clone();
+        let mut item = move |report: &FileReport| {
+            if let Err(error) = item_app.emit(OFFICE_ITEM_EVENT, report) {
+                tracing::warn!(%error, "không gửi được kết quả từng file");
+            }
+        };
+        workbee_office::run_streaming(&request, &mut progress, &mut item, &|| CANCEL.load(Ordering::SeqCst))
             .map_err(|error| error.to_string())
     })
     .await
@@ -86,7 +94,14 @@ pub async fn office_tool(name: String, args: serde_json::Value, app: AppHandle) 
             }
         };
         let cancelled = || CANCEL.load(Ordering::SeqCst);
+        let item_app = app.clone();
+        let mut item = move |report: &FileReport| {
+            if let Err(error) = item_app.emit(OFFICE_ITEM_EVENT, report) {
+                tracing::warn!(%error, "không gửi được kết quả từng file");
+            }
+        };
         let mut ctx = workbee_office::tools::ToolContext {
+            item: Some(&mut item),
             progress: &mut progress,
             cancelled: &cancelled,
         };

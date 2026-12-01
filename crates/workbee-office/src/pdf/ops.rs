@@ -45,7 +45,9 @@ pub fn for_each(
             break;
         }
         (ctx.progress)(index, total);
-        reports.push(job(path).unwrap_or_else(|error| failed(path, error)));
+        let report = job(path).unwrap_or_else(|error| failed(path, error));
+        ctx.emit(&report);
+        reports.push(report);
     }
     (ctx.progress)(reports.len(), total);
     reports
@@ -652,6 +654,7 @@ mod tests {
         let mut progress = |_: usize, _: usize| {};
         let cancelled = || false;
         let mut ctx = ToolContext {
+            item: None,
             progress: &mut progress,
             cancelled: &cancelled,
         };

@@ -11,6 +11,17 @@ use crate::error::{OfficeError, Result};
 pub struct ToolContext<'a> {
     pub progress: &'a mut dyn FnMut(usize, usize),
     pub cancelled: &'a dyn Fn() -> bool,
+    /// Nhận kết quả từng file ngay khi xong (giao diện hiện dần, không chờ cả lô). `None`: không cần.
+    pub item: Option<&'a mut dyn FnMut(&crate::task::FileReport)>,
+}
+
+impl ToolContext<'_> {
+    /// Báo kết quả một file cho giao diện (nếu có người nghe).
+    pub fn emit(&mut self, report: &crate::task::FileReport) {
+        if let Some(sink) = self.item.as_mut() {
+            sink(report);
+        }
+    }
 }
 
 /// Đọc tham số JSON thành kiểu của công cụ, lỗi thì báo rõ tên công cụ.

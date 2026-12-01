@@ -318,6 +318,7 @@ mod tests {
         let mut progress = |_: usize, _: usize| {};
         let cancelled = || false;
         let mut ctx = ToolContext {
+            item: None,
             progress: &mut progress,
             cancelled: &cancelled,
         };
