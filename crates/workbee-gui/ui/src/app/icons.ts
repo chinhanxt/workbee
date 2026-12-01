@@ -182,6 +182,7 @@ import icRequestQuote from "@material-symbols/svg-400/rounded/request_quote.svg?
 import icStylusNote from "@material-symbols/svg-400/rounded/stylus_note.svg?raw";
 import icSignature from "@material-symbols/svg-400/rounded/signature.svg?raw";
 import icApproval from "@material-symbols/svg-400/rounded/approval.svg?raw";
+import icHealing from "@material-symbols/svg-400/rounded/healing.svg?raw";
 
 export const ICONS = {
   home: icHome,
@@ -366,6 +367,7 @@ export const ICONS = {
   stylus_note: icStylusNote,
   signature: icSignature,
   approval: icApproval,
+  healing: icHealing,
 } as const;
 
 export type IconName = keyof typeof ICONS;
