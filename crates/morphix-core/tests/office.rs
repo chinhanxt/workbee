@@ -146,7 +146,7 @@ fn static_menu_has_word_and_excel_groups() {
     let word_ids: Vec<String> = word.actions.iter().map(|a| action_id(a.kind)).collect();
     assert_eq!(
         word_ids,
-        ["office:nd30", "office:tcvn3-unicode", "office:vni-unicode", "office:clean-info", "office:remove-macros"]
+        ["office:pdf", "office:nd30", "office:tcvn3-unicode", "office:vni-unicode", "office:clean-info", "office:remove-macros"]
     );
     // Nhóm Văn bản lọc theo cả .txt nên không được mang việc văn phòng.
     let text = groups.iter().find(|g| g.key == "text").unwrap();
@@ -156,7 +156,7 @@ fn static_menu_has_word_and_excel_groups() {
     assert_eq!(
         excel_ids,
         [
-            "office:print-a4", "office:dates", "office:tcvn3-unicode", "office:vni-unicode",
+            "office:pdf", "office:print-a4", "office:dates", "office:tcvn3-unicode", "office:vni-unicode",
             "office:clean-info", "office:remove-macros"
         ]
     );

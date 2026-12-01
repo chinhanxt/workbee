@@ -39,6 +39,8 @@ pub enum OfficeAction {
     CleanInfo,
     /// Gỡ macro VBA (chỉ hiện với file có macro).
     RemoveMacros,
+    /// Sang PDF bằng Microsoft Office (Windows) hoặc LibreOffice; Excel thu mọi cột vừa một trang ngang.
+    ToPdf,
 }
 
 /// Một dòng của bảng việc: id ổn định, nhãn menu, dùng cho Word/Excel, chỉ hiện khi file có macro.
@@ -53,6 +55,7 @@ struct Spec {
 
 /// Bảng việc theo thứ tự hiện trên menu.
 const SPECS: &[Spec] = &[
+    Spec { action: OfficeAction::ToPdf, id: "pdf", label: "Sang PDF", word: true, excel: true, macro_only: false },
     Spec { action: OfficeAction::Nd30, id: "nd30", label: "Chuẩn hoá thể thức NĐ30", word: true, excel: false, macro_only: false },
     Spec { action: OfficeAction::PrintA4, id: "print-a4", label: "Trang in A4 vừa khổ", word: false, excel: true, macro_only: false },
     Spec { action: OfficeAction::Dates, id: "dates", label: "Ngày tháng dd/mm/yyyy", word: false, excel: true, macro_only: false },
@@ -142,6 +145,8 @@ impl OfficeAction {
                 }]
             }
             OfficeAction::RemoveMacros => vec![OfficeTask::RemoveMacros],
+            // WHY rỗng: sang PDF không sửa gói OOXML mà gọi bộ máy ngoài, xem `run_office`.
+            OfficeAction::ToPdf => Vec::new(),
         }
     }
 }
@@ -197,6 +202,9 @@ pub fn run_office(input: &Path, kind: &FileKind, action: OfficeAction, out_dir: 
         morphix_office::OfficeError::Io { path, source } => MorphixError::Io { path, source },
         other => MorphixError::Corrupt { path: input.to_path_buf(), reason: other.to_string() },
     };
+    if action == OfficeAction::ToPdf {
+        return to_pdf(input);
+    }
     let mut pkg = morphix_office::package::Package::open(input).map_err(office_error)?;
     let mut changed = false;
     let mut new_extension = None;
@@ -230,6 +238,27 @@ pub fn run_office(input: &Path, kind: &FileKind, action: OfficeAction, out_dir: 
     })
 }
 
+/// Sang PDF một file Word/Excel; PDF nằm cạnh file gốc (trùng tên thì thêm số), như cửa sổ văn phòng.
+fn to_pdf(input: &Path) -> Result<PathBuf> {
+    let args = morphix_office::pdf::convert::ConvertArgs {
+        paths: vec![input.to_path_buf()],
+        excel_fit_width: true,
+        engine: morphix_office::pdf::convert::EngineChoice::Auto,
+    };
+    let mut progress = |_: usize, _: usize| {};
+    let cancelled = || false;
+    let mut ctx = morphix_office::tools::ToolContext { progress: &mut progress, cancelled: &cancelled };
+    let report = morphix_office::pdf::convert::convert(args, &mut ctx)
+        .map_err(|error| MorphixError::InvalidInput(format!("{}: {error}", input.display())))?
+        .into_iter()
+        .next()
+        .ok_or_else(|| MorphixError::InvalidInput(format!("{}: không chuyển được sang PDF", input.display())))?;
+    match (report.ok, report.output) {
+        (true, Some(output)) => Ok(output),
+        _ => Err(MorphixError::InvalidInput(format!("{}: {}", input.display(), report.message))),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -259,7 +288,10 @@ mod tests {
         assert!(excel_macro.contains(&OfficeAction::RemoveMacros));
         // Word lẫn Excel: chỉ các việc chung cho cả hai.
         let mixed = office_actions_for(&[FileKind::Text(TextFormat::Docx), FileKind::Spreadsheet { macros: false }]).unwrap();
-        assert_eq!(mixed, [OfficeAction::Tcvn3ToUnicode, OfficeAction::VniToUnicode, OfficeAction::CleanInfo]);
+        assert_eq!(
+            mixed,
+            [OfficeAction::ToPdf, OfficeAction::Tcvn3ToUnicode, OfficeAction::VniToUnicode, OfficeAction::CleanInfo]
+        );
         assert!(office_actions_for(&[FileKind::Pdf]).is_none());
         assert!(office_actions_for(&[]).is_none());
     }

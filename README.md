@@ -15,6 +15,13 @@ Morphix gộp các tính năng của **Tiện ích văn phòng v3.1** (bản Aut
 - **Chữ tiếng Việt:** đổi bảng mã TCVN3, VNI, VIQR... sang Unicode và ngược lại, đổi chữ hoa/thường, đọc số thành chữ, tách họ tên.
 - **Hệ thống:** cài font chữ Tiểu học, từ điển chính tả tiếng Việt (Office hoặc LibreOffice), add-in Word/Excel, đặt mặc định Normal.dotm, gỡ macro virus khỏi DOCM/XLSM. Bật macro, tắt Protected View và màn hình Start chỉ có trên Windows.
 
+- **Văn bản hành chính:** trộn thư (danh sách Excel/CSV + mẫu Word → giấy mời, quyết định, giấy khen hàng loạt), kiểm tra và tự sửa thể thức theo NĐ30, 10 mẫu văn bản NĐ30 dựng sẵn (Quyết định, Công văn, Tờ trình, Báo cáo, Kế hoạch, Thông báo, Biên bản, Giấy mời, Giấy giới thiệu, Hợp đồng).
+- **PDF:** Word/Excel/PowerPoint sang PDF (Microsoft Office trên Windows hoặc LibreOffice), gộp, tách, trích/xoay/xoá trang, đánh số trang, nén PDF; chữ chìm "MẬT", "BẢN NHÁP"... cho Word và PDF.
+- **OCR:** ảnh chụp, PDF scan → Word, TXT hoặc PDF tìm kiếm được (cần Tesseract có gói tiếng Việt).
+- **Excel nâng cao:** tách/ghép họ tên, đọc số thành chữ cả cột, chuẩn hoá họ tên và số điện thoại, tính tuổi/thâm niên, tô ô trùng (CCCD, mã), xoá dòng trống; gộp dữ liệu nhiều file, gộp sheet, tách mỗi sheet ra một file, hiện sheet ẩn; nén ảnh trong Word/Excel/PowerPoint.
+- **Tiện ích file:** so sánh hai văn bản (xuất bản so sánh Track Changes), đếm từ, đổi tên file hàng loạt có hoàn tác.
+- **Menu chuột phải trên file Word/Excel:** Sang PDF, Chuẩn hoá thể thức NĐ30, Trang in A4 vừa khổ, Ngày tháng dd/mm/yyyy, Đổi mã TCVN3/VNI → Unicode, Xoá thông tin cá nhân, Gỡ macro. Dòng lệnh: `morphix van-phong --action office:pdf file.docx`.
+
 Mỗi việc chạy trên một file hoặc cả thư mục. Mặc định kết quả ghi ra file mới `tên-vp.docx` cạnh file gốc.
 
 ## Cài đặt trên Windows
