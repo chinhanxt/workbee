@@ -392,6 +392,9 @@ pub fn run(startup: StartupRequest) -> Result<(), String> {
                 RunEvent::Exit => {
                     shutdown_services(app);
                     tracing::info!("đã dừng dịch vụ, thoát");
+                    // WHY Windows: tiến trình treo trong ExitProcess sau bước này (xem `end_process`).
+                    #[cfg(windows)]
+                    commands::end_process();
                 }
                 _ => {}
             }

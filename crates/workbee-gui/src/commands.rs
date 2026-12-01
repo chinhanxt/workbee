@@ -292,6 +292,23 @@ pub fn quit(app: AppHandle) -> Result<(), String> {
     Ok(())
 }
 
+/// Kết thúc tiến trình ngay. Chỉ gọi khi dịch vụ đã dừng (hoặc thoát êm đã quá hạn).
+///
+/// WHY Windows dùng TerminateProcess: CI ghi nhận Workbee dừng xong mọi dịch vụ nhưng tiến trình vẫn sống mãi;
+/// `ExitProcess` (đường của `std::process::exit` và của Tauri) dừng các luồng khác rồi treo lúc giải phóng
+/// thư viện nạp kèm (WebView2). Log ghi thẳng vào file nên không mất dòng nào khi bỏ qua bước đó.
+pub fn end_process() -> ! {
+    #[cfg(windows)]
+    {
+        use windows::Win32::System::Threading::{GetCurrentProcess, TerminateProcess};
+        // SAFETY: GetCurrentProcess trả pseudo-handle luôn hợp lệ; TerminateProcess trên chính mình không quay lại khi thành công.
+        if let Err(error) = unsafe { TerminateProcess(GetCurrentProcess(), 0) } {
+            tracing::error!(%error, "TerminateProcess thất bại, dùng process::exit");
+        }
+    }
+    std::process::exit(0)
+}
+
 /// Thời gian tối đa cho thoát êm; quá hạn thì tự kết thúc tiến trình.
 const QUIT_DEADLINE: std::time::Duration = std::time::Duration::from_secs(5);
 
@@ -305,7 +322,7 @@ pub fn request_quit(app: &AppHandle) {
         .spawn(|| {
             std::thread::sleep(QUIT_DEADLINE);
             tracing::error!(deadline = ?QUIT_DEADLINE, "thoát êm quá hạn, kết thúc tiến trình");
-            std::process::exit(0);
+            end_process();
         });
     if let Err(error) = spawned {
         tracing::error!(%error, "không tạo được luồng canh hạn thoát");
