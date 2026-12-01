@@ -34,6 +34,10 @@ pub fn convert(text: &str, from: VnEncoding, to: VnEncoding) -> String {
     // WHY: chữ bảng mã một byte (TCVN3, VNI...) chỉ gồm ký tự trong bảng Windows-1252. Đoạn có ký tự
     // ngoài bảng đó (ví dụ "ộ", "ư" Unicode) là chữ Unicode sẵn: đổi tiếp sẽ làm hỏng chữ, nên giữ nguyên.
     if is_single_byte(from) && encode_cp1252(text).is_none() {
+        // Chữ dán từ nhiều nguồn: dòng nào đã là Unicode thì giữ, dòng chữ mã cũ vẫn được đổi.
+        if text.contains('\n') {
+            return text.split('\n').map(|line| convert(line, from, to)).collect::<Vec<_>>().join("\n");
+        }
         return text.to_string();
     }
     let unicode = to_unicode(text, from);
@@ -175,10 +179,15 @@ fn per_line(input: &str, mut f: impl FnMut(&str) -> Result<String>) -> Result<St
 pub fn run_text_tool(tool: &TextTool, input: &str) -> Result<String> {
     match tool {
         TextTool::Convert { from, to } => Ok(convert(input, *from, *to)),
-        TextTool::AutoToUnicode => Ok(match detect(input) {
-            Some(enc) => to_unicode(input, enc),
-            None => input.to_string(),
-        }),
+        // Nhận bảng mã theo từng dòng: chữ dán từ nhiều nguồn thường lẫn Unicode với TCVN3/VNI.
+        TextTool::AutoToUnicode => Ok(input
+            .split('\n')
+            .map(|line| match detect(line) {
+                Some(enc) => to_unicode(line, enc),
+                None => line.to_string(),
+            })
+            .collect::<Vec<_>>()
+            .join("\n")),
         TextTool::Case { mode } => {
             let unicode = match detect(input) {
                 Some(enc) => to_unicode(input, enc),
@@ -224,5 +233,19 @@ pub fn run_text_tool(tool: &TextTool, input: &str) -> Result<String> {
                 }
             })
         }
+    }
+}
+
+#[cfg(test)]
+mod mixed_tests {
+    use super::*;
+
+    #[test]
+    fn mixed_unicode_and_tcvn3_lines_convert_line_by_line() {
+        let input = "nguyễn văn an\nC\u{e9}ng ho\u{b5} x\u{b7} h\u{e9}i ch\u{f1} ngh\u{dc}a Vi\u{d6}t Nam";
+        let out = convert(input, VnEncoding::Tcvn3, VnEncoding::Unicode);
+        assert_eq!(out, "nguyễn văn an\nCộng hoà xã hội chủ nghĩa Việt Nam");
+        let auto = run_text_tool(&TextTool::AutoToUnicode, input).unwrap();
+        assert_eq!(auto, "nguyễn văn an\nCộng hoà xã hội chủ nghĩa Việt Nam");
     }
 }

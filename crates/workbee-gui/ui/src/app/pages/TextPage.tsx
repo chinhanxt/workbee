@@ -92,10 +92,10 @@ export function TextPage({ meta }: { meta: PageMeta }): JSX.Element {
         </Notice>
       )}
       <Panel title="Bảng mã" description="Chữ gõ bằng font cũ (.VnTime, VNI-Times…) sang Unicode và ngược lại.">
-        <div class="form-grid" style={{ alignItems: "end" }}>
+        <div class="form-grid">
           <Select label="Từ" value={from} options={ENCODINGS} onChange={setFrom} />
           <Select label="Sang" value={to} options={ENCODINGS} onChange={setTo} />
-          <div class="row">
+          <div class="row span-all">
             <Button variant="filled" icon="translate" disabled={busy} onClick={() => void run("Đổi bảng mã", { kind: "convert", from, to })}>
               Đổi
             </Button>
