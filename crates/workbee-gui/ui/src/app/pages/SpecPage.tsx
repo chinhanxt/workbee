@@ -154,10 +154,14 @@ function PanelForm({ panel, owner }: { panel: Panel; owner: string }): JSX.Eleme
 
   return (
     <>
-      <Box title="Tệp cần xử lý" description="Chọn tệp hoặc cả thư mục; thư mục sẽ lấy các tệp phù hợp ở cấp đầu.">
+      <div class="work-grid">
+      <div class="work-grid__side">
+      <Box title="Tệp cần xử lý" description="Chọn tệp hoặc cả thư mục.">
         <FilePicker list={files} extensions={dialogExtensions(panel.family)} accepts={(f) => panel.actions.some((a) => fileMatches(a.task, f.path, f.isDir))} />
       </Box>
-      <Box title={panel.title} description={panel.description}>
+      <JobResults owner={owner} onUseOutputs={(paths) => ((files.value = []), addFiles(files, paths, false))} />
+      </div>
+      <Box title={panel.title} description={panel.description} class="work-grid__main">
         <div class="stack stack--lg">
           {inputs.length > 0 && (
             <div class="form-grid">
@@ -198,7 +202,7 @@ function PanelForm({ panel, owner }: { panel: Panel; owner: string }): JSX.Eleme
           </div>
         </div>
       </Box>
-      <JobResults owner={owner} onUseOutputs={(paths) => ((files.value = []), addFiles(files, paths, false))} />
+      </div>
       <ActionBar owner={owner} note={anyUsable ? null : "Chọn tệp phù hợp để bắt đầu."}>
         {others.map((a) => (
           <Button key={a.label} variant={a.danger ? "text" : "outlined"} danger={a.danger} icon={TASK_ICON[a.task]} disabled={busy || usable(a).length === 0} onClick={() => request(a)}>

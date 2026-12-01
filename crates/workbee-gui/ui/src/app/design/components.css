@@ -1259,3 +1259,69 @@
   margin: 0;
   -webkit-appearance: none;
 }
+
+/* ---------------------------------------------------------------- Bố cục 2 cột của trang công cụ */
+.page {
+  container-type: inline-size;
+}
+
+.work-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.work-grid__side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Đủ rộng: tệp + kết quả ghim bên trái, tuỳ chọn bên phải — chọn tệp, chỉnh, chạy, xem kết quả không phải cuộn. */
+@container (min-width: 880px) {
+  .work-grid {
+    display: grid;
+    grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .work-grid__side {
+    position: sticky;
+    top: 0;
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+  }
+
+  .work-grid__side .dropzone:not(.dropzone--compact) {
+    padding: 24px 16px;
+  }
+}
+
+.dropzone--compact {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* App desktop: không cho bôi đen khung giao diện; chỉ nội dung người dùng cần chép mới chọn được. */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea,
+.selectable,
+.notice__body,
+.result-row__msg,
+.file-row__meta,
+code,
+pre {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Thông báo nổi nằm trên thanh hành động ở đáy trang. */
+.snackbar-host {
+  bottom: 96px;
+}
