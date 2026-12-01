@@ -1079,6 +1079,8 @@
 .action-bar {
   position: sticky;
   bottom: 0;
+  /* WHY margin-top auto: trang ngắn thì thanh vẫn nằm ở đáy tờ nội dung, không lơ lửng giữa trang. */
+  margin-top: auto !important;
   z-index: 5;
   display: flex;
   flex-direction: column;

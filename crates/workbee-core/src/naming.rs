@@ -57,6 +57,14 @@ where
     std::fs::create_dir_all(dir).map_err(io_error)?;
     let mut temp = NamedTempFile::new_in(dir).map_err(io_error)?;
     write(temp.as_file_mut())?;
+    // WHY: tệp tạm có quyền 0600; tệp kết quả luôn là tệp mới (không ghi đè) nên đặt như tệp thường 0644.
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        temp.as_file()
+            .set_permissions(std::fs::Permissions::from_mode(0o644))
+            .map_err(io_error)?;
+    }
 
     let (stem, extension) = split_for_collision(desired);
     for attempt in 0..=MAX_COLLISION_SUFFIX {

@@ -264,7 +264,7 @@ export function MailMergePage({ meta }: { meta: PageMeta }): JSX.Element {
               {missing.length > 0 && <Notice tone="warning">Trường không có cột tương ứng, sẽ để trống: {missing.join(", ")}.</Notice>}
               <p class="t-body-sm muted">
                 Bộ lọc: <span class="syntax">{"{{Số tiền|chu}}"}</span> đọc số thành chữ · <span class="syntax">{"{{Ngày|ngay}}"}</span> “ngày 05 tháng 02 năm 2026” ·{" "}
-                <span class="syntax">{"{{Tên|hoa}}"}</span> chữ hoa · <span class="syntax">{"{{Tên|thuong}}"}</span> chữ thường.
+                <span class="syntax">{"{{Số tiền|so}}"}</span> “1.500.000” · <span class="syntax">{"{{Tên|hoa}}"}</span> chữ hoa · <span class="syntax">{"{{Tên|thuong}}"}</span> chữ thường.
               </p>
             </div>
           </Step>

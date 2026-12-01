@@ -154,6 +154,30 @@ fn parse_mergefield(instr: &str) -> Option<(String, Option<String>)> {
 
 // ---------------------------------------------------------------- giá trị
 
+/// Số kiểu Việt Nam: chấm ngăn hàng nghìn, phẩy thập phân ("1500000.5" → "1.500.000,5").
+pub fn group_thousands(raw: &str) -> Option<String> {
+    let raw = raw.trim();
+    let value: f64 = raw.replace(',', ".").parse().ok()?;
+    if !value.is_finite() {
+        return None;
+    }
+    let negative = value < 0.0;
+    let text = format!("{}", value.abs());
+    let (int_part, frac_part) = text.split_once('.').map_or((text.as_str(), ""), |(i, f)| (i, f));
+    let mut grouped = String::new();
+    for (i, ch) in int_part.chars().enumerate() {
+        if i > 0 && (int_part.len() - i) % 3 == 0 {
+            grouped.push('.');
+        }
+        grouped.push(ch);
+    }
+    if !frac_part.is_empty() {
+        grouped.push(',');
+        grouped.push_str(frac_part);
+    }
+    Some(if negative { format!("-{grouped}") } else { grouped })
+}
+
 /// Tra giá trị cho trường của một bản ghi, áp bộ lọc; ghi cảnh báo khi thiếu cột hoặc lọc lỗi.
 struct Record<'a> {
     columns: &'a HashMap<String, usize>,
@@ -195,8 +219,15 @@ impl Record<'_> {
                     cell.display.clone()
                 })
             }
+            Some("so") => match group_thousands(&cell.raw) {
+                Some(text) => text,
+                None => {
+                    self.warnings.insert(format!("“{}” ở trường {name} không phải số, giữ nguyên.", cell.display));
+                    cell.display
+                }
+            },
             Some(other) => {
-                self.warnings.insert(format!("Bộ lọc “{other}” không hỗ trợ (dùng chu, ngay, hoa, thuong)."));
+                self.warnings.insert(format!("Bộ lọc “{other}” không hỗ trợ (dùng so, chu, ngay, hoa, thuong)."));
                 cell.display
             }
         }
@@ -855,5 +886,16 @@ mod tests {
         assert_eq!(sanitize_file_name(" 01 - Lê Văn: A/B? "), "01 - Lê Văn_ A_B_");
         assert_eq!(select_rows(Some("2-3,5"), 4).unwrap(), vec![1, 2]);
         assert!(select_rows(Some("9"), 4).is_err());
+    }
+}
+
+#[cfg(test)]
+mod group_tests {
+    #[test]
+    fn groups_thousands_vietnamese_style() {
+        assert_eq!(super::group_thousands("1500000").as_deref(), Some("1.500.000"));
+        assert_eq!(super::group_thousands("999").as_deref(), Some("999"));
+        assert_eq!(super::group_thousands("-1234.5").as_deref(), Some("-1.234,5"));
+        assert_eq!(super::group_thousands("abc"), None);
     }
 }

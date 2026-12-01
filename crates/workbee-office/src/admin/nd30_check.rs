@@ -910,8 +910,33 @@ fn fix_one(path: &Path, codes: Option<&[String]>, output: OutputMode) -> Result<
     pkg.save_to(&target)?;
     let after = analyze(&pkg)?;
     let left = summarize(&after.issues);
-    let message = format!("Đã sửa {} mục ({}). Còn lại: {}", fixed.len(), fixed.join(", "), left.text);
+    let labels: Vec<&str> = fixed.iter().map(|code| issue_label(code)).collect();
+    let message = format!("Đã sửa {} mục: {}. Còn lại: {}", fixed.len(), labels.join(", "), left.text);
     Ok((Some(target), message))
+}
+
+/// Tên dễ hiểu của từng mã lỗi, dùng trong thông điệp cho người dùng.
+pub fn issue_label(code: &str) -> &'static str {
+    match code {
+        "PAGE_SIZE" => "khổ giấy A4",
+        "MARGIN" => "lề trang",
+        "FONT" => "phông Times New Roman",
+        "LEGACY_ENCODING" => "chữ mã cũ sang Unicode",
+        "BODY_SIZE" => "cỡ chữ nội dung",
+        "LINE_SPACING" => "giãn dòng",
+        "PARA_SPACING" => "cách đoạn",
+        "QUOC_HIEU_FORMAT" => "định dạng Quốc hiệu",
+        "TIEU_NGU_FORMAT" => "định dạng Tiêu ngữ",
+        "TIEU_NGU_LINE" => "đường kẻ dưới Tiêu ngữ",
+        "DIA_DANH_ITALIC" => "địa danh, ngày tháng in nghiêng",
+        "CO_QUAN" => "tên cơ quan in hoa, đậm",
+        "NOI_NHAN" => "định dạng “Nơi nhận”",
+        "NOI_NHAN_LIST" => "cỡ chữ danh sách nơi nhận",
+        "PAGE_NUMBER" => "số trang giữa đầu trang",
+        "PAGE_FIRST" => "ẩn số trang ở trang đầu",
+        "DATE_ZERO" => "số 0 trong ngày tháng",
+        _ => "mục khác",
+    }
 }
 
 #[cfg(test)]

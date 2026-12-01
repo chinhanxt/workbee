@@ -101,8 +101,27 @@ pub fn atomic_write(path: &Path, bytes: &[u8]) -> Result<()> {
     let mut temp = tempfile::NamedTempFile::new_in(dir).map_err(|e| OfficeError::io(path, e))?;
     temp.write_all(bytes).map_err(|e| OfficeError::io(path, e))?;
     temp.as_file().sync_all().map_err(|e| OfficeError::io(path, e))?;
+    set_normal_permissions(temp.as_file(), path).map_err(|e| OfficeError::io(path, e))?;
     temp.persist(path)
         .map_err(|e| OfficeError::io(path, e.error))?;
+    Ok(())
+}
+
+/// Tệp tạm được tạo với quyền 0600; tệp kết quả phải như tệp thường: ghi đè thì giữ quyền của tệp cũ,
+/// tệp mới thì 0644 (người khác đọc được khi chia sẻ thư mục, chép sang USB...).
+pub fn set_normal_permissions(file: &std::fs::File, target: &Path) -> std::io::Result<()> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let mode = std::fs::metadata(target)
+            .map(|m| m.permissions().mode() & 0o7777)
+            .unwrap_or(0o644);
+        file.set_permissions(std::fs::Permissions::from_mode(mode))?;
+    }
+    #[cfg(not(unix))]
+    {
+        let _ = (file, target);
+    }
     Ok(())
 }
 
@@ -122,6 +141,21 @@ mod tests {
             .map(|p| p.file_name().unwrap().to_string_lossy().into_owned())
             .collect();
         assert_eq!(names, ["a.docx", "d.DOCM"]);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn written_files_are_readable_like_normal_files() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = tempfile::tempdir().unwrap();
+        let fresh = dir.path().join("moi.docx");
+        atomic_write(&fresh, b"x").unwrap();
+        assert_eq!(std::fs::metadata(&fresh).unwrap().permissions().mode() & 0o777, 0o644);
+        let existing = dir.path().join("cu.docx");
+        std::fs::write(&existing, b"a").unwrap();
+        std::fs::set_permissions(&existing, std::fs::Permissions::from_mode(0o664)).unwrap();
+        atomic_write(&existing, b"b").unwrap();
+        assert_eq!(std::fs::metadata(&existing).unwrap().permissions().mode() & 0o777, 0o664);
     }
 
     #[test]
