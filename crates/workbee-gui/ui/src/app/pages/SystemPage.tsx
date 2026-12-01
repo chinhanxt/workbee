@@ -7,7 +7,7 @@ import { useEffect, useState } from "preact/hooks";
 import { signal } from "@preact/signals";
 import { buildTask, defaultValues, SECTIONS, type MarginsValue, type Panel as SpecPanel, type Values } from "../../office-spec";
 import { FileIcon } from "../components/files";
-import { Button, Dialog, IconButton, Notice, NumberInput, PageHead, Segmented, Select, Skeleton, Spinner, Switch, TextInput, ToolGlyph } from "../components/ui";
+import { Button, Dialog, IconButton, Notice, NumberInput, PageHead, Segmented, Select, Skeleton, Spinner, Switch, TextInput, ToolGlyph, Icon, Combobox } from "../components/ui";
 import type { IconName } from "../icons";
 import { fonts } from "../lib/fonts";
 import { baseName, call, errorText, pickFiles, pickFolder, reveal } from "../lib/ipc";
@@ -163,7 +163,7 @@ function NormalForm(): JSX.Element {
   return (
     <div class="stack enter-fade">
       <div class="form-grid">
-        <TextInput label="Font chữ" value={String(normalValues["font"])} list="wb-fonts-sys" onInput={(v) => set("font", v)} />
+        <Combobox label="Font chữ" value={String(normalValues["font"])} suggestions={fonts.value} onInput={(v) => set("font", v)} />
         {select("fontSize")}
         {select("paper")}
         {select("lineSpacing")}
@@ -205,11 +205,6 @@ function NormalForm(): JSX.Element {
         </Button>
         <span class="t-body-sm muted">Bản cũ được sao lưu thành Normal.dotm.bak. Hãy đóng Word trước khi lưu.</span>
       </div>
-      <datalist id="wb-fonts-sys">
-        {fonts.value.map((f) => (
-          <option key={f} value={f} />
-        ))}
-      </datalist>
     </div>
   );
 }
@@ -347,7 +342,7 @@ export function SystemPage({ meta }: { meta: PageMeta }): JSX.Element {
       ) : (
         <div class="sys-banner enter-fade">
           <span class="chip">
-            <ToolGlyph icon="computer" tone="gray" small />
+            <Icon name="computer" />
             {OS_NAME[c.os] ?? c.os}
           </span>
           <span class={`chip ${c.officeDetected ? "chip--status-ok" : ""}`}>
