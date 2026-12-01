@@ -1,6 +1,6 @@
-# Kiểm morphix-gui.exe đã nhúng UI đã build (ui\dist) thay vì nạp dev server; bản Windows của check-gui-embeds-ui.sh.
+# Kiểm workbee-gui.exe đã nhúng UI đã build (ui\dist) thay vì nạp dev server; bản Windows của check-gui-embeds-ui.sh.
 # WHY: thiếu feature custom-protocol thì Tauri nạp devUrl localhost:5173 và cửa sổ báo "không kết nối được".
-# Dùng: powershell -File scripts\ci\check-gui-embeds-ui.ps1 -Binary target\release\morphix-gui.exe
+# Dùng: powershell -File scripts\ci\check-gui-embeds-ui.ps1 -Binary target\release\workbee-gui.exe
 param([Parameter(Mandatory)] [string] $Binary)
 $ErrorActionPreference = "Stop"
 if (-not (Test-Path $Binary)) { throw "không thấy binary: $Binary" }

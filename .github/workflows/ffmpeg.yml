@@ -1,15 +1,15 @@
 name: ffmpeg
-# Dựng ffmpeg gọn cho Morphix (Linux và Windows) từ nguồn đã ghim SHA256, để bản dựng tái lập được trên CI.
-# Chạy tay. `publish` bật thì đính kết quả vào release `ffmpeg-<ver>-morphix.<rev>` (bản thử), để
+# Dựng ffmpeg gọn cho Workbee (Linux và Windows) từ nguồn đã ghim SHA256, để bản dựng tái lập được trên CI.
+# Chạy tay. `publish` bật thì đính kết quả vào release `ffmpeg-<ver>-workbee.<rev>` (bản thử), để
 # packaging/ffmpeg-static.txt và packaging/windows-deps.txt trỏ tới.
 on:
   workflow_dispatch:
     inputs:
       revision:
-        description: Số bản dựng (hậu tố morphix.<rev> của tên gói)
+        description: Số bản dựng (hậu tố workbee.<rev> của tên gói)
         default: "2"
       publish:
-        description: Đính kết quả vào release ffmpeg-<ver>-morphix.<rev>
+        description: Đính kết quả vào release ffmpeg-<ver>-workbee.<rev>
         type: boolean
         default: false
 
@@ -56,6 +56,6 @@ jobs:
         with:
           name: ffmpeg-windows
           path: out
-      - run: gh release create "ffmpeg-8.1.3-morphix.${{ inputs.revision }}" out/* --repo "$GITHUB_REPOSITORY" --prerelease --title "ffmpeg 8.1.3 (Morphix, bản ${{ inputs.revision }})" --notes "ffmpeg gọn dựng từ nguồn cho Morphix. Xem scripts/build-ffmpeg-slim*.sh và BUILD-INFO.txt trong gói."
+      - run: gh release create "ffmpeg-8.1.3-morphix.${{ inputs.revision }}" out/* --repo "$GITHUB_REPOSITORY" --prerelease --title "ffmpeg 8.1.3 (Workbee, bản ${{ inputs.revision }})" --notes "ffmpeg gọn dựng từ nguồn cho Workbee. Xem scripts/build-ffmpeg-slim*.sh và BUILD-INFO.txt trong gói."
         env:
           GH_TOKEN: ${{ github.token }}

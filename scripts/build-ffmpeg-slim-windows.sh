@@ -1,16 +1,16 @@
 #!/bin/bash
-# Dựng ffmpeg.exe gọn cho Morphix trên Windows: biên dịch chéo bằng mingw-w64, liên kết tĩnh hoàn toàn, tự dựng các thư viện
+# Dựng ffmpeg.exe gọn cho Workbee trên Windows: biên dịch chéo bằng mingw-w64, liên kết tĩnh hoàn toàn, tự dựng các thư viện
 # codec từ nguồn đã ghim SHA256 (Windows không có gói dev sẵn như Ubuntu). Cùng bộ tính năng với scripts/build-ffmpeg-slim.sh.
 # Chạy trong container debian:13 với quyền root:
 #   docker run --rm -v "$PWD:/repo:ro" -v "$OUT:/out" debian:13 bash /repo/scripts/build-ffmpeg-slim-windows.sh
-# Kết quả: /out/ffmpeg-<ver>-morphix.<rev>-win64-gpl.zip (bin/ffmpeg.exe, LICENSE.txt, configuration.txt, BUILD-INFO.txt)
+# Kết quả: /out/ffmpeg-<ver>-workbee.<rev>-win64-gpl.zip (bin/ffmpeg.exe, LICENSE.txt, configuration.txt, BUILD-INFO.txt)
 set -euo pipefail
 
 readonly FFMPEG_VERSION=8.1.3
 readonly REVISION="${FFMPEG_REVISION:-2}"
 readonly HOST=x86_64-w64-mingw32
 readonly PREFIX=/deps
-NAME="ffmpeg-${FFMPEG_VERSION}-morphix.${REVISION}-win64-gpl"
+NAME="ffmpeg-${FFMPEG_VERSION}-workbee.${REVISION}-win64-gpl"
 OUT="${OUT_DIR:-/out}"
 
 # tên file|URL|SHA256 của mọi nguồn; thay đổi bất kỳ chữ nào ở nguồn thì bản dựng dừng.

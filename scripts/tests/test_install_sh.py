@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 SCRIPT: Path = Path(__file__).resolve().parents[1] / "install.sh"
-ASSET: str = "morphix-x86_64-linux.tar.gz"
+ASSET: str = "workbee-x86_64-linux.tar.gz"
 
 # Lệnh giả: ghi lời gọi vào $FAKE_LOG; hành vi điều khiển bằng biến FAKE_*.
 STUBS: dict[str, str] = {
@@ -24,7 +24,7 @@ STUBS: dict[str, str] = {
     ),
     "dpkg-query": '[ -n "${FAKE_DEB:-}" ] && { echo "install ok installed"; exit 0; }; exit 1\n',
     "pgrep": 'echo "pgrep $*" >> "$FAKE_LOG"; [ -n "${FAKE_GUI_RUNNING:-}" ]\n',
-    "pkill": 'echo "pkill $* bin=$(sed -n 2p "$MORPHIX_PREFIX/bin/morphix" 2>/dev/null)" >> "$FAKE_LOG"; exit 0\n',
+    "pkill": 'echo "pkill $* bin=$(sed -n 2p "$WORKBEE_PREFIX/bin/workbee" 2>/dev/null)" >> "$FAKE_LOG"; exit 0\n',
     "sudo": 'echo "sudo $* stdin=$(wc -c)" >> "$FAKE_LOG"; [ -z "${FAKE_SUDO_FAIL:-}" ]\n',
     "apt-get": 'echo "apt-get $* stdin=$(wc -c)" >> "$FAKE_LOG"\n',
     "id": 'echo "${FAKE_UID:-1000}"\n',
@@ -56,16 +56,16 @@ STUBS: dict[str, str] = {
 
 def build_release(directory: Path, version: str, corrupt_checksum: bool = False) -> None:
     files: dict[str, tuple[bytes, int]] = {
-        "morphix/bin/morphix": (
-            f'#!/bin/sh\n# NEW {version}\necho "morphix $*" >> "$FAKE_LOG"\n'.encode(),
+        "workbee/bin/workbee": (
+            f'#!/bin/sh\n# NEW {version}\necho "workbee $*" >> "$FAKE_LOG"\n'.encode(),
             0o755,
         ),
-        "morphix/bin/morphix-gui": (b'#!/bin/sh\necho "morphix-gui started" >> "$FAKE_LOG"\n', 0o755),
-        "morphix/lib/morphix/ffmpeg": (b"ffmpeg", 0o755),
-        "morphix/lib/morphix/pdfium/libpdfium.so": (b"pdfium", 0o644),
-        "morphix/share/icons/hicolor/128x128/apps/morphix.png": (b"png", 0o644),
-        "morphix/share/doc/morphix/LICENSE": (b"GPL", 0o644),
-        "morphix/VERSION": (f"{version}\n".encode(), 0o644),
+        "workbee/bin/workbee-gui": (b'#!/bin/sh\necho "workbee-gui started" >> "$FAKE_LOG"\n', 0o755),
+        "workbee/lib/workbee/ffmpeg": (b"ffmpeg", 0o755),
+        "workbee/lib/workbee/pdfium/libpdfium.so": (b"pdfium", 0o644),
+        "workbee/share/icons/hicolor/128x128/apps/workbee.png": (b"png", 0o644),
+        "workbee/share/doc/workbee/LICENSE": (b"GPL", 0o644),
+        "workbee/VERSION": (f"{version}\n".encode(), 0o644),
     }
     buffer = io.BytesIO()
     with tarfile.open(fileobj=buffer, mode="w:gz") as archive:
@@ -113,13 +113,13 @@ class InstallScriptTests(unittest.TestCase):
         base: dict[str, str] = {
             "PATH": f"{self.fakebin}:/usr/bin:/bin",
             "HOME": str(self.prefix.parent),
-            "MORPHIX_PREFIX": str(self.prefix),
-            "MORPHIX_RELEASE_BASE": f"file://{self.release}",
-            "MORPHIX_OS_RELEASE": str(self.os_release),
-            "MORPHIX_SKIP_INTEGRATION": "1",
+            "WORKBEE_PREFIX": str(self.prefix),
+            "WORKBEE_RELEASE_BASE": f"file://{self.release}",
+            "WORKBEE_OS_RELEASE": str(self.os_release),
+            "WORKBEE_SKIP_INTEGRATION": "1",
             "FAKE_LOG": str(self.log),
-            "MORPHIX_TTY": str(self.tty),
-            "MORPHIX_NAUTILUS_DIRS": str(self.binding_dir),
+            "WORKBEE_TTY": str(self.tty),
+            "WORKBEE_NAUTILUS_DIRS": str(self.binding_dir),
         }
         base.update(env)
         if piped:
@@ -145,43 +145,43 @@ class InstallScriptTests(unittest.TestCase):
     def install_old(self) -> bytes:
         old: bytes = b"#!/bin/sh\n# OLD\n"
         (self.prefix / "bin").mkdir(parents=True)
-        (self.prefix / "bin/morphix").write_bytes(old)
-        (self.prefix / "lib/morphix").mkdir(parents=True)
-        (self.prefix / "lib/morphix/.morphix-install").write_text("0.1.0\n")
-        (self.prefix / "lib/morphix/stale-file").write_text("old")
+        (self.prefix / "bin/workbee").write_bytes(old)
+        (self.prefix / "lib/workbee").mkdir(parents=True)
+        (self.prefix / "lib/workbee/.workbee-install").write_text("0.1.0\n")
+        (self.prefix / "lib/workbee/stale-file").write_text("old")
         return old
 
     def test_fresh_install_layout(self) -> None:
         result = self.run_install()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         for relative in (
-            "bin/morphix",
-            "bin/morphix-gui",
-            "lib/morphix/ffmpeg",
-            "lib/morphix/pdfium/libpdfium.so",
-            "share/icons/hicolor/128x128/apps/morphix.png",
-            "share/doc/morphix/LICENSE",
+            "bin/workbee",
+            "bin/workbee-gui",
+            "lib/workbee/ffmpeg",
+            "lib/workbee/pdfium/libpdfium.so",
+            "share/icons/hicolor/128x128/apps/workbee.png",
+            "share/doc/workbee/LICENSE",
         ):
             self.assertTrue((self.prefix / relative).is_file(), relative)
-        self.assertEqual((self.prefix / "lib/morphix/.morphix-install").read_text(), "0.2.0\n")
-        self.assertIn("Đã cài Morphix 0.2.0", result.stdout)
+        self.assertEqual((self.prefix / "lib/workbee/.workbee-install").read_text(), "0.2.0\n")
+        self.assertIn("Đã cài Workbee 0.2.0", result.stdout)
 
     def test_update_replaces_lib_dir(self) -> None:
         self.install_old()
         result = self.run_install()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertFalse((self.prefix / "lib/morphix/stale-file").exists())
-        self.assertIn(b"# NEW 0.2.0", (self.prefix / "bin/morphix").read_bytes())
-        self.assertFalse((self.prefix / "lib/morphix.old").exists())
-        self.assertFalse((self.prefix / "lib/morphix.new").exists())
+        self.assertFalse((self.prefix / "lib/workbee/stale-file").exists())
+        self.assertIn(b"# NEW 0.2.0", (self.prefix / "bin/workbee").read_bytes())
+        self.assertFalse((self.prefix / "lib/workbee.old").exists())
+        self.assertFalse((self.prefix / "lib/workbee.new").exists())
 
     def test_checksum_mismatch_keeps_previous_install(self) -> None:
         old = self.install_old()
         build_release(self.release, "0.2.0", corrupt_checksum=True)
         result = self.run_install()
         self.assertNotEqual(result.returncode, 0)
-        self.assertEqual((self.prefix / "lib/morphix/.morphix-install").read_text(), "0.1.0\n")
-        self.assertEqual((self.prefix / "bin/morphix").read_bytes(), old)
+        self.assertEqual((self.prefix / "lib/workbee/.workbee-install").read_text(), "0.1.0\n")
+        self.assertEqual((self.prefix / "bin/workbee").read_bytes(), old)
 
     def test_missing_webkit_prints_distro_command(self) -> None:
         self.os_release.write_text('NAME="Fedora Linux"\nID=fedora\n')
@@ -193,7 +193,7 @@ class InstallScriptTests(unittest.TestCase):
     def test_deb_install_blocks(self) -> None:
         result = self.run_install(FAKE_DEB="1")
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("sudo apt remove morphix", result.stdout + result.stderr)
+        self.assertIn("sudo apt remove workbee", result.stdout + result.stderr)
         self.assertFalse(self.prefix.exists())
 
     def test_old_glibc_and_arm_rejected(self) -> None:
@@ -206,13 +206,13 @@ class InstallScriptTests(unittest.TestCase):
         self.install_old()
         result = self.run_install(FAKE_GUI_RUNNING="1")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        kills = [line for line in self.log.read_text().splitlines() if line.startswith("pkill -x morphix-gui")]
+        kills = [line for line in self.log.read_text().splitlines() if line.startswith("pkill -x workbee-gui")]
         self.assertTrue(kills, self.log.read_text())
         self.assertIn("bin=# OLD", kills[0])
         deadline = time.monotonic() + 5
-        while "morphix-gui started" not in self.log.read_text() and time.monotonic() < deadline:
+        while "workbee-gui started" not in self.log.read_text() and time.monotonic() < deadline:
             time.sleep(0.1)
-        self.assertIn("morphix-gui started", self.log.read_text())
+        self.assertIn("workbee-gui started", self.log.read_text())
 
     def test_finds_ldconfig_outside_user_path(self) -> None:
         # WHY: ldconfig nằm ở /sbin; PATH của người dùng thường trên Debian/openSUSE không có sbin.
@@ -221,20 +221,20 @@ class InstallScriptTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_refuses_foreign_lib_dir(self) -> None:
-        foreign = self.prefix / "lib/morphix"
+        foreign = self.prefix / "lib/workbee"
         foreign.mkdir(parents=True)
         (foreign / "data").write_text("của ứng dụng khác")
         result = self.run_install()
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual((foreign / "data").read_text(), "của ứng dụng khác")
-        self.assertFalse((self.prefix / "bin/morphix").exists())
+        self.assertFalse((self.prefix / "bin/workbee").exists())
 
     def test_refuses_foreign_binary(self) -> None:
         (self.prefix / "bin").mkdir(parents=True)
-        (self.prefix / "bin/morphix").write_text("khác")
+        (self.prefix / "bin/workbee").write_text("khác")
         result = self.run_install()
         self.assertNotEqual(result.returncode, 0)
-        self.assertEqual((self.prefix / "bin/morphix").read_text(), "khác")
+        self.assertEqual((self.prefix / "bin/workbee").read_text(), "khác")
 
     def test_needs_only_basic_tools(self) -> None:
         # WHY: ảnh tối giản (openSUSE Tumbleweed) không có awk; script phải chạy với bộ lệnh cơ bản.
@@ -244,24 +244,24 @@ class InstallScriptTests(unittest.TestCase):
     def test_refuses_when_disk_is_too_full_and_changes_nothing(self) -> None:
         # WHY: thiếu chỗ giữa chừng làm `mv` lỗi và để lại bản cài dở dang; kiểm dung lượng trước khi ghi gì.
         self.install_old()
-        before = {p: p.read_bytes() for p in (self.prefix / "bin/morphix",)}
+        before = {p: p.read_bytes() for p in (self.prefix / "bin/workbee",)}
         (self.fakebin / "df").write_text("#!/bin/sh\nprintf 'Filesystem 1K-blocks Used Available Use%% Mounted\\n/x 100 99 1 99%% /\\n'\n")
         (self.fakebin / "df").chmod(0o755)
         result = self.run_install()
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("dung lượng", result.stdout + result.stderr)
-        self.assertEqual((self.prefix / "bin/morphix").read_bytes(), before[self.prefix / "bin/morphix"])
-        self.assertFalse((self.prefix / "lib/morphix.new").exists())
-        self.assertEqual(list(self.prefix.glob(".morphix-stage*")), [])
+        self.assertEqual((self.prefix / "bin/workbee").read_bytes(), before[self.prefix / "bin/workbee"])
+        self.assertFalse((self.prefix / "lib/workbee.new").exists())
+        self.assertEqual(list(self.prefix.glob(".workbee-stage*")), [])
 
     def test_path_hint(self) -> None:
         result = self.run_install()
         self.assertIn("export PATH=", result.stdout)
 
     def test_integration_runs_unless_skipped(self) -> None:
-        result = self.run_install(MORPHIX_SKIP_INTEGRATION="")
+        result = self.run_install(WORKBEE_SKIP_INTEGRATION="")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("morphix install-integration", self.log.read_text())
+        self.assertIn("workbee install-integration", self.log.read_text())
 
 
     def sudo_calls(self) -> list[str]:
@@ -270,21 +270,21 @@ class InstallScriptTests(unittest.TestCase):
     def test_missing_nautilus_binding_installed_after_yes(self) -> None:
         self.add_nautilus()
         self.tty.write_text("\n")
-        result = self.run_install(piped=True, MORPHIX_NAUTILUS_DIRS=str(self.empty_dir))
+        result = self.run_install(piped=True, WORKBEE_NAUTILUS_DIRS=str(self.empty_dir))
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(self.sudo_calls(), ["sudo apt-get install -y python3-nautilus stdin=0"])
         self.assertIn("Đóng hết cửa sổ Files", result.stdout)
-        self.assertIn("Đã cài Morphix 0.2.0", result.stdout)
+        self.assertIn("Đã cài Workbee 0.2.0", result.stdout)
 
     def test_declined_binding_still_installs(self) -> None:
         self.add_nautilus()
         self.tty.write_text("n\n")
-        result = self.run_install(piped=True, MORPHIX_NAUTILUS_DIRS=str(self.empty_dir))
+        result = self.run_install(piped=True, WORKBEE_NAUTILUS_DIRS=str(self.empty_dir))
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(self.sudo_calls(), [])
         self.assertIn("sudo apt install python3-nautilus", result.stdout + result.stderr)
         self.assertIn("Scripts", result.stdout + result.stderr)
-        self.assertIn("Đã cài Morphix 0.2.0", result.stdout)
+        self.assertIn("Đã cài Workbee 0.2.0", result.stdout)
 
     def test_no_tty_never_runs_sudo(self) -> None:
         result = self.run_install(piped=True, FAKE_NO_WEBKIT="1")
@@ -298,7 +298,7 @@ class InstallScriptTests(unittest.TestCase):
         result = self.run_install(piped=True, FAKE_NO_WEBKIT="1")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(self.sudo_calls(), ["sudo apt-get install -y libwebkit2gtk-4.1-0 stdin=0"])
-        self.assertTrue((self.prefix / "bin/morphix").is_file())
+        self.assertTrue((self.prefix / "bin/workbee").is_file())
 
     def test_failed_required_install_stops(self) -> None:
         self.tty.write_text("\n")
@@ -310,14 +310,14 @@ class InstallScriptTests(unittest.TestCase):
     def test_root_installs_without_sudo(self) -> None:
         self.add_nautilus()
         self.tty.write_text("\n")
-        result = self.run_install(piped=True, FAKE_UID="0", MORPHIX_NAUTILUS_DIRS=str(self.empty_dir))
+        result = self.run_install(piped=True, FAKE_UID="0", WORKBEE_NAUTILUS_DIRS=str(self.empty_dir))
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(self.sudo_calls(), [])
         self.assertIn("apt-get install -y python3-nautilus stdin=0", self.log.read_text())
 
     def test_no_nautilus_no_prompt(self) -> None:
         self.tty.write_text("\n")
-        result = self.run_install(PATH=self.basic_path(), MORPHIX_NAUTILUS_DIRS=str(self.empty_dir))
+        result = self.run_install(PATH=self.basic_path(), WORKBEE_NAUTILUS_DIRS=str(self.empty_dir))
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(self.sudo_calls(), [])
         self.assertNotIn("cần cài thêm", result.stdout + result.stderr)
@@ -336,7 +336,7 @@ class InstallScriptTests(unittest.TestCase):
         self.os_release.write_text("ID=void\n")
         self.add_nautilus()
         self.tty.write_text("\n")
-        result = self.run_install(piped=True, MORPHIX_NAUTILUS_DIRS=str(self.empty_dir))
+        result = self.run_install(piped=True, WORKBEE_NAUTILUS_DIRS=str(self.empty_dir))
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(self.sudo_calls(), [])
         self.assertIn("nautilus-python", result.stderr)
@@ -346,14 +346,14 @@ class InstallScriptTests(unittest.TestCase):
         (self.fakebin / "sudo").unlink()
         self.add_nautilus()
         self.tty.write_text("\n")
-        result = self.run_install(piped=True, PATH=self.basic_path(), MORPHIX_NAUTILUS_DIRS=str(self.empty_dir))
+        result = self.run_install(piped=True, PATH=self.basic_path(), WORKBEE_NAUTILUS_DIRS=str(self.empty_dir))
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertNotIn("Cài luôn", result.stdout)
         self.assertIn("python3-nautilus", result.stdout)
 
     def test_no_tty_still_names_missing_packages(self) -> None:
         result = self.run_install(piped=True, FAKE_NO_WEBKIT="1")
-        self.assertIn("Morphix cần cài thêm: libwebkit2gtk-4.1-0", result.stdout)
+        self.assertIn("Workbee cần cài thêm: libwebkit2gtk-4.1-0", result.stdout)
 
 
     # --- AppIndicator của GNOME ---
@@ -438,7 +438,7 @@ class InstallScriptTests(unittest.TestCase):
             self.os_release.write_text(os_release)
             self.tty.write_text("\n")
             self.log.write_text("")
-            result = self.run_install(piped=True, MORPHIX_NAUTILUS_DIRS=str(self.empty_dir))
+            result = self.run_install(piped=True, WORKBEE_NAUTILUS_DIRS=str(self.empty_dir))
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertEqual(self.sudo_calls(), [expected], os_release)
 

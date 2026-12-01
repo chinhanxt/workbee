@@ -2,7 +2,7 @@
 # Tải ffmpeg gọn đã ghim trong packaging/ffmpeg-static.txt, kiểm SHA256, rồi cài binary và giấy phép của nó.
 # Dùng bởi build-tarball.sh để tarball Linux mang bản ffmpeg gọn đã ghim.
 # Usage: scripts/install-ffmpeg-slim.sh <đường dẫn binary đích> <thư mục doc đích> <thư mục làm việc>
-# Biến: MORPHIX_FFMPEG_STATIC_TARBALL (tarball tải sẵn, khỏi tải lại).
+# Biến: WORKBEE_FFMPEG_STATIC_TARBALL (tarball tải sẵn, khỏi tải lại).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -12,7 +12,7 @@ WORK="${3:?thiếu thư mục làm việc}"
 
 URL="$(sed -n 's/^URL: *//p' "$ROOT/packaging/ffmpeg-static.txt")"
 SHA256="$(sed -n 's/^SHA256: *//p' "$ROOT/packaging/ffmpeg-static.txt")"
-TARBALL="${MORPHIX_FFMPEG_STATIC_TARBALL:-$WORK/ffmpeg.tar.xz}"
+TARBALL="${WORKBEE_FFMPEG_STATIC_TARBALL:-$WORK/ffmpeg.tar.xz}"
 mkdir -p "$WORK"
 [ -f "$TARBALL" ] || curl -fsSL --retry 5 --retry-all-errors -o "$TARBALL" "$URL"
 echo "$SHA256  $TARBALL" | sha256sum -c --status - \

@@ -21,7 +21,7 @@ def workspace_version(root: Path) -> str:
 
 def check(root: Path, tag: str | None) -> str:
     version = workspace_version(root)
-    tauri = json.loads((root / "crates" / "morphix-gui" / "tauri.conf.json").read_text(encoding="utf-8"))["version"]
+    tauri = json.loads((root / "crates" / "workbee-gui" / "tauri.conf.json").read_text(encoding="utf-8"))["version"]
     if tauri != version:
         raise ValueError(f"tauri.conf.json ghi {tauri} nhưng workspace ghi {version}")
     if tag is not None and tag != f"v{version}":

@@ -2,7 +2,7 @@ imports.gi.versions.Gdk = "3.0";
 imports.gi.versions.Gtk = "3.0";
 
 const Gio = imports.gi.Gio;
-const morphixMenu = imports.fileItemMenu;
+const workbeeMenu = imports.fileItemMenu;
 
 function assertEqual(actual, expected, description) {
     if (JSON.stringify(actual) !== JSON.stringify(expected)) {
@@ -22,12 +22,12 @@ function localFileItem(uri, fileType = Gio.FileType.REGULAR) {
     };
 }
 
-const executable = "/usr/bin/morphix";
+const executable = "/usr/bin/workbee";
 const firstUri = "file:///tmp/a%20b%0A%27%24%28touch%20owned%29%3B.png";
 const secondUri = "file:///tmp/%E9%9B%AA.png";
 
 assertEqual(
-    morphixMenu.morphixCommandForSelection([
+    workbeeMenu.workbeeCommandForSelection([
         localFileItem(firstUri),
         localFileItem(secondUri),
     ]),
@@ -35,19 +35,19 @@ assertEqual(
     "multi-file selection keeps each URI in a separate argument"
 );
 assertEqual(
-    morphixMenu.morphixCommandForSelection([]),
+    workbeeMenu.workbeeCommandForSelection([]),
     [executable, "tray"],
     "background selection opens the app"
 );
 assertEqual(
-    morphixMenu.morphixCommandForSelection([
+    workbeeMenu.workbeeCommandForSelection([
         {...localFileItem(firstUri), isDirectory: true},
     ]),
     [executable, "tray", "--unsupported-selection"],
     "directory selection is reported as unsupported"
 );
 assertEqual(
-    morphixMenu.morphixCommandForSelection([
+    workbeeMenu.workbeeCommandForSelection([
         {
             ...localFileItem("smb://server/share/a.png"),
             file: {
@@ -60,4 +60,4 @@ assertEqual(
     "remote URI selection is reported as unsupported"
 );
 
-print("DING Morphix argv checks passed");
+print("DING Workbee argv checks passed");

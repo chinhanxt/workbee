@@ -3,21 +3,21 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 
-const source = fs.readFileSync(new URL('../ding/morphixMenu.js', import.meta.url), 'utf8');
+const source = fs.readFileSync(new URL('../ding/workbeeMenu.js', import.meta.url), 'utf8');
 const ctx = vm.createContext({ imports: {}, log() {} });
 vm.runInContext(source, ctx);
 const plain = (value) => JSON.parse(JSON.stringify(value));
 
 test('regular local files list actions', () =>
-  assert.deepEqual(plain(ctx.listCommand(['file:///a b.png'])), ['@MORPHIX@', '--json', 'menu', '--list', '--uris', 'file:///a b.png']));
+  assert.deepEqual(plain(ctx.listCommand(['file:///a b.png'])), ['@WORKBEE@', '--json', 'menu', '--list', '--uris', 'file:///a b.png']));
 test('invalid selection opens khay with error', () =>
-  assert.deepEqual(plain(ctx.commandForSelection(['file:///d'], false)), ['@MORPHIX@', 'tray', '--unsupported-selection']));
+  assert.deepEqual(plain(ctx.commandForSelection(['file:///d'], false)), ['@WORKBEE@', 'tray', '--unsupported-selection']));
 test('empty selection opens khay', () =>
-  assert.deepEqual(plain(ctx.commandForSelection([], true)), ['@MORPHIX@', 'tray']));
+  assert.deepEqual(plain(ctx.commandForSelection([], true)), ['@WORKBEE@', 'tray']));
 test('valid selection without listing opens the menu', () =>
-  assert.deepEqual(plain(ctx.commandForSelection(['file:///x.png'], true)), ['@MORPHIX@', 'menu', '--uris', 'file:///x.png']));
+  assert.deepEqual(plain(ctx.commandForSelection(['file:///x.png'], true)), ['@WORKBEE@', 'menu', '--uris', 'file:///x.png']));
 test('action command', () =>
-  assert.deepEqual(plain(ctx.actionCommand('image:webp', ['file:///x.png'])), ['@MORPHIX@', 'menu', '--action', 'image:webp', '--uris', 'file:///x.png']));
+  assert.deepEqual(plain(ctx.actionCommand('image:webp', ['file:///x.png'])), ['@WORKBEE@', 'menu', '--action', 'image:webp', '--uris', 'file:///x.png']));
 test('listing parses', () =>
   assert.deepEqual(plain(ctx.parseListing('{"items":[{"id":"a","label":"A","is_tool":false}],"too_many":false}')), { tooMany: false, items: [{ id: 'a', label: 'A', isTool: false }] }));
 test('broken listing is null', () => {
@@ -43,7 +43,7 @@ function fakeEnv() {
   return { env, menu, added, logs };
 }
 
-test('a stack marker never gets a Morphix item and never throws', () => {
+test('a stack marker never gets a Workbee item and never throws', () => {
   const { env, menu, added } = fakeEnv();
   const marker = { isStackMarker: true, file: 'text/plain' };
   env.addFileItems(menu, marker);

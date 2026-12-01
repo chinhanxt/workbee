@@ -1,4 +1,4 @@
-"""Chép file giấy phép của mọi crate Rust và gói npm (production) được nhúng vào binary Morphix.
+"""Chép file giấy phép của mọi crate Rust và gói npm (production) được nhúng vào binary Workbee.
 
 Usage: python3 scripts/collect-bundled-licenses.py <thư mục đầu ra>
 WHY: crate MIT/Apache/BSD và gói npm bị liên kết tĩnh hoặc gộp vào ui/dist; giấy phép của chúng yêu cầu
@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 ROOT: Path = Path(__file__).resolve().parents[1]
-UI: Path = ROOT / "crates/morphix-gui/ui"
+UI: Path = ROOT / "crates/workbee-gui/ui"
 LICENSE_NAME = re.compile(r"^(licen[cs]e|copying|copyright|notice|unlicense)([._-].*)?$", re.IGNORECASE)
 
 

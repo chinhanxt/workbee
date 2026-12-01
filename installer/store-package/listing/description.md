@@ -9,9 +9,9 @@ dùng từ ngữ để thao túng kết quả tìm kiếm):
 
 ## Tiếng Việt
 
-Morphix đổi định dạng, nén và xử lý file ngay trên máy của bạn. Không tải file lên mạng, không cần tài khoản.
+Workbee đổi định dạng, nén và xử lý file ngay trên máy của bạn. Không tải file lên mạng, không cần tài khoản.
 
-Bấm chuột phải lên file trong File Explorer, chọn Morphix, rồi chọn việc cần làm. File kết quả nằm cạnh file gốc; file gốc không bao giờ bị ghi đè.
+Bấm chuột phải lên file trong File Explorer, chọn Workbee, rồi chọn việc cần làm. File kết quả nằm cạnh file gốc; file gốc không bao giờ bị ghi đè.
 
 Tính năng:
 • Đổi định dạng ảnh, nén ảnh, đổi kích thước, xoá metadata
@@ -21,13 +21,13 @@ Tính năng:
 • Tạo và giải nén file ZIP, TAR.GZ, 7Z
 • Xử lý nhiều file cùng lúc, xem lại lịch sử các việc đã làm
 
-Morphix là phần mềm mã nguồn mở, giấy phép GPL-3.0.
+Workbee là phần mềm mã nguồn mở, giấy phép GPL-3.0.
 
 ## English
 
-Morphix converts, compresses and processes files on your own computer. Nothing is uploaded and no account is needed.
+Workbee converts, compresses and processes files on your own computer. Nothing is uploaded and no account is needed.
 
-Right-click a file in File Explorer, choose Morphix, and pick what to do. The result is saved next to the original, which is never overwritten.
+Right-click a file in File Explorer, choose Workbee, and pick what to do. The result is saved next to the original, which is never overwritten.
 
 Features:
 • Convert, compress and resize images, and remove metadata
@@ -37,4 +37,4 @@ Features:
 • Create and extract ZIP, TAR.GZ and 7Z archives
 • Process many files at once and review your history
 
-Morphix is open source under GPL-3.0.
+Workbee is open source under GPL-3.0.

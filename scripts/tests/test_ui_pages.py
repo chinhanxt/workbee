@@ -3,7 +3,7 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-UI = Path(__file__).resolve().parents[2] / "crates" / "morphix-gui" / "ui"
+UI = Path(__file__).resolve().parents[2] / "crates" / "workbee-gui" / "ui"
 
 
 class UiPagesTests(unittest.TestCase):

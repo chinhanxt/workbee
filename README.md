@@ -1,14 +1,16 @@
-# Morphix
+# Workbee
 
-Đổi định dạng, nén, đổi cỡ và xử lý file ngay trên máy của bạn (Windows, macOS và Linux), không gửi gì ra ngoài. Bấm chuột phải lên file (Windows, Linux), chọn Morphix rồi chọn việc cần làm; file kết quả nằm cạnh file gốc và file gốc không bao giờ bị ghi đè. Khi việc xong, Morphix gửi một thông báo hệ thống.
+Trợ lý văn phòng chạy ngay trên máy (Windows, macOS, Linux), không gửi gì ra ngoài: chuẩn hoá văn bản Word theo NĐ30, trộn thư, mẫu văn bản hành chính, trang in và công cụ Excel, đổi mã tiếng Việt, PDF và OCR, so sánh văn bản, đổi tên file hàng loạt, cùng đổi định dạng/nén ảnh, âm thanh, video, file nén. Bấm chuột phải lên file (Windows, Linux), chọn Workbee rồi chọn việc; file kết quả nằm cạnh file gốc, file gốc không bao giờ bị ghi đè.
 
-**Trang chủ và tải về:** https://morphix.neuro.io.vn
+**Tải về:** https://github.com/chinhanxt/workbee/releases
+
+Workbee phát triển từ [Morphix](https://github.com/NeuroDev204/morphix) (GPL-3.0) và Tiện ích văn phòng v3.1 (Minh Hải).
 
 Hỗ trợ: ảnh (JPG, PNG, WebP, AVIF, GIF, TIFF, BMP, sang PDF), âm thanh và video (MP3, M4A, WAV, FLAC, OGG, OPUS, MP4, MKV, WebM, MOV, AVI, GIF), văn bản và phụ đề (TXT, MD, SRT, VTT, CSV, TSV, HTML, DOCX), PDF sang TXT hoặc MD, nén/giải nén ZIP, TAR.GZ, 7Z.
 
 ## Tiện ích văn phòng
 
-Morphix gộp các tính năng của **Tiện ích văn phòng v3.1** (bản AutoIt + add-in VBA chỉ chạy trên Windows có Microsoft Office). Morphix sửa thẳng file DOCX/XLSX nên dùng được trên cả ba hệ điều hành mà **không cần cài Office**:
+Workbee gộp các tính năng của **Tiện ích văn phòng v3.1** (bản AutoIt + add-in VBA chỉ chạy trên Windows có Microsoft Office). Workbee sửa thẳng file DOCX/XLSX nên dùng được trên cả ba hệ điều hành mà **không cần cài Office**:
 
 - **Word:** font, cỡ chữ, khổ giấy, lề, giãn dòng, thụt lề; đánh số trang hoặc xoá số trang; xoay một số trang hoặc đổi hướng cả tài liệu; xoá và đếm Section; đầu trang, chân trang, mục lục; Heading theo Nghị định 30; sửa ngắt dòng mềm, khoảng trắng thừa, bảng bị tách đôi; đổi ngoặc kép; tác giả, xoá thông tin cá nhân, khoá chỉ xem.
 - **Excel:** số trang ở header/footer, thiết lập trang in (thu phóng vừa trang, lề, căn giữa, lặp dòng tiêu đề), chuẩn hoá ngày dd/mm/yyyy, khoá, dọn Name ẩn và style thừa.
@@ -20,47 +22,47 @@ Morphix gộp các tính năng của **Tiện ích văn phòng v3.1** (bản Aut
 - **OCR:** ảnh chụp, PDF scan → Word, TXT hoặc PDF tìm kiếm được (cần Tesseract có gói tiếng Việt).
 - **Excel nâng cao:** tách/ghép họ tên, đọc số thành chữ cả cột, chuẩn hoá họ tên và số điện thoại, tính tuổi/thâm niên, tô ô trùng (CCCD, mã), xoá dòng trống; gộp dữ liệu nhiều file, gộp sheet, tách mỗi sheet ra một file, hiện sheet ẩn; nén ảnh trong Word/Excel/PowerPoint.
 - **Tiện ích file:** so sánh hai văn bản (xuất bản so sánh Track Changes), đếm từ, đổi tên file hàng loạt có hoàn tác.
-- **Menu chuột phải trên file Word/Excel:** Sang PDF, Chuẩn hoá thể thức NĐ30, Trang in A4 vừa khổ, Ngày tháng dd/mm/yyyy, Đổi mã TCVN3/VNI → Unicode, Xoá thông tin cá nhân, Gỡ macro. Dòng lệnh: `morphix van-phong --action office:pdf file.docx`.
+- **Menu chuột phải trên file Word/Excel:** Sang PDF, Chuẩn hoá thể thức NĐ30, Trang in A4 vừa khổ, Ngày tháng dd/mm/yyyy, Đổi mã TCVN3/VNI → Unicode, Xoá thông tin cá nhân, Gỡ macro. Dòng lệnh: `workbee van-phong --action office:pdf file.docx`.
 
 Mỗi việc chạy trên một file hoặc cả thư mục. Mặc định kết quả ghi ra file mới `tên-vp.docx` cạnh file gốc.
 
 ## Cài đặt trên Windows
 
-- **Microsoft Store:** tìm "Morphix" trên Microsoft Store. Bản này đặt mục Morphix ngay trong menu chuột phải chính của Windows 11.
-- **Bản exe (`MorphixSetup.exe`):** tải từ [trang tải về của Morphix](https://morphix.neuro.io.vn), kèm file `MorphixSetup.exe.sha256` để đối chiếu (`certutil -hashfile MorphixSetup.exe SHA256`). Cài cho người dùng hiện tại, **không cần quyền quản trị**, và tự cài WebView2 Runtime nếu máy chưa có.
+- **Microsoft Store:** tìm "Workbee" trên Microsoft Store. Bản này đặt mục Workbee ngay trong menu chuột phải chính của Windows 11.
+- **Bản exe (`WorkbeeSetup.exe`):** tải từ [trang tải về của Workbee](https://github.com/chinhanxt/workbee/releases), kèm file `WorkbeeSetup.exe.sha256` để đối chiếu (`certutil -hashfile WorkbeeSetup.exe SHA256`). Cài cho người dùng hiện tại, **không cần quyền quản trị**, và tự cài WebView2 Runtime nếu máy chưa có.
 - **Cảnh báo SmartScreen:** bản exe chưa được ký số nên lần chạy đầu Windows hiện "Windows protected your PC". Bấm **More info** rồi **Run anyway**. Đối chiếu SHA256 ở trên nếu bạn muốn chắc file không bị thay.
-- **Vị trí menu:** trên Windows 10 mục Morphix nằm ngay trong menu chuột phải. Trên Windows 11, bản exe nằm trong **Show more options**; bản Store nằm ở menu chính.
-- Gỡ: Settings → Apps, hoặc `morphix uninstall-integration` rồi xoá thư mục cài.
+- **Vị trí menu:** trên Windows 10 mục Workbee nằm ngay trong menu chuột phải. Trên Windows 11, bản exe nằm trong **Show more options**; bản Store nằm ở menu chính.
+- Gỡ: Settings → Apps, hoặc `workbee uninstall-integration` rồi xoá thư mục cài.
 
 ## Cài đặt trên macOS
 
-- Tải `Morphix-<phiên bản>-macos-arm64.dmg` (Mac chip Apple M1 trở lên) hoặc `Morphix-<phiên bản>-macos-x64.dmg` (Mac chip Intel) từ [trang tải về](https://morphix.neuro.io.vn), kèm file `.sha256` để đối chiếu (`shasum -a 256 -c Morphix-*.dmg.sha256`).
-- Mở file `.dmg` rồi kéo **Morphix** vào **Applications**. Cần macOS 11 trở lên.
+- Tải `Workbee-<phiên bản>-macos-arm64.dmg` (Mac chip Apple M1 trở lên) hoặc `Workbee-<phiên bản>-macos-x64.dmg` (Mac chip Intel) từ [trang tải về](https://github.com/chinhanxt/workbee/releases), kèm file `.sha256` để đối chiếu (`shasum -a 256 -c Workbee-*.dmg.sha256`).
+- Mở file `.dmg` rồi kéo **Workbee** vào **Applications**. Cần macOS 11 trở lên.
 - **Bản chưa ký số và chưa notarize:** lần mở đầu macOS báo không mở được ứng dụng của nhà phát triển không xác định. Trong Applications, **chuột phải → Open → Open**. Trên macOS 15 trở lên: mở một lần cho macOS chặn, rồi vào **System Settings → Privacy & Security** và bấm **Open Anyway**.
-- macOS chưa có menu chuột phải trong Finder: mở Morphix từ Applications hoặc Launchpad rồi chọn file trong cửa sổ chính.
-- Đổi định dạng âm thanh và video cần ffmpeg: `brew install ffmpeg` (Morphix tự tìm trong `/opt/homebrew/bin` và `/usr/local/bin`). Ảnh, PDF, văn bản và tiện ích văn phòng dùng được ngay.
-- Gỡ: kéo Morphix từ Applications vào Thùng rác. Dữ liệu (lịch sử, cài đặt, log) nằm ở `~/Library/Application Support/Morphix`.
-- Tự dựng từ mã nguồn: chạy `scripts/ci/setup-macos-deps.sh` trước (tải PDFium cho đúng chip), rồi `npm ci && npm run build` trong `crates/morphix-gui/ui` và `ui/node_modules/.bin/tauri build --bundles app,dmg --features custom-protocol` trong `crates/morphix-gui`.
+- macOS chưa có menu chuột phải trong Finder: mở Workbee từ Applications hoặc Launchpad rồi chọn file trong cửa sổ chính.
+- Đổi định dạng âm thanh và video cần ffmpeg: `brew install ffmpeg` (Workbee tự tìm trong `/opt/homebrew/bin` và `/usr/local/bin`). Ảnh, PDF, văn bản và tiện ích văn phòng dùng được ngay.
+- Gỡ: kéo Workbee từ Applications vào Thùng rác. Dữ liệu (lịch sử, cài đặt, log) nằm ở `~/Library/Application Support/Workbee`.
+- Tự dựng từ mã nguồn: chạy `scripts/ci/setup-macos-deps.sh` trước (tải PDFium cho đúng chip), rồi `npm ci && npm run build` trong `crates/workbee-gui/ui` và `ui/node_modules/.bin/tauri build --bundles app,dmg --features custom-protocol` trong `crates/workbee-gui`.
 
 ## Cài đặt trên Linux
 
 ```bash
-curl -fsSL https://github.com/chinhanxt/morphix-van-phong/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/chinhanxt/workbee/releases/latest/download/install.sh | sh
 ```
 
 - Cài cho người dùng hiện tại vào `~/.local`; **chỉ hỏi mật khẩu sudo khi máy thiếu thư viện**. Chạy lại đúng lệnh trên để cập nhật.
 - Cần Linux x86_64, glibc 2.35 trở lên (Ubuntu 22.04+, Debian 12+, Fedora 36+, Arch, openSUSE Tumbleweed, Mint 21+…) và hai thư viện hệ thống `webkit2gtk-4.1`, `libayatana-appindicator3`. Thiếu thư viện, hoặc máy có Nautilus mà thiếu `nautilus-python`, thì lệnh cài hỏi `Cài luôn bằng sudo? [Y/n]` rồi tự cài bằng `apt`/`dnf`/`zypper`/`pacman`. Từ chối hoặc không có terminal để hỏi thì nó in đúng lệnh `sudo` để bạn tự chạy.
-- Menu chuột phải được thêm cho trình quản lý file có trên máy: Nautilus (Files), Dolphin, Nemo, Thunar, Caja. Mỗi việc là một mục trong submenu **Morphix**, bấm là chạy ngay, không mở cửa sổ nào:
-  - **Nautilus có `nautilus-python`:** submenu Morphix liệt kê đúng các việc hợp với các file đang chọn (đọc theo nội dung file), giống Windows.
-  - **Dolphin, Thunar:** submenu Morphix lọc theo loại file (ảnh, âm thanh, video, văn bản, PDF, file nén).
-  - **Nemo, Caja, và Nautilus thiếu `nautilus-python`:** chuột phải → Scripts → *Morphix việc nhanh* → nhóm loại file → việc.
-  - Ở hai kiểu sau menu liệt kê mọi việc của nhóm nên có thể có việc không hợp với file cụ thể (ví dụ PNG sang PNG); bấm vào sẽ hiện thông báo lỗi rõ ràng, không làm gì với file. `morphix doctor` cho biết máy bạn đang dùng menu động hay menu tĩnh.
+- Menu chuột phải được thêm cho trình quản lý file có trên máy: Nautilus (Files), Dolphin, Nemo, Thunar, Caja. Mỗi việc là một mục trong submenu **Workbee**, bấm là chạy ngay, không mở cửa sổ nào:
+  - **Nautilus có `nautilus-python`:** submenu Workbee liệt kê đúng các việc hợp với các file đang chọn (đọc theo nội dung file), giống Windows.
+  - **Dolphin, Thunar:** submenu Workbee lọc theo loại file (ảnh, âm thanh, video, văn bản, PDF, file nén).
+  - **Nemo, Caja, và Nautilus thiếu `nautilus-python`:** chuột phải → Scripts → *Workbee việc nhanh* → nhóm loại file → việc.
+  - Ở hai kiểu sau menu liệt kê mọi việc của nhóm nên có thể có việc không hợp với file cụ thể (ví dụ PNG sang PNG); bấm vào sẽ hiện thông báo lỗi rõ ràng, không làm gì với file. `workbee doctor` cho biết máy bạn đang dùng menu động hay menu tĩnh.
 - Lệnh trên cần `curl` (Kubuntu 24.04 live không có sẵn; cài bằng `sudo apt install curl`).
-- Gói Python của Nautilus (`nautilus-python` trên Fedora, Arch, openSUSE; `python3-nautilus` trên Debian, Ubuntu) cho menu động trong Files. Thiếu nó thì Files dùng menu Scripts như trên. `morphix doctor` sẽ in đúng lệnh nếu thiếu.
-- Trên GNOME chưa bật AppIndicator (icon khay), lệnh cài tự bật; nếu chưa cài thì hỏi rồi cài `gnome-shell-extension-appindicator`, sau đó cần đăng nhập lại. openSUSE không có gói này: cài từ extensions.gnome.org, hoặc dùng `morphix tray`.
-- Phím **Alt+C** (mở Morphix với các file đang chọn) chỉ có trên GNOME chạy X11. Trên Wayland và các desktop khác, dùng menu chuột phải.
-- **Menu chuột phải trên desktop GNOME** (Ubuntu và các bản GNOME có desktop icon): lệnh cài dựng một bản chép của DING mang menu Morphix một cấp như trong Files, không cần sudo. Cần đăng xuất rồi đăng nhập lại một lần; Morphix tự kiểm mỗi lần đăng nhập và quay lại DING gốc nếu bản chép lỗi. Muốn ẩn icon desktop khi đang dùng bản chép, tắt "Desktop Icons (Morphix)" trong ứng dụng Extensions.
-- Từng cài gói `.deb` trước đây: chạy `sudo apt remove morphix` rồi chạy lại lệnh curl.
+- Gói Python của Nautilus (`nautilus-python` trên Fedora, Arch, openSUSE; `python3-nautilus` trên Debian, Ubuntu) cho menu động trong Files. Thiếu nó thì Files dùng menu Scripts như trên. `workbee doctor` sẽ in đúng lệnh nếu thiếu.
+- Trên GNOME chưa bật AppIndicator (icon khay), lệnh cài tự bật; nếu chưa cài thì hỏi rồi cài `gnome-shell-extension-appindicator`, sau đó cần đăng nhập lại. openSUSE không có gói này: cài từ extensions.gnome.org, hoặc dùng `workbee tray`.
+- Phím **Alt+C** (mở Workbee với các file đang chọn) chỉ có trên GNOME chạy X11. Trên Wayland và các desktop khác, dùng menu chuột phải.
+- **Menu chuột phải trên desktop GNOME** (Ubuntu và các bản GNOME có desktop icon): lệnh cài dựng một bản chép của DING mang menu Workbee một cấp như trong Files, không cần sudo. Cần đăng xuất rồi đăng nhập lại một lần; Workbee tự kiểm mỗi lần đăng nhập và quay lại DING gốc nếu bản chép lỗi. Muốn ẩn icon desktop khi đang dùng bản chép, tắt "Desktop Icons (Workbee)" trong ứng dụng Extensions.
+- Từng cài gói `.deb` trước đây: chạy `sudo apt remove workbee` rồi chạy lại lệnh curl.
 
 ### Theo từng bản Linux
 
@@ -77,25 +79,25 @@ Lệnh cài giống nhau cho mọi bản. Khác nhau là thư viện hệ thốn
 | Ubuntu 24.04 và các biến thể (Kubuntu, Xubuntu, Ubuntu MATE, Linux Mint 22) | `sudo apt install libwebkit2gtk-4.1-0 libayatana-appindicator3-1` | `sudo apt install python3-nautilus` (chưa kiểm trên Ubuntu GNOME) | Kubuntu KDE, Xubuntu XFCE, Ubuntu MATE, Mint Cinnamon, X11 |
 
 - **Lệnh curl cần `curl`.** Kubuntu 24.04 live không có sẵn: `sudo apt update && sudo apt install curl`.
-- **Menu theo trình quản lý file:** GNOME Files → Morphix (có `nautilus-python`) hoặc Scripts → Morphix việc nhanh (không có); KDE Dolphin → Morphix; Xfce Thunar → Morphix; Cinnamon (Nemo) và MATE (Caja) → Scripts → Morphix việc nhanh. Nemo và Caja chưa từng kiểm được vì máy thử không có các trình quản lý này.
+- **Menu theo trình quản lý file:** GNOME Files → Workbee (có `nautilus-python`) hoặc Scripts → Workbee việc nhanh (không có); KDE Dolphin → Workbee; Xfce Thunar → Workbee; Cinnamon (Nemo) và MATE (Caja) → Scripts → Workbee việc nhanh. Nemo và Caja chưa từng kiểm được vì máy thử không có các trình quản lý này.
 - **GNOME Wayland:** không có phím Alt+C; dùng chuột phải.
-- **GNOME X11:** Alt+C mở Morphix với các file đang chọn (chưa kiểm trên máy thật).
-- **Tray (icon khay) trên GNOME:** GNOME Fedora, Debian, Arch và openSUSE không có sẵn AppIndicator. Lệnh cài curl hỏi rồi tự cài và bật (trừ openSUSE, không có gói: cài từ extensions.gnome.org); cài xong đăng nhập lại. Không muốn cài thì dùng `morphix tray`.
-- **Kiểm tra lại:** `morphix doctor` liệt kê từng tích hợp và báo đúng lệnh còn thiếu.
+- **GNOME X11:** Alt+C mở Workbee với các file đang chọn (chưa kiểm trên máy thật).
+- **Tray (icon khay) trên GNOME:** GNOME Fedora, Debian, Arch và openSUSE không có sẵn AppIndicator. Lệnh cài curl hỏi rồi tự cài và bật (trừ openSUSE, không có gói: cài từ extensions.gnome.org); cài xong đăng nhập lại. Không muốn cài thì dùng `workbee tray`.
+- **Kiểm tra lại:** `workbee doctor` liệt kê từng tích hợp và báo đúng lệnh còn thiếu.
 
-Cài một phiên bản cụ thể: `curl -fsSL …/install.sh | MORPHIX_VERSION=v0.1.7 sh`.
+Cài một phiên bản cụ thể: `curl -fsSL …/install.sh | WORKBEE_VERSION=v0.1.7 sh`.
 
 ## Gỡ cài đặt
 
 ```bash
-morphix uninstall
+workbee uninstall
 ```
 
-Gỡ chương trình và các mục menu; dữ liệu của bạn (`~/.local/share/morphix`: lịch sử, cài đặt, log) được giữ lại.
+Gỡ chương trình và các mục menu; dữ liệu của bạn (`~/.local/share/workbee`: lịch sử, cài đặt, log) được giữ lại.
 ## Dòng lệnh
 
-`morphix --help` liệt kê mọi lệnh, ví dụ `morphix convert --to webp ảnh.png`, `morphix doctor` để kiểm tra cài đặt.
+`workbee --help` liệt kê mọi lệnh, ví dụ `workbee convert --to webp ảnh.png`, `workbee doctor` để kiểm tra cài đặt.
 
 ## Giấy phép
 
-Morphix phát hành theo [GPL-3.0-or-later](LICENSE). ffmpeg và PDFium đi kèm có giấy phép riêng, xem `packaging/LICENSES-THIRD-PARTY.md`.
+Workbee phát hành theo [GPL-3.0-or-later](LICENSE). ffmpeg và PDFium đi kèm có giấy phép riêng, xem `packaging/LICENSES-THIRD-PARTY.md`.

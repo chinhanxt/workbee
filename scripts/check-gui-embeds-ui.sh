@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Kiểm tra binary morphix-gui đã nhúng UI đã build (ui/dist) thay vì nạp dev server.
+# Kiểm tra binary workbee-gui đã nhúng UI đã build (ui/dist) thay vì nạp dev server.
 # WHY: thiếu feature custom-protocol thì Tauri nạp devUrl localhost:5173 và không nhúng asset, nên
 # cửa sổ báo "Could not connect to localhost". Hai điều kiện dưới đây đều phải đúng:
 #   1. có tên asset đã băm của bundle (assets/khay-*.js) và khay.html: chứng minh ui/dist được nhúng;

@@ -13,7 +13,7 @@ foreach ($name in "FFMPEG_URL", "FFMPEG_SHA256", "PDFIUM_URL", "PDFIUM_SHA256", 
     if (-not $deps.ContainsKey($name)) { throw "packaging\windows-deps.txt thiếu $name" }
 }
 
-$work = Join-Path ([System.IO.Path]::GetTempPath()) ("morphix-deps-" + [guid]::NewGuid())
+$work = Join-Path ([System.IO.Path]::GetTempPath()) ("workbee-deps-" + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $work | Out-Null
 
 function Get-Pinned([string] $Url, [string] $Sha256, [string] $Destination) {
@@ -40,7 +40,7 @@ $pdfiumDll = Join-Path $pdfiumDir "bin\pdfium.dll"
 if (-not (Test-Path $pdfiumDll)) { throw "gói PDFium không có bin\pdfium.dll" }
 foreach ($destination in $bundle, $store, $pdfiumLib) { Copy-Item $pdfiumDll (Join-Path $destination "pdfium.dll") -Force }
 
-# ffmpeg: chỉ lấy ffmpeg.exe (Morphix không dùng ffprobe hay ffplay).
+# ffmpeg: chỉ lấy ffmpeg.exe (Workbee không dùng ffprobe hay ffplay).
 $ffmpegZip = Join-Path $work "ffmpeg.zip"
 Get-Pinned $deps.FFMPEG_URL $deps.FFMPEG_SHA256 $ffmpegZip
 $ffmpegDir = Join-Path $work "ffmpeg"

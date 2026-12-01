@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lấy văn bản giấy phép của mọi thành phần trong ffmpeg gọn của Morphix, từ đúng các tarball nguồn đã ghim.
+"""Lấy văn bản giấy phép của mọi thành phần trong ffmpeg gọn của Workbee, từ đúng các tarball nguồn đã ghim.
 
 Usage: collect-ffmpeg-licenses.py <thư mục chứa các tarball nguồn> <thư mục đầu ra>
 WHY: giấy phép BSD/LGPL/GPL của các thư viện đóng kèm yêu cầu giữ nguyên văn bản thông báo khi phân phối bản dựng.

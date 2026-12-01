@@ -132,12 +132,12 @@ def install_gi_stubs(nautilus_versions: tuple[str, ...] = ("4.0", "4.1")) -> Non
 
 def load_menu_module(nautilus_versions: tuple[str, ...] = ("4.0", "4.1")) -> types.ModuleType:
     previous: dict[str, types.ModuleType | None] = {
-        name: sys.modules.get(name) for name in ("gi", "gi.repository", "morphix_menu")
+        name: sys.modules.get(name) for name in ("gi", "gi.repository", "workbee_menu")
     }
     install_gi_stubs(nautilus_versions)
-    sys.modules.pop("morphix_menu", None)
+    sys.modules.pop("workbee_menu", None)
     try:
-        return importlib.import_module("morphix_menu")
+        return importlib.import_module("workbee_menu")
     finally:
         for name, module in previous.items():
             if module is None:
@@ -170,8 +170,8 @@ class NautilusMenuTests(unittest.TestCase):
         FakeSubprocess.calls.clear()
         FakeSubprocess.error = None
         FakeAlertDialog.instances.clear()
-        # WHY mặc định không có morphix: các test cũ kiểm đường lùi (một mục mở Khay), và máy chạy test
-        # có thể đã cài /usr/bin/morphix thật.
+        # WHY mặc định không có workbee: các test cũ kiểm đường lùi (một mục mở Khay), và máy chạy test
+        # có thể đã cài /usr/bin/workbee thật.
         patcher = patch.object(menu.subprocess, "run", side_effect=FileNotFoundError)
         self.run = patcher.start()
         self.addCleanup(patcher.stop)
@@ -179,7 +179,7 @@ class NautilusMenuTests(unittest.TestCase):
     def test_selection_preserves_argv(self) -> None:
         self.assertEqual(
             menu.command_for_selection(["file:///tmp/a%20b.png"], True),
-            ["/usr/bin/morphix", "menu", "--uris", "file:///tmp/a%20b.png"],
+            ["/usr/bin/workbee", "menu", "--uris", "file:///tmp/a%20b.png"],
         )
 
     def test_provider_requires_gtk4_and_newest_nautilus_api(self) -> None:
@@ -196,39 +196,39 @@ class NautilusMenuTests(unittest.TestCase):
     def test_background_opens_app(self) -> None:
         self.assertEqual(
             menu.command_for_selection([], True),
-            ["/usr/bin/morphix", "tray"],
+            ["/usr/bin/workbee", "tray"],
         )
 
     def test_mixed_selection_reports_unsupported(self) -> None:
         self.assertEqual(
             menu.command_for_selection(["file:///tmp/a.png", "smb://host/b.png"], False),
-            ["/usr/bin/morphix", "tray", "--unsupported-selection"],
+            ["/usr/bin/workbee", "tray", "--unsupported-selection"],
         )
 
-    def test_provider_adds_one_morphix_item_for_file_and_background(self) -> None:
-        provider: object = menu.MorphixMenuProvider()
+    def test_provider_adds_one_workbee_item_for_file_and_background(self) -> None:
+        provider: object = menu.WorkbeeMenuProvider()
         file_items: list[FakeMenuItem] = provider.get_file_items(
             [FakeFileInfo("file:///tmp/a.png")]
         )
         background_items: list[FakeMenuItem] = provider.get_background_items(
             FakeFileInfo("file:///tmp")
         )
-        self.assertEqual([item.label for item in file_items], ["Morphix"])
-        self.assertEqual([item.label for item in background_items], ["Morphix"])
+        self.assertEqual([item.label for item in file_items], ["Workbee"])
+        self.assertEqual([item.label for item in background_items], ["Workbee"])
 
     def test_shell_characters_remain_one_uri_argument(self) -> None:
         uri: str = "file:///tmp/%E1%BA%A2nh%0A%22%24%28%29%3B.png"
-        provider: object = menu.MorphixMenuProvider()
+        provider: object = menu.WorkbeeMenuProvider()
         item: FakeMenuItem = provider.get_file_items([FakeFileInfo(uri)])[0]
         item.activate()
         self.assertEqual(
             FakeSubprocess.calls[0][0],
-            ["/usr/bin/morphix", "menu", "--uris", uri],
+            ["/usr/bin/workbee", "menu", "--uris", uri],
         )
         self.assertEqual(FakeAlertDialog.instances, [])
 
     def test_nonregular_or_remote_selection_uses_unsupported_route(self) -> None:
-        provider: object = menu.MorphixMenuProvider()
+        provider: object = menu.WorkbeeMenuProvider()
         for file_info in [
             FakeFileInfo("file:///tmp/folder", "DIRECTORY"),
             FakeFileInfo("smb://host/share/a.png"),
@@ -239,23 +239,23 @@ class NautilusMenuTests(unittest.TestCase):
                 items[0].activate()
                 self.assertEqual(
                     FakeSubprocess.calls[0][0],
-                    ["/usr/bin/morphix", "tray", "--unsupported-selection"],
+                    ["/usr/bin/workbee", "tray", "--unsupported-selection"],
                 )
 
     def test_spawn_error_is_logged_and_shown_in_a_fixed_alert(self) -> None:
         FakeSubprocess.error = OSError("spawn details")
-        provider: object = menu.MorphixMenuProvider()
+        provider: object = menu.WorkbeeMenuProvider()
         item: FakeMenuItem = provider.get_file_items(
             [FakeFileInfo("file:///tmp/a.png")]
         )[0]
-        with self.assertLogs("morphix.nautilus", level="ERROR") as captured:
+        with self.assertLogs("workbee.nautilus", level="ERROR") as captured:
             item.activate()
         self.assertEqual(len(FakeAlertDialog.instances), 1)
         self.assertTrue(FakeAlertDialog.instances[0].shown)
         self.assertIsNotNone(captured.records[0].exc_info)
         self.assertEqual(
             FakeAlertDialog.instances[0].message,
-            "Không thể mở Morphix. Hãy kiểm tra cài đặt rồi thử lại.",
+            "Không thể mở Workbee. Hãy kiểm tra cài đặt rồi thử lại.",
         )
 
     # ---- submenu động: một mục con cho mỗi việc áp dụng được ----
@@ -263,14 +263,14 @@ class NautilusMenuTests(unittest.TestCase):
     def test_list_command(self) -> None:
         self.assertEqual(
             menu.list_command(["file:///tmp/a%20b.png"]),
-            ["/usr/bin/morphix", "--json", "menu", "--list", "--uris", "file:///tmp/a%20b.png"],
+            ["/usr/bin/workbee", "--json", "menu", "--list", "--uris", "file:///tmp/a%20b.png"],
         )
 
     def test_action_command(self) -> None:
         self.assertEqual(
             menu.action_command("convert:webp", ["file:///tmp/a.png", "file:///tmp/b.png"]),
             [
-                "/usr/bin/morphix",
+                "/usr/bin/workbee",
                 "menu",
                 "--action",
                 "convert:webp",
@@ -297,26 +297,26 @@ class NautilusMenuTests(unittest.TestCase):
     def test_valid_listing_becomes_one_submenu_with_an_item_per_action(self) -> None:
         self.run.side_effect = None
         self.run.return_value = completed(LISTING_PNG)
-        provider: object = menu.MorphixMenuProvider()
+        provider: object = menu.WorkbeeMenuProvider()
         items: list[FakeMenuItem] = provider.get_file_items([FakeFileInfo("file:///tmp/a.png")])
-        self.assertEqual([item.label for item in items], ["Morphix"])
+        self.assertEqual([item.label for item in items], ["Workbee"])
         sub = items[0].submenu.get_items()
         self.assertEqual([item.label for item in sub], ["PDF", "WebP", "Nén ảnh"])
         sub[1].activate()
         self.assertEqual(
             FakeSubprocess.calls[0][0],
-            ["/usr/bin/morphix", "menu", "--action", "convert:webp", "--uris", "file:///tmp/a.png"],
+            ["/usr/bin/workbee", "menu", "--action", "convert:webp", "--uris", "file:///tmp/a.png"],
         )
 
     def test_empty_listing_adds_no_menu_item(self) -> None:
         self.run.side_effect = None
         self.run.return_value = completed('{"too_many": false, "items": []}')
-        provider: object = menu.MorphixMenuProvider()
+        provider: object = menu.WorkbeeMenuProvider()
         self.assertEqual(provider.get_file_items([FakeFileInfo("file:///tmp/a.rar")]), [])
 
     def test_too_many_files_do_not_call_cli(self) -> None:
         files = [FakeFileInfo(f"file:///tmp/{n}.png") for n in range(menu.MAX_FILES + 1)]
-        provider: object = menu.MorphixMenuProvider()
+        provider: object = menu.WorkbeeMenuProvider()
         items: list[FakeMenuItem] = provider.get_file_items(files)
         self.run.assert_not_called()
         sub = items[0].submenu.get_items()
@@ -325,14 +325,14 @@ class NautilusMenuTests(unittest.TestCase):
         self.assertEqual(menu.TOO_MANY_LABEL, "Chọn quá nhiều file (tối đa 100)")
 
     def test_timeout_falls_back_to_tray_item(self) -> None:
-        self.run.side_effect = subprocess.TimeoutExpired(cmd="morphix", timeout=0.3)
-        provider: object = menu.MorphixMenuProvider()
+        self.run.side_effect = subprocess.TimeoutExpired(cmd="workbee", timeout=0.3)
+        provider: object = menu.WorkbeeMenuProvider()
         items: list[FakeMenuItem] = provider.get_file_items([FakeFileInfo("file:///tmp/a.png")])
-        self.assertEqual([item.label for item in items], ["Morphix"])
+        self.assertEqual([item.label for item in items], ["Workbee"])
         self.assertIsNone(items[0].submenu)
         items[0].activate()
         self.assertEqual(
-            FakeSubprocess.calls[0][0], ["/usr/bin/morphix", "menu", "--uris", "file:///tmp/a.png"]
+            FakeSubprocess.calls[0][0], ["/usr/bin/workbee", "menu", "--uris", "file:///tmp/a.png"]
         )
         self.assertEqual(self.run.call_args.kwargs["timeout"], menu.LIST_TIMEOUT_SECONDS)
         self.assertEqual(menu.LIST_TIMEOUT_SECONDS, 0.3)
@@ -340,32 +340,32 @@ class NautilusMenuTests(unittest.TestCase):
     def test_undecodable_cli_output_still_falls_back_to_tray_item(self) -> None:
         # Locale không phải UTF-8 hoặc byte rác trên stdout làm `text=True` ném UnicodeDecodeError.
         self.run.side_effect = UnicodeDecodeError("ascii", b"\xe1", 0, 1, "ordinal not in range")
-        provider: object = menu.MorphixMenuProvider()
+        provider: object = menu.WorkbeeMenuProvider()
         items: list[FakeMenuItem] = provider.get_file_items([FakeFileInfo("file:///tmp/a.png")])
-        self.assertEqual([item.label for item in items], ["Morphix"])
+        self.assertEqual([item.label for item in items], ["Workbee"])
         self.assertIsNone(items[0].submenu)
 
     def test_listing_is_decoded_as_utf8_regardless_of_locale(self) -> None:
         self.run.side_effect = None
         self.run.return_value = completed(LISTING_PNG)
-        menu.MorphixMenuProvider().get_file_items([FakeFileInfo("file:///tmp/a.png")])
+        menu.WorkbeeMenuProvider().get_file_items([FakeFileInfo("file:///tmp/a.png")])
         self.assertEqual(self.run.call_args.kwargs.get("encoding"), "utf-8")
 
     def test_failed_or_garbled_cli_falls_back_to_tray_item(self) -> None:
-        provider: object = menu.MorphixMenuProvider()
+        provider: object = menu.WorkbeeMenuProvider()
         for result in [completed(LISTING_PNG, returncode=1), completed("không phải JSON")]:
             with self.subTest(stdout=result.stdout, code=result.returncode):
                 self.run.side_effect = None
                 self.run.return_value = result
                 provider._cache = None
                 items = provider.get_file_items([FakeFileInfo("file:///tmp/a.png")])
-                self.assertEqual([item.label for item in items], ["Morphix"])
+                self.assertEqual([item.label for item in items], ["Workbee"])
                 self.assertIsNone(items[0].submenu)
 
     def test_second_call_with_same_selection_uses_cache(self) -> None:
         self.run.side_effect = None
         self.run.return_value = completed(LISTING_PNG)
-        provider: object = menu.MorphixMenuProvider()
+        provider: object = menu.WorkbeeMenuProvider()
         selection = [FakeFileInfo("file:///tmp/a.png")]
         provider.get_file_items(selection)
         provider.get_file_items(selection)
@@ -374,8 +374,8 @@ class NautilusMenuTests(unittest.TestCase):
         self.assertEqual(self.run.call_count, 2)
 
     def test_a_failed_listing_is_cached_too_so_nautilus_is_not_stalled_twice(self) -> None:
-        self.run.side_effect = subprocess.TimeoutExpired(cmd="morphix", timeout=0.3)
-        provider: object = menu.MorphixMenuProvider()
+        self.run.side_effect = subprocess.TimeoutExpired(cmd="workbee", timeout=0.3)
+        provider: object = menu.WorkbeeMenuProvider()
         selection = [FakeFileInfo("file:///tmp/a.png")]
         provider.get_file_items(selection)
         provider.get_file_items(selection)
@@ -383,8 +383,8 @@ class NautilusMenuTests(unittest.TestCase):
 
     def test_a_failed_listing_is_retried_after_it_expires(self) -> None:
         # Lần hỏi đầu có thể chậm (đĩa nguội); không được ghim lựa chọn đó vào mục dự phòng mãi mãi.
-        self.run.side_effect = subprocess.TimeoutExpired(cmd="morphix", timeout=0.3)
-        provider: object = menu.MorphixMenuProvider()
+        self.run.side_effect = subprocess.TimeoutExpired(cmd="workbee", timeout=0.3)
+        provider: object = menu.WorkbeeMenuProvider()
         selection = [FakeFileInfo("file:///tmp/a.png")]
         with patch.object(menu.time, "monotonic", side_effect=[100.0, 100.5, 100.5 + menu.FAILED_LISTING_TTL_SECONDS + 1]):
             provider.get_file_items(selection)  # hỏng, nhớ lúc 100.0
@@ -399,7 +399,7 @@ class NautilusMenuTests(unittest.TestCase):
     def test_a_good_listing_does_not_expire(self) -> None:
         self.run.side_effect = None
         self.run.return_value = completed(LISTING_PNG)
-        provider: object = menu.MorphixMenuProvider()
+        provider: object = menu.WorkbeeMenuProvider()
         selection = [FakeFileInfo("file:///tmp/a.png")]
         with patch.object(menu.time, "monotonic", side_effect=[0.0, 0.1, 9999.0]):
             provider.get_file_items(selection)

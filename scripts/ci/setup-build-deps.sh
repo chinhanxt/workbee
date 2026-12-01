@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cài thư viện dựng Morphix và tải PDFium đã ghim (dùng chung cho CI và container Ubuntu 22.04).
+# Cài thư viện dựng Workbee và tải PDFium đã ghim (dùng chung cho CI và container Ubuntu 22.04).
 # Chạy bằng root (container) hoặc qua sudo (runner GitHub).
 set -euo pipefail
 

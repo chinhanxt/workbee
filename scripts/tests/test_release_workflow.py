@@ -58,7 +58,7 @@ class ReleaseWorkflowTests(unittest.TestCase):
         self.assertEqual(sorted(downloaded), ["macos-dmg-arm64", "macos-dmg-x64", "tarball", "windows-setup"])
         text = self.steps_text(publish)
         self.assertNotIn("msix", text.lower())
-        self.assertIn("MorphixSetup.exe", text)
+        self.assertIn("WorkbeeSetup.exe", text)
 
     # ---- macOS: .dmg cho Apple Silicon và Intel ----
 
@@ -99,7 +99,7 @@ class WindowsSmokeTests(unittest.TestCase):
         self.assertEqual(smoke["needs"], "windows")
         self.assertEqual(smoke["runs-on"], "windows-latest")
         runs = " ".join(str(step.get("run", "")) for step in smoke["steps"])
-        self.assertIn("scripts/ci/smoke-windows-installer.ps1 -Setup dist/MorphixSetup.exe", runs)
+        self.assertIn("scripts/ci/smoke-windows-installer.ps1 -Setup dist/WorkbeeSetup.exe", runs)
         self.assertIn("smoke-windows", jobs["publish"]["needs"])
 
     def test_smoke_evidence_is_kept_even_when_it_fails(self) -> None:
@@ -123,7 +123,7 @@ class WindowsSmokeTests(unittest.TestCase):
         self.assertTrue(build)
         self.assertEqual(build[0].get("if"), "inputs.tag == ''")
         cargo = " ".join(str(step.get("run", "")) for step in steps)
-        self.assertIn("--features morphix-gui/custom-protocol", cargo)
+        self.assertIn("--features workbee-gui/custom-protocol", cargo)
 
 
 class CiWorkflowTests(unittest.TestCase):
@@ -161,7 +161,7 @@ class MacosDepsTests(unittest.TestCase):
 
     def test_bundle_resources_point_at_the_downloaded_dylib(self) -> None:
         import json
-        config = json.loads((ROOT / "crates/morphix-gui/tauri.macos.conf.json").read_text(encoding="utf-8"))
+        config = json.loads((ROOT / "crates/workbee-gui/tauri.macos.conf.json").read_text(encoding="utf-8"))
         resources = config["bundle"]["resources"]
         self.assertEqual(resources["../../third_party/pdfium/lib/libpdfium.dylib"], "pdfium/libpdfium.dylib")
         script = (ROOT / "scripts/ci/setup-macos-deps.sh").read_text(encoding="utf-8")

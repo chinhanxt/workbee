@@ -7,9 +7,9 @@
   xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
   IgnorableNamespaces="uap uap10 com desktop4 rescap">
-  <Identity Name="vansy.Morphix" Publisher="CN=0598AC77-D507-46F5-BEE0-72AE967ED94F" Version="0.1.7.0" ProcessorArchitecture="x64" />
+  <Identity Name="vansy.Workbee" Publisher="CN=0598AC77-D507-46F5-BEE0-72AE967ED94F" Version="0.1.7.0" ProcessorArchitecture="x64" />
   <Properties>
-    <DisplayName>Morphix</DisplayName>
+    <DisplayName>Workbee</DisplayName>
     <PublisherDisplayName>vansy</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -24,20 +24,20 @@
     <rescap:Capability Name="runFullTrust" />
   </Capabilities>
   <Applications>
-    <Application Id="Morphix" Executable="morphix-gui.exe" EntryPoint="Windows.FullTrustApplication" uap10:Parameters="--show-khay">
-      <uap:VisualElements DisplayName="Morphix" Description="Chuyển đổi file ngay trên máy" BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
+    <Application Id="Workbee" Executable="workbee-gui.exe" EntryPoint="Windows.FullTrustApplication" uap10:Parameters="--show-khay">
+      <uap:VisualElements DisplayName="Workbee" Description="Chuyển đổi file ngay trên máy" BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
       <Extensions>
         <com:Extension Category="windows.comServer">
           <com:ComServer>
-            <com:ExeServer Executable="morphix-gui.exe" Arguments="-Embedding">
-              <com:Class Id="9B4E2C1A-7D3F-4E8B-A6C5-2F1E0D9C8B7A" DisplayName="Morphix" />
+            <com:ExeServer Executable="workbee-gui.exe" Arguments="-Embedding">
+              <com:Class Id="2E486523-49E8-4032-A0CE-CAA7C3B48DE2" DisplayName="Workbee" />
             </com:ExeServer>
           </com:ComServer>
         </com:Extension>
         <desktop4:Extension Category="windows.fileExplorerContextMenus">
           <desktop4:FileExplorerContextMenus>
             <desktop4:ItemType Type="*">
-              <desktop4:Verb Id="Morphix" Clsid="9B4E2C1A-7D3F-4E8B-A6C5-2F1E0D9C8B7A" />
+              <desktop4:Verb Id="Workbee" Clsid="2E486523-49E8-4032-A0CE-CAA7C3B48DE2" />
             </desktop4:ItemType>
           </desktop4:FileExplorerContextMenus>
         </desktop4:Extension>

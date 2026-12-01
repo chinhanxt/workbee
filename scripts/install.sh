@@ -1,26 +1,26 @@
 #!/bin/sh
-# Cài Morphix cho người dùng hiện tại; chỉ hỏi sudo khi máy thiếu gói hệ thống:
-#   curl -fsSL https://github.com/chinhanxt/morphix-van-phong/releases/latest/download/install.sh | sh
-# Chạy lại để cập nhật. Gỡ: morphix uninstall.
-# Biến: MORPHIX_VERSION (vd v0.2.0; trống = mới nhất), MORPHIX_PREFIX (mặc định ~/.local),
-#       MORPHIX_RELEASE_BASE, MORPHIX_OS_RELEASE, MORPHIX_SKIP_INTEGRATION, MORPHIX_TTY,
-#       MORPHIX_NAUTILUS_DIRS (chỉ dùng khi test).
+# Cài Workbee cho người dùng hiện tại; chỉ hỏi sudo khi máy thiếu gói hệ thống:
+#   curl -fsSL https://github.com/chinhanxt/workbee/releases/latest/download/install.sh | sh
+# Chạy lại để cập nhật. Gỡ: workbee uninstall.
+# Biến: WORKBEE_VERSION (vd v0.2.0; trống = mới nhất), WORKBEE_PREFIX (mặc định ~/.local),
+#       WORKBEE_RELEASE_BASE, WORKBEE_OS_RELEASE, WORKBEE_SKIP_INTEGRATION, WORKBEE_TTY,
+#       WORKBEE_NAUTILUS_DIRS (chỉ dùng khi test).
 set -eu
 
-ASSET=morphix-x86_64-linux.tar.gz
-REPO_URL=https://github.com/chinhanxt/morphix-van-phong/releases
-PREFIX="${MORPHIX_PREFIX:-$HOME/.local}"
-OS_RELEASE="${MORPHIX_OS_RELEASE:-/etc/os-release}"
-if [ -n "${MORPHIX_RELEASE_BASE:-}" ]; then
-    BASE="$MORPHIX_RELEASE_BASE"
-elif [ -n "${MORPHIX_VERSION:-}" ]; then
-    BASE="$REPO_URL/download/$MORPHIX_VERSION"
+ASSET=workbee-x86_64-linux.tar.gz
+REPO_URL=https://github.com/chinhanxt/workbee/releases
+PREFIX="${WORKBEE_PREFIX:-$HOME/.local}"
+OS_RELEASE="${WORKBEE_OS_RELEASE:-/etc/os-release}"
+if [ -n "${WORKBEE_RELEASE_BASE:-}" ]; then
+    BASE="$WORKBEE_RELEASE_BASE"
+elif [ -n "${WORKBEE_VERSION:-}" ]; then
+    BASE="$REPO_URL/download/$WORKBEE_VERSION"
 else
     BASE="$REPO_URL/latest/download"
 fi
 
 fail() {
-    printf 'Morphix: %s\n' "$1" >&2
+    printf 'Workbee: %s\n' "$1" >&2
     exit 1
 }
 
@@ -28,38 +28,38 @@ fail() {
 os="$(uname -s)"
 arch="$(uname -m)"
 [ "$os" = Linux ] && [ "$arch" = x86_64 ] \
-    || fail "Morphix hiện chỉ hỗ trợ Linux x86_64 (máy này: $os $arch)."
+    || fail "Workbee hiện chỉ hỗ trợ Linux x86_64 (máy này: $os $arch)."
 
 # 2. glibc ≥ 2.35 (binary được dựng trên Ubuntu 22.04).
 # WHY không dùng awk: ảnh tối giản (openSUSE Tumbleweed) không có awk.
 glibc="$(getconf GNU_LIBC_VERSION 2>/dev/null || true)"
 glibc="${glibc#glibc }"
-[ -n "$glibc" ] || fail "Không xác định được phiên bản glibc; Morphix cần glibc 2.35 trở lên."
+[ -n "$glibc" ] || fail "Không xác định được phiên bản glibc; Workbee cần glibc 2.35 trở lên."
 if [ "$(printf '%s\n2.35\n' "$glibc" | sort -V | head -1)" != 2.35 ]; then
     fail "Cần glibc 2.35 trở lên (máy này: $glibc)."
 fi
 
 # 3. Bản .deb và bản curl dùng chung đường dẫn tích hợp, không được cùng tồn tại.
 if command -v dpkg-query >/dev/null 2>&1 \
-    && dpkg-query -W -f='${Status}' morphix 2>/dev/null | grep -q 'install ok installed'; then
-    fail "Máy đã cài Morphix bằng gói .deb. Hãy gỡ trước: sudo apt remove morphix"
+    && dpkg-query -W -f='${Status}' workbee 2>/dev/null | grep -q 'install ok installed'; then
+    fail "Máy đã cài Workbee bằng gói .deb. Hãy gỡ trước: sudo apt remove workbee"
 fi
 
 # 3b. Chỉ thay bản do lệnh cài này tạo (có marker); file trùng tên của ứng dụng khác thì dừng, không đụng vào.
-marker="$PREFIX/lib/morphix/.morphix-install"
-if [ -e "$PREFIX/lib/morphix" ] && [ ! -f "$marker" ]; then
-    fail "$PREFIX/lib/morphix đã có nhưng không phải của Morphix; không ghi đè. Hãy dời thư mục này rồi chạy lại."
+marker="$PREFIX/lib/workbee/.workbee-install"
+if [ -e "$PREFIX/lib/workbee" ] && [ ! -f "$marker" ]; then
+    fail "$PREFIX/lib/workbee đã có nhưng không phải của Workbee; không ghi đè. Hãy dời thư mục này rồi chạy lại."
 fi
 if [ ! -f "$marker" ]; then
-    for name in morphix morphix-gui; do
+    for name in workbee workbee-gui; do
         [ ! -e "$PREFIX/bin/$name" ] \
-            || fail "$PREFIX/bin/$name đã có nhưng không phải bản cài Morphix; không ghi đè. Hãy dời file này rồi chạy lại."
+            || fail "$PREFIX/bin/$name đã có nhưng không phải bản cài Workbee; không ghi đè. Hãy dời file này rồi chạy lại."
     done
 fi
 
 # 4. Gói hệ thống không đóng kèm được: hỏi rồi tự cài bằng sudo; không hỏi được thì chỉ in lệnh.
 ids="$(. "$OS_RELEASE" 2>/dev/null; printf '%s %s' "${ID:-}" "${ID_LIKE:-}")"
-# Tên gói đã kiểm trong container ngày 2026-11-27 (xem docs/superpowers/specs/2026-11-27-morphix-install-appindicator-design.md).
+# Tên gói đã kiểm trong container ngày 2026-11-27 (xem docs/superpowers/specs/2026-11-27-workbee-install-appindicator-design.md).
 ext_pkg=""
 ext_uuid=appindicatorsupport@rgcjonas.gmail.com
 case " $ids " in
@@ -91,7 +91,7 @@ done
 missing=""
 pkgs=""
 if [ -z "$libs" ]; then
-    printf 'Morphix: không chạy được ldconfig để kiểm thư viện; nếu Morphix không mở, hãy cài webkit2gtk-4.1 và libayatana-appindicator3.\n' >&2
+    printf 'Workbee: không chạy được ldconfig để kiểm thư viện; nếu Workbee không mở, hãy cài webkit2gtk-4.1 và libayatana-appindicator3.\n' >&2
 else
     for lib in libwebkit2gtk-4.1.so.0 libayatana-appindicator3.so.1; do
         printf '%s\n' "$libs" | grep -q "$lib" && continue
@@ -107,7 +107,7 @@ fi
 need_nautilus=""
 if command -v nautilus >/dev/null 2>&1; then
     need_nautilus=1
-    for dir in ${MORPHIX_NAUTILUS_DIRS-/usr/lib64/nautilus/extensions-4 /usr/lib/nautilus/extensions-4 /usr/lib/x86_64-linux-gnu/nautilus/extensions-4 /usr/lib/nautilus/extensions-3.0}; do
+    for dir in ${WORKBEE_NAUTILUS_DIRS-/usr/lib64/nautilus/extensions-4 /usr/lib/nautilus/extensions-4 /usr/lib/x86_64-linux-gnu/nautilus/extensions-4 /usr/lib/nautilus/extensions-3.0}; do
         [ -f "$dir/libnautilus-python.so" ] && need_nautilus=""
     done
 fi
@@ -149,13 +149,13 @@ enable_ext() {
     gsettings set org.gnome.shell enabled-extensions "$updated"
 }
 [ -z "$ext_enable" ] || enable_ext "$ext_enable" \
-    || printf 'Morphix: chưa bật được AppIndicator; chạy: gnome-extensions enable %s\n' "$ext_enable" >&2
+    || printf 'Workbee: chưa bật được AppIndicator; chạy: gnome-extensions enable %s\n' "$ext_enable" >&2
 
 # Hỏi một lần rồi cài. WHY /dev/tty: với `curl … | sh`, stdin là phần còn lại của script.
 # WHY </dev/null cho lệnh cài: lệnh con đọc stdin sẽ nuốt mất phần script chưa chạy.
 # Chỉ hỏi khi thực sự cài được: có tty, và là root hoặc có sudo.
 install_pkgs() {
-    tty="${MORPHIX_TTY:-/dev/tty}"
+    tty="${WORKBEE_TTY:-/dev/tty}"
     (: <"$tty") 2>/dev/null || return 1
     if [ "$(id -u 2>/dev/null)" = 0 ]; then
         runner=""
@@ -175,23 +175,23 @@ installed_ext=""
 if [ -n "$missing$need_nautilus$need_ext" ]; then
     if [ -z "$pm" ]; then
         if [ -n "$missing" ]; then
-            printf 'Morphix cần thư viện hệ thống còn thiếu:%s\n' "$missing"
+            printf 'Workbee cần thư viện hệ thống còn thiếu:%s\n' "$missing"
             printf 'Hãy cài các thư viện trên bằng trình quản lý gói của bản Linux này rồi chạy lại.\n'
             exit 1
         fi
-        printf 'Morphix: hãy cài gói nautilus-python của bản Linux này để có menu chuột phải theo file; tạm thời menu nằm trong mục Scripts.\n' >&2
-    elif printf 'Morphix cần cài thêm:%s\n' "$pkgs" && install_pkgs; then
+        printf 'Workbee: hãy cài gói nautilus-python của bản Linux này để có menu chuột phải theo file; tạm thời menu nằm trong mục Scripts.\n' >&2
+    elif printf 'Workbee cần cài thêm:%s\n' "$pkgs" && install_pkgs; then
         [ -z "$need_nautilus" ] || installed_nautilus=1
         if [ -n "$need_ext" ]; then
             installed_ext=1
             enable_ext "$ext_uuid" \
-                || printf 'Morphix: chưa bật được AppIndicator; sau khi đăng nhập lại hãy chạy: gnome-extensions enable %s\n' "$ext_uuid" >&2
+                || printf 'Workbee: chưa bật được AppIndicator; sau khi đăng nhập lại hãy chạy: gnome-extensions enable %s\n' "$ext_uuid" >&2
         fi
     else
-        printf 'Hãy cài bằng lệnh sau rồi chạy lại lệnh cài Morphix:\n  sudo %s%s\n' "$pm" "$pkgs"
+        printf 'Hãy cài bằng lệnh sau rồi chạy lại lệnh cài Workbee:\n  sudo %s%s\n' "$pm" "$pkgs"
         [ -z "$missing" ] || exit 1
-        [ -z "$need_nautilus" ] || printf 'Tạm thời menu chuột phải của Morphix nằm trong mục Scripts.\n'
-        [ -z "$need_ext" ] || printf 'Tạm thời icon Morphix chưa hiện trên khay; mở cửa sổ bằng lệnh: morphix tray\n'
+        [ -z "$need_nautilus" ] || printf 'Tạm thời menu chuột phải của Workbee nằm trong mục Scripts.\n'
+        [ -z "$need_ext" ] || printf 'Tạm thời icon Workbee chưa hiện trên khay; mở cửa sổ bằng lệnh: workbee tray\n'
     fi
 fi
 
@@ -199,7 +199,7 @@ fi
 # WHY stage trong $PREFIX: cùng hệ tập tin nên các `mv` bên dưới là đổi tên nguyên tử; từ /tmp (tmpfs
 # hoặc đĩa khác) `mv` thành copy và có thể để lại bản cài dở dang khi hết dung lượng.
 mkdir -p "$PREFIX"
-work="$(mktemp -d "$PREFIX/.morphix-stage.XXXXXX")"
+work="$(mktemp -d "$PREFIX/.workbee-stage.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
 curl -fsSL -o "$work/$ASSET" "$BASE/$ASSET" || fail "Không tải được $BASE/$ASSET"
 curl -fsSL -o "$work/$ASSET.sha256" "$BASE/$ASSET.sha256" || fail "Không tải được checksum"
@@ -212,16 +212,16 @@ free_kb="$(df -Pk "$PREFIX" | sed -n 2p | tr -s ' ' | cut -d' ' -f4)"
 [ "${free_kb:-0}" -ge "$need_kb" ] \
     || fail "Không đủ dung lượng trống trong $PREFIX (cần khoảng $((need_kb / 1024)) MB). Chưa thay đổi gì."
 tar -xzf "$work/$ASSET" -C "$work"
-new="$work/morphix"
+new="$work/workbee"
 version="$(cat "$new/VERSION")"
 
 # 6. Tắt GUI đang chạy để không có GUI cũ nói chuyện với CLI mới.
 gui_was_running=""
-if pgrep -x morphix-gui >/dev/null 2>&1; then
+if pgrep -x workbee-gui >/dev/null 2>&1; then
     gui_was_running=1
-    pkill -x morphix-gui || true
+    pkill -x workbee-gui || true
     i=0
-    while pgrep -x morphix-gui >/dev/null 2>&1 && [ "$i" -lt 50 ]; do
+    while pgrep -x workbee-gui >/dev/null 2>&1 && [ "$i" -lt 50 ]; do
         sleep 0.1
         i=$((i + 1))
     done
@@ -229,35 +229,35 @@ fi
 
 # 7. Thay bản cũ. ponytail: mỗi bước là một rename nên cửa sổ hỏng rất nhỏ; làm giao dịch đầy đủ nếu có báo lỗi thực tế.
 mkdir -p "$PREFIX/bin" "$PREFIX/lib" "$PREFIX/share/icons/hicolor/128x128/apps" "$PREFIX/share/doc"
-printf '%s\n' "$version" > "$new/lib/morphix/.morphix-install"
-rm -rf "$PREFIX/lib/morphix.new" "$PREFIX/lib/morphix.old" "$PREFIX/share/doc/morphix.new"
-mv "$new/lib/morphix" "$PREFIX/lib/morphix.new"
-mv "$new/share/doc/morphix" "$PREFIX/share/doc/morphix.new"
-mv -f "$new/bin/morphix-gui" "$PREFIX/bin/morphix-gui"
-mv -f "$new/bin/morphix" "$PREFIX/bin/morphix"
-[ ! -e "$PREFIX/lib/morphix" ] || mv "$PREFIX/lib/morphix" "$PREFIX/lib/morphix.old"
-mv "$PREFIX/lib/morphix.new" "$PREFIX/lib/morphix"
-rm -rf "$PREFIX/lib/morphix.old" "$PREFIX/share/doc/morphix"
-mv "$PREFIX/share/doc/morphix.new" "$PREFIX/share/doc/morphix"
-mv -f "$new/share/icons/hicolor/128x128/apps/morphix.png" "$PREFIX/share/icons/hicolor/128x128/apps/morphix.png"
+printf '%s\n' "$version" > "$new/lib/workbee/.workbee-install"
+rm -rf "$PREFIX/lib/workbee.new" "$PREFIX/lib/workbee.old" "$PREFIX/share/doc/workbee.new"
+mv "$new/lib/workbee" "$PREFIX/lib/workbee.new"
+mv "$new/share/doc/workbee" "$PREFIX/share/doc/workbee.new"
+mv -f "$new/bin/workbee-gui" "$PREFIX/bin/workbee-gui"
+mv -f "$new/bin/workbee" "$PREFIX/bin/workbee"
+[ ! -e "$PREFIX/lib/workbee" ] || mv "$PREFIX/lib/workbee" "$PREFIX/lib/workbee.old"
+mv "$PREFIX/lib/workbee.new" "$PREFIX/lib/workbee"
+rm -rf "$PREFIX/lib/workbee.old" "$PREFIX/share/doc/workbee"
+mv "$PREFIX/share/doc/workbee.new" "$PREFIX/share/doc/workbee"
+mv -f "$new/share/icons/hicolor/128x128/apps/workbee.png" "$PREFIX/share/icons/hicolor/128x128/apps/workbee.png"
 
 # 8. Menu chuột phải, launcher, autostart, Alt+C (tuỳ máy); in nguyên kết quả, kể cả mục không áp dụng.
-if [ -z "${MORPHIX_SKIP_INTEGRATION:-}" ]; then
-    "$PREFIX/bin/morphix" install-integration \
-        || printf 'Morphix: một số mục tích hợp chưa cài được (xem ở trên); chạy lại: morphix install-integration\n' >&2
+if [ -z "${WORKBEE_SKIP_INTEGRATION:-}" ]; then
+    "$PREFIX/bin/workbee" install-integration \
+        || printf 'Workbee: một số mục tích hợp chưa cài được (xem ở trên); chạy lại: workbee install-integration\n' >&2
 fi
 
 # 9. Bật lại GUI nếu trước đó đang chạy.
 if [ -n "$gui_was_running" ]; then
-    nohup "$PREFIX/bin/morphix-gui" >/dev/null 2>&1 &
+    nohup "$PREFIX/bin/workbee-gui" >/dev/null 2>&1 &
 fi
 
 # 10. Gợi ý PATH.
 case ":$PATH:" in
     *":$PREFIX/bin:"*) ;;
-    *) printf 'Thêm %s vào PATH để gõ được lệnh morphix:\n  echo '"'"'export PATH="$HOME/.local/bin:$PATH"'"'"' >> ~/.profile\n' "$PREFIX/bin" ;;
+    *) printf 'Thêm %s vào PATH để gõ được lệnh workbee:\n  echo '"'"'export PATH="$HOME/.local/bin:$PATH"'"'"' >> ~/.profile\n' "$PREFIX/bin" ;;
 esac
-printf 'Đã cài Morphix %s. Gỡ: morphix uninstall\n' "$version"
-[ -z "$installed_nautilus" ] || printf 'Đóng hết cửa sổ Files rồi mở lại để thấy menu Morphix.\n'
-[ -z "$installed_ext" ] || printf 'Đăng xuất rồi đăng nhập lại để thấy icon Morphix trên khay.\n'
-[ -z "$ext_manual" ] || printf 'Để thấy icon Morphix trên khay, cài extension AppIndicator: https://extensions.gnome.org/extension/615/appindicator-support/\n'
+printf 'Đã cài Workbee %s. Gỡ: workbee uninstall\n' "$version"
+[ -z "$installed_nautilus" ] || printf 'Đóng hết cửa sổ Files rồi mở lại để thấy menu Workbee.\n'
+[ -z "$installed_ext" ] || printf 'Đăng xuất rồi đăng nhập lại để thấy icon Workbee trên khay.\n'
+[ -z "$ext_manual" ] || printf 'Để thấy icon Workbee trên khay, cài extension AppIndicator: https://extensions.gnome.org/extension/615/appindicator-support/\n'

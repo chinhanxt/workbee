@@ -2835,134 +2835,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "morphix-cli"
-version = "0.1.7"
-dependencies = [
- "assert_cmd",
- "clap",
- "glib",
- "image",
- "lopdf",
- "morphix-core",
- "morphix-ipc",
- "morphix-shell",
- "pdf-writer",
- "predicates",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "tracing",
- "tracing-subscriber",
- "url",
- "winreg",
- "zip",
-]
-
-[[package]]
-name = "morphix-core"
-version = "0.1.7"
-dependencies = [
- "base64 0.22.1",
- "csv",
- "directories",
- "dom_query",
- "flate2",
- "image",
- "img-parts",
- "infer",
- "kamadak-exif",
- "lopdf",
- "morphix-office",
- "natord",
- "pdf-writer",
- "pdfium-render",
- "pulldown-cmark",
- "quick-xml",
- "sevenz-rust2",
- "tar",
- "tempfile",
- "thiserror 2.0.21",
- "tracing",
- "webp",
- "which",
- "zip",
-]
-
-[[package]]
-name = "morphix-gui"
-version = "0.1.7"
-dependencies = [
- "clap",
- "gtk",
- "image",
- "morphix-core",
- "morphix-ipc",
- "morphix-office",
- "morphix-shell",
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
- "tauri-plugin-dialog",
- "tauri-plugin-notification",
- "tauri-plugin-single-instance",
- "tempfile",
- "tracing",
- "tracing-subscriber",
- "url",
- "windows",
- "x11rb",
-]
-
-[[package]]
-name = "morphix-ipc"
-version = "0.1.7"
-dependencies = [
- "directories",
- "interprocess",
- "serde",
- "serde_json",
- "tracing",
-]
-
-[[package]]
-name = "morphix-office"
-version = "0.1.7"
-dependencies = [
- "base64 0.22.1",
- "chrono",
- "directories",
- "flate2",
- "getrandom 0.3.4",
- "image",
- "lopdf",
- "regex",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "thiserror 2.0.21",
- "tracing",
- "ttf-parser",
- "which",
- "winreg",
- "zip",
-]
-
-[[package]]
-name = "morphix-shell"
-version = "0.1.7"
-dependencies = [
- "image",
- "morphix-core",
- "morphix-ipc",
- "tempfile",
- "windows",
- "windows-core",
-]
-
-[[package]]
 name = "moxcms"
 version = "0.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6295,6 +6167,134 @@ name = "wit-bindgen"
 version = "0.57.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
+
+[[package]]
+name = "workbee-cli"
+version = "0.1.7"
+dependencies = [
+ "assert_cmd",
+ "clap",
+ "glib",
+ "image",
+ "lopdf",
+ "pdf-writer",
+ "predicates",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "tracing",
+ "tracing-subscriber",
+ "url",
+ "winreg",
+ "workbee-core",
+ "workbee-ipc",
+ "workbee-shell",
+ "zip",
+]
+
+[[package]]
+name = "workbee-core"
+version = "0.1.7"
+dependencies = [
+ "base64 0.22.1",
+ "csv",
+ "directories",
+ "dom_query",
+ "flate2",
+ "image",
+ "img-parts",
+ "infer",
+ "kamadak-exif",
+ "lopdf",
+ "natord",
+ "pdf-writer",
+ "pdfium-render",
+ "pulldown-cmark",
+ "quick-xml",
+ "sevenz-rust2",
+ "tar",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tracing",
+ "webp",
+ "which",
+ "workbee-office",
+ "zip",
+]
+
+[[package]]
+name = "workbee-gui"
+version = "0.1.7"
+dependencies = [
+ "clap",
+ "gtk",
+ "image",
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-dialog",
+ "tauri-plugin-notification",
+ "tauri-plugin-single-instance",
+ "tempfile",
+ "tracing",
+ "tracing-subscriber",
+ "url",
+ "windows",
+ "workbee-core",
+ "workbee-ipc",
+ "workbee-office",
+ "workbee-shell",
+ "x11rb",
+]
+
+[[package]]
+name = "workbee-ipc"
+version = "0.1.7"
+dependencies = [
+ "directories",
+ "interprocess",
+ "serde",
+ "serde_json",
+ "tracing",
+]
+
+[[package]]
+name = "workbee-office"
+version = "0.1.7"
+dependencies = [
+ "base64 0.22.1",
+ "chrono",
+ "directories",
+ "flate2",
+ "getrandom 0.3.4",
+ "image",
+ "lopdf",
+ "regex",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tracing",
+ "ttf-parser",
+ "which",
+ "winreg",
+ "zip",
+]
+
+[[package]]
+name = "workbee-shell"
+version = "0.1.7"
+dependencies = [
+ "image",
+ "tempfile",
+ "windows",
+ "windows-core",
+ "workbee-core",
+ "workbee-ipc",
+]
 
 [[package]]
 name = "writeable"

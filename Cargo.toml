@@ -1,12 +1,12 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/morphix-core",
-    "crates/morphix-cli",
-    "crates/morphix-gui",
-    "crates/morphix-ipc",
-    "crates/morphix-shell",
-    "crates/morphix-office",
+    "crates/workbee-core",
+    "crates/workbee-cli",
+    "crates/workbee-gui",
+    "crates/workbee-ipc",
+    "crates/workbee-shell",
+    "crates/workbee-office",
 ]
 
 [workspace.package]

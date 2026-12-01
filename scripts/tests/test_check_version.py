@@ -17,7 +17,7 @@ def make_tree(cargo_version: str, tauri_version: str) -> Path:
         f'[workspace]\nmembers = []\n\n[workspace.package]\nversion = "{cargo_version}"\nedition = "2021"\n',
         encoding="utf-8",
     )
-    gui = root / "crates" / "morphix-gui"
+    gui = root / "crates" / "workbee-gui"
     gui.mkdir(parents=True)
     (gui / "tauri.conf.json").write_text(json.dumps({"version": tauri_version}), encoding="utf-8")
     return root

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Workbee
+Comment=Convert files on your computer
+Exec=/usr/bin/workbee tray
+Icon=workbee
+Terminal=false
+Type=Application
+Categories=Utility;
+StartupNotify=true

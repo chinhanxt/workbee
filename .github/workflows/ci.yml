@@ -34,10 +34,10 @@ jobs:
       # và một bộ mã hoá/muxer bị cắt nhầm chỉ lộ ra trên máy người dùng.
       - run: bash scripts/install-ffmpeg-slim.sh "$RUNNER_TEMP/ffmpeg/bin/ffmpeg" "$RUNNER_TEMP/ffmpeg/doc" "$RUNNER_TEMP/ffmpeg/work"
       - env:
-          MORPHIX_FFMPEG: ${{ runner.temp }}/ffmpeg/bin/ffmpeg
-        run: cargo test -p morphix-core
+          WORKBEE_FFMPEG: ${{ runner.temp }}/ffmpeg/bin/ffmpeg
+        run: cargo test -p workbee-core
       - run: npm ci && npm run check && npm test
-        working-directory: crates/morphix-gui/ui
+        working-directory: crates/workbee-gui/ui
       - run: python3 -m unittest discover -s scripts/tests
       - run: python3 -m unittest discover -s integration/tests
       - run: node --test integration/tests/*.test.mjs
@@ -60,7 +60,7 @@ jobs:
       - run: Add-Content -Path $env:GITHUB_PATH -Value (Join-Path $PWD "installer\bundle")
         shell: pwsh
       - run: npm ci && npm run build
-        working-directory: crates/morphix-gui/ui
+        working-directory: crates/workbee-gui/ui
       - run: cargo clippy --workspace --all-targets -- -D warnings
       - run: cargo test --workspace
 
@@ -79,7 +79,7 @@ jobs:
       # WHY trước cargo: tauri-build chép bundle.resources (libpdfium.dylib) của tauri.macos.conf.json khi dựng crate GUI.
       - run: scripts/ci/setup-macos-deps.sh arm64
       - run: npm ci && npm run build
-        working-directory: crates/morphix-gui/ui
+        working-directory: crates/workbee-gui/ui
       - run: cargo clippy --workspace --all-targets -- -D warnings
       # WHY không cài ffmpeg: test media tự bỏ qua khi máy không có ffmpeg, như job Linux trước bước ffmpeg gọn.
       - run: cargo test --workspace

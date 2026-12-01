@@ -26,13 +26,13 @@ jobs:
           node-version: 22
       - run: scripts/ci/setup-build-deps.sh
       - run: npm ci
-        working-directory: crates/morphix-gui/ui
+        working-directory: crates/workbee-gui/ui
       # WHY /tmp/dist: trong container, runner.temp trỏ đường dẫn máy chủ; build-tarball.sh cấm đầu ra trong repo.
       - run: scripts/build-tarball.sh /tmp/dist
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: tarball
-          path: /tmp/dist/morphix-x86_64-linux.tar.gz*
+          path: /tmp/dist/workbee-x86_64-linux.tar.gz*
           if-no-files-found: error
 
   windows:
@@ -56,24 +56,24 @@ jobs:
       - run: ./scripts/ci/setup-windows-deps.ps1
         shell: pwsh
       - run: npm ci && npm run build
-        working-directory: crates/morphix-gui/ui
+        working-directory: crates/workbee-gui/ui
       # WHY custom-protocol: thiếu nó thì binary nạp localhost:5173 thay vì nhúng ui/dist.
-      - run: cargo build --locked --release -p morphix-cli -p morphix-gui -p morphix-shell --features morphix-gui/custom-protocol
+      - run: cargo build --locked --release -p workbee-cli -p workbee-gui -p workbee-shell --features workbee-gui/custom-protocol
       # WHY: như bản Linux, thiếu custom-protocol thì binary nạp localhost:5173 và cửa sổ báo lỗi kết nối.
-      - run: ./scripts/ci/check-gui-embeds-ui.ps1 -Binary target/release/morphix-gui.exe
+      - run: ./scripts/ci/check-gui-embeds-ui.ps1 -Binary target/release/workbee-gui.exe
         shell: pwsh
       - run: ./scripts/ci/package-windows.ps1 -Version "${{ steps.version.outputs.version }}" -OutDir dist
         shell: pwsh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: windows-setup
-          path: dist/MorphixSetup.exe*
+          path: dist/WorkbeeSetup.exe*
           if-no-files-found: error
       # WHY chỉ là artifact của workflow: gói này tải tay lên Partner Center, không phát hành trên GitHub.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: store-msix
-          path: dist/Morphix-*.msix
+          path: dist/Workbee-*.msix
           if-no-files-found: error
 
   # WHY hai kiến trúc riêng: PDFium chỉ có bản arm64 và x64 tách rời, và mỗi .app chỉ mang đúng một libpdfium.dylib.
@@ -104,23 +104,23 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
       - run: scripts/ci/setup-macos-deps.sh ${{ matrix.arch }}
       - run: npm ci && npm run build
-        working-directory: crates/morphix-gui/ui
-      # WHY chạy ở crates/morphix-gui: CLI Tauri tìm tauri.conf.json ở thư mục hiện tại và tự gộp tauri.macos.conf.json.
+        working-directory: crates/workbee-gui/ui
+      # WHY chạy ở crates/workbee-gui: CLI Tauri tìm tauri.conf.json ở thư mục hiện tại và tự gộp tauri.macos.conf.json.
       # WHY custom-protocol: thiếu nó thì binary nạp localhost:5173 thay vì nhúng ui/dist.
       - run: ui/node_modules/.bin/tauri build --target ${{ matrix.target }} --bundles app,dmg --features custom-protocol
-        working-directory: crates/morphix-gui
+        working-directory: crates/workbee-gui
       - run: |
           app="$(ls -d target/${{ matrix.target }}/release/bundle/macos/*.app | head -n 1)"
           test -f "$app/Contents/Resources/pdfium/libpdfium.dylib"
           dmg="$(ls target/${{ matrix.target }}/release/bundle/dmg/*.dmg | head -n 1)"
           mkdir -p dist
-          out="dist/Morphix-${{ steps.version.outputs.version }}-macos-${{ matrix.arch }}.dmg"
+          out="dist/Workbee-${{ steps.version.outputs.version }}-macos-${{ matrix.arch }}.dmg"
           cp "$dmg" "$out"
           (cd dist && shasum -a 256 "$(basename "$out")" > "$(basename "$out").sha256")
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: macos-dmg-${{ matrix.arch }}
-          path: dist/Morphix-*.dmg*
+          path: dist/Workbee-*.dmg*
           if-no-files-found: error
 
   # WHY chặn phát hành: exe phải cài, chạy, mở GUI, nhận việc từ menu và gỡ sạch trên Windows thật trước khi người dùng tải.
@@ -134,7 +134,7 @@ jobs:
           name: windows-setup
           path: dist
       - shell: pwsh
-        run: ./scripts/ci/smoke-windows-installer.ps1 -Setup dist/MorphixSetup.exe -Out smoke
+        run: ./scripts/ci/smoke-windows-installer.ps1 -Setup dist/WorkbeeSetup.exe -Out smoke
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -166,8 +166,8 @@ jobs:
           path: dist
       # WHY kiểm trước: thiếu exe hay dmg thì Release vẫn phát hành được nhưng trang tải về sẽ 404.
       - run: |
-          test -f dist/MorphixSetup.exe && test -f dist/MorphixSetup.exe.sha256
-          ls dist/Morphix-*-macos-arm64.dmg dist/Morphix-*-macos-x64.dmg
-      - run: gh release create "$GITHUB_REF_NAME" dist/* scripts/install.sh --title "Morphix $GITHUB_REF_NAME" --generate-notes
+          test -f dist/WorkbeeSetup.exe && test -f dist/WorkbeeSetup.exe.sha256
+          ls dist/Workbee-*-macos-arm64.dmg dist/Workbee-*-macos-x64.dmg
+      - run: gh release create "$GITHUB_REF_NAME" dist/* scripts/install.sh --title "Workbee $GITHUB_REF_NAME" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}

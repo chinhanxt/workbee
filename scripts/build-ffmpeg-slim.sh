@@ -1,9 +1,9 @@
 #!/bin/bash
-# Dựng ffmpeg gọn cho Morphix từ mã nguồn, liên kết tĩnh hoàn toàn (không phụ thuộc glibc nên chạy trên mọi distro).
-# Chỉ bật các bộ mã hoá và muxer mà Morphix gọi (xem crates/morphix-core/src/ops/media.rs); giữ mọi bộ giải mã và demuxer
+# Dựng ffmpeg gọn cho Workbee từ mã nguồn, liên kết tĩnh hoàn toàn (không phụ thuộc glibc nên chạy trên mọi distro).
+# Chỉ bật các bộ mã hoá và muxer mà Workbee gọi (xem crates/workbee-core/src/ops/media.rs); giữ mọi bộ giải mã và demuxer
 # vì người dùng có thể đưa vào file bất kỳ. Chạy trong container ubuntu:22.04 với quyền root:
 #   docker run --rm -v "$PWD:/repo" -v "$OUT:/out" ubuntu:22.04 bash /repo/scripts/build-ffmpeg-slim.sh
-# Biến: FFMPEG_REVISION (mặc định 2) đặt hậu tố tên gói; kết quả: /out/ffmpeg-<ver>-morphix.<rev>-linux64-gpl.tar.xz
+# Biến: FFMPEG_REVISION (mặc định 2) đặt hậu tố tên gói; kết quả: /out/ffmpeg-<ver>-workbee.<rev>-linux64-gpl.tar.xz
 set -euo pipefail
 
 readonly FFMPEG_VERSION=8.1.3
@@ -11,7 +11,7 @@ readonly FFMPEG_SHA256='7138d28c96d9d3e3af4ee3d8cad72741f8ffb40da90c1112235dea3e
 readonly DAV1D_VERSION=1.5.1
 readonly DAV1D_SHA256='401813f1f89fa8fd4295805aa5284d9aed9bc7fc1fdbe554af4292f64cbabe21'
 readonly REVISION="${FFMPEG_REVISION:-2}"
-NAME="ffmpeg-${FFMPEG_VERSION}-morphix.${REVISION}-linux64-gpl"
+NAME="ffmpeg-${FFMPEG_VERSION}-workbee.${REVISION}-linux64-gpl"
 OUT="${OUT_DIR:-/out}"
 
 export DEBIAN_FRONTEND=noninteractive

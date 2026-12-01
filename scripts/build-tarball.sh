@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
 # Dựng gói tar cho bản cài bằng lệnh curl: binary, ffmpeg tĩnh, PDFium, icon và giấy phép, theo bố cục
-# `<prefix>/bin` → `<prefix>/lib/morphix` mà `bundled_lib_dir()` tìm.
+# `<prefix>/bin` → `<prefix>/lib/workbee` mà `bundled_lib_dir()` tìm.
 # Usage: scripts/build-tarball.sh <thư mục đầu ra>
-# Biến: MORPHIX_FFMPEG_STATIC_TARBALL (file .tar.xz đã tải sẵn, khỏi tải lại; xem scripts/install-ffmpeg-slim.sh),
-#       MORPHIX_ALLOW_GLIBC_FLOOR (nới ngưỡng glibc khi thử trên máy mới; CI không đặt).
+# Biến: WORKBEE_FFMPEG_STATIC_TARBALL (file .tar.xz đã tải sẵn, khỏi tải lại; xem scripts/install-ffmpeg-slim.sh),
+#       WORKBEE_ALLOW_GLIBC_FLOOR (nới ngưỡng glibc khi thử trên máy mới; CI không đặt).
 set -euo pipefail
 
 readonly PDFIUM_SHA256='f728930966f503652b92acc89b9374a2eeca00ce42e26dccd3e4b5c5161b2d64'
-readonly GLIBC_LIMIT="${MORPHIX_ALLOW_GLIBC_FLOOR:-2.35}"
+readonly GLIBC_LIMIT="${WORKBEE_ALLOW_GLIBC_FLOOR:-2.35}"
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$(realpath -m "${1:?thiếu thư mục đầu ra}")"
 TARGET_DIR="${CARGO_TARGET_DIR:-$ROOT/target}"
 VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' "$ROOT/Cargo.toml" | head -1)"
-NAME=morphix-x86_64-linux.tar.gz
+NAME=workbee-x86_64-linux.tar.gz
 
 # WHY: sản phẩm không được nằm trong repo, để không lỡ commit binary.
 case "$OUT" in
@@ -22,27 +22,27 @@ esac
 mkdir -p "$OUT"
 WORK="$(mktemp -d "$OUT/tarball.XXXXXX")"
 trap 'rm -rf "$WORK"' EXIT
-STAGE="$WORK/morphix"
+STAGE="$WORK/workbee"
 
-(cd "$ROOT/crates/morphix-gui/ui" && npm run build)
+(cd "$ROOT/crates/workbee-gui/ui" && npm run build)
 # WHY: custom-protocol để binary nhúng ui/dist; thiếu nó thì cửa sổ nạp localhost:5173.
-(cd "$ROOT" && cargo build --locked --release -p morphix-cli -p morphix-gui --features morphix-gui/custom-protocol)
-install -Dm0755 "$TARGET_DIR/release/morphix" "$STAGE/bin/morphix"
-install -Dm0755 "$TARGET_DIR/release/morphix-gui" "$STAGE/bin/morphix-gui"
-for bin in "$STAGE/bin/morphix" "$STAGE/bin/morphix-gui"; do
-  patchelf --set-rpath '$ORIGIN/../lib/morphix/pdfium' "$bin"
+(cd "$ROOT" && cargo build --locked --release -p workbee-cli -p workbee-gui --features workbee-gui/custom-protocol)
+install -Dm0755 "$TARGET_DIR/release/workbee" "$STAGE/bin/workbee"
+install -Dm0755 "$TARGET_DIR/release/workbee-gui" "$STAGE/bin/workbee-gui"
+for bin in "$STAGE/bin/workbee" "$STAGE/bin/workbee-gui"; do
+  patchelf --set-rpath '$ORIGIN/../lib/workbee/pdfium' "$bin"
 done
-bash "$ROOT/scripts/check-gui-embeds-ui.sh" "$STAGE/bin/morphix-gui"
+bash "$ROOT/scripts/check-gui-embeds-ui.sh" "$STAGE/bin/workbee-gui"
 
 echo "$PDFIUM_SHA256  $ROOT/third_party/pdfium/lib/libpdfium.so" | sha256sum -c --status -
-install -Dm0644 "$ROOT/third_party/pdfium/lib/libpdfium.so" "$STAGE/lib/morphix/pdfium/libpdfium.so"
+install -Dm0644 "$ROOT/third_party/pdfium/lib/libpdfium.so" "$STAGE/lib/workbee/pdfium/libpdfium.so"
 
-install -Dm0644 "$ROOT/crates/morphix-gui/icons/128x128.png" \
-  "$STAGE/share/icons/hicolor/128x128/apps/morphix.png"
-DOC="$STAGE/share/doc/morphix"
+install -Dm0644 "$ROOT/crates/workbee-gui/icons/128x128.png" \
+  "$STAGE/share/icons/hicolor/128x128/apps/workbee.png"
+DOC="$STAGE/share/doc/workbee"
 install -Dm0644 "$ROOT/LICENSE" "$DOC/LICENSE"
 install -Dm0644 "$ROOT/packaging/LICENSES-THIRD-PARTY.md" "$DOC/LICENSES-THIRD-PARTY.md"
-bash "$ROOT/scripts/install-ffmpeg-slim.sh" "$STAGE/lib/morphix/ffmpeg" "$DOC" "$WORK"
+bash "$ROOT/scripts/install-ffmpeg-slim.sh" "$STAGE/lib/workbee/ffmpeg" "$DOC" "$WORK"
 # WHY: crate Rust và gói npm bị liên kết tĩnh/gộp vào binary cũng cần kèm giấy phép.
 python3 "$ROOT/scripts/collect-bundled-licenses.py" "$DOC/bundled"
 install -Dm0644 "$ROOT/third_party/pdfium/LICENSE" "$DOC/pdfium/LICENSE"
@@ -62,6 +62,6 @@ if [ "$(printf '%s\n%s\n' "$floor" "$GLIBC_LIMIT" | sort -V | tail -1)" != "$GLI
   exit 1
 fi
 
-tar -C "$WORK" --owner=0 --group=0 -czf "$OUT/$NAME" morphix
+tar -C "$WORK" --owner=0 --group=0 -czf "$OUT/$NAME" workbee
 (cd "$OUT" && sha256sum "$NAME" > "$NAME.sha256")
 echo "built $OUT/$NAME (glibc floor $floor)"

@@ -25,8 +25,8 @@ class WindowsDeps(unittest.TestCase):
             self.assertRegex(deps[f"{name}_SHA256"], r"^[0-9a-f]{64}$", name)
         self.assertTrue(deps["WEBVIEW2_URL"].startswith("https://"))
 
-    def test_ffmpeg_is_the_slim_morphix_build_hosted_in_this_repository(self) -> None:
-        # WHY bản gọn riêng: bản dựng sẵn của bên thứ ba nặng 105-172 MB vì chứa hàng chục codec Morphix không gọi.
+    def test_ffmpeg_is_the_slim_workbee_build_hosted_in_this_repository(self) -> None:
+        # WHY bản gọn riêng: bản dựng sẵn của bên thứ ba nặng 105-172 MB vì chứa hàng chục codec Workbee không gọi.
         deps = read_deps()
         url = deps["FFMPEG_URL"]
         self.assertRegex(
@@ -40,7 +40,7 @@ class WindowsDeps(unittest.TestCase):
         self.assertRegex(linux, r"(?m)^SHA256:\s+[0-9a-f]{64}$")
         for folder in ("bundle", "store-package"):
             notice = (ROOT / "installer" / folder / "FFMPEG-NOTICE.txt").read_text(encoding="utf-8-sig")
-            for needle in ("morphix", "libx264", "libvpx", "libopus", "libmp3lame", "libvorbis", "libdav1d"):
+            for needle in ("workbee", "libx264", "libvpx", "libopus", "libmp3lame", "libvorbis", "libdav1d"):
                 self.assertIn(needle, notice.lower(), f"{folder}: {needle}")
 
     def test_the_build_scripts_pin_every_source_by_sha256(self) -> None:
@@ -101,8 +101,8 @@ class LinuxPackagesTests(unittest.TestCase):
         for relative in (
             "scripts/build-ffmpeg-sidecar.sh",
             "scripts/build-ffmpeg-jammy.sh",
-            "crates/morphix-gui/packaging/deb/rely-packages.txt",
-            "crates/morphix-gui/packaging/deb/rely-packages-jammy.txt",
+            "crates/workbee-gui/packaging/deb/rely-packages.txt",
+            "crates/workbee-gui/packaging/deb/rely-packages-jammy.txt",
             "packaging/ffmpeg-source-offer.txt",
             "packaging/ffmpeg-source-offer-jammy.txt",
         ):
@@ -111,16 +111,16 @@ class LinuxPackagesTests(unittest.TestCase):
         self.assertNotIn("ffmpeg=", release)
 
 
-class SlimFfmpegCoversMorphixTests(unittest.TestCase):
+class SlimFfmpegCoversWorkbeeTests(unittest.TestCase):
     """Bản ffmpeg gọn chỉ bật bộ mã hoá/muxer liệt kê sẵn; mọi codec mà mã Rust gọi phải có trong danh sách đó."""
 
     def configured(self, script: str, name: str) -> set[str]:
         text = (ROOT / "scripts" / script).read_text(encoding="utf-8")
         return set(re.search(rf"^{name}=(\S+)$", text, re.M).group(1).split(","))
 
-    def test_every_encoder_morphix_requests_is_enabled(self) -> None:
+    def test_every_encoder_workbee_requests_is_enabled(self) -> None:
         sources = "".join(
-            (ROOT / "crates" / "morphix-core" / "src" / "ops" / name).read_text(encoding="utf-8")
+            (ROOT / "crates" / "workbee-core" / "src" / "ops" / name).read_text(encoding="utf-8")
             for name in ("media.rs", "image_io.rs")
         )
         requested = set(re.findall(r'"-c:[va]",\s*"([a-z0-9_]+)"', sources)) - {"copy"}
@@ -131,7 +131,7 @@ class SlimFfmpegCoversMorphixTests(unittest.TestCase):
     def test_linux_ci_runs_the_core_tests_against_the_shipped_ffmpeg(self) -> None:
         ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
         self.assertIn("scripts/install-ffmpeg-slim.sh", ci)
-        self.assertRegex(ci, r"MORPHIX_FFMPEG: .*\n\s+run: cargo test -p morphix-core")
+        self.assertRegex(ci, r"WORKBEE_FFMPEG: .*\n\s+run: cargo test -p workbee-core")
 
     def test_single_image_output_has_its_muxer(self) -> None:
         # WHY: giải mã AVIF ghi ra decoded.png, cần muxer image2 (không có thì ffmpeg báo "Invalid argument").
