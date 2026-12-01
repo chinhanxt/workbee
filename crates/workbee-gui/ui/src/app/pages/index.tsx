@@ -3,7 +3,10 @@ import type { ComponentType, JSX } from "preact";
 import { EmptyState, PageHead } from "../components/ui";
 import { HomePage } from "./HomePage";
 import { pageById, type PageMeta } from "./registry";
+import { ExcelToolsPage } from "./ExcelToolsPage";
+import { SettingsPage } from "./SettingsPage";
 import { SpecPage } from "./SpecPage";
+import { SystemPage } from "./SystemPage";
 import { TextPage } from "./TextPage";
 
 export type PageComponent = ComponentType<{ meta: PageMeta }>;
@@ -13,6 +16,9 @@ export const PAGE_COMPONENTS: Record<string, PageComponent> = {
   excel: SpecPage,
   encoding: SpecPage,
   text: TextPage,
+  "excel-tools": ExcelToolsPage,
+  system: SystemPage,
+  settings: SettingsPage,
 };
 
 function Pending({ meta }: { meta: PageMeta }): JSX.Element {
