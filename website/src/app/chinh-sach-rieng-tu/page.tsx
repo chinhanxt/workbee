@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DOWNLOADS } from "@/constants/downloads";
 
 export const metadata: Metadata = {
-  title: "Chính sách quyền riêng tư — Morphix",
+  title: "Chính sách quyền riêng tư — Workbee",
 };
 
 const link = "text-teal-700 font-semibold underline hover:text-teal-900";
@@ -17,9 +17,9 @@ export default function PrivacyPolicy() {
         Chính sách quyền riêng tư
       </h1>
 
-      <h2 className="mt-8 text-lg font-bold text-slate-900">Ứng dụng Morphix</h2>
+      <h2 className="mt-8 text-lg font-bold text-slate-900">Ứng dụng Workbee</h2>
       <p className="mt-2">
-        Ứng dụng Morphix (Windows, Linux) không thu thập dữ liệu, không chứa mã theo dõi (analytics) và không
+        Ứng dụng Workbee (Windows, Linux) không thu thập dữ liệu, không chứa mã theo dõi (analytics) và không
         gửi file của bạn đi đâu. Mọi xử lý diễn ra trên máy của bạn.
       </p>
 

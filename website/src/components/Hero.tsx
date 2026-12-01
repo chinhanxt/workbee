@@ -44,7 +44,7 @@ export default function Hero() {
         <div className="lg:col-span-7 space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200/90 text-teal-900 text-xs font-semibold shadow-2xs">
             <span className="w-2 h-2 rounded-full bg-teal-600 animate-pulse" />
-            Morphix v{DOWNLOADS.version} phát hành · 100% Miễn phí & Mã nguồn mở
+            Workbee v{DOWNLOADS.version} phát hành · 100% Miễn phí & Mã nguồn mở
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-950 leading-[1.12]">

@@ -25,7 +25,7 @@ export default function Footer() {
                 />
               </svg>
             </div>
-            <span className="text-xl font-bold tracking-tight">Morphix</span>
+            <span className="text-xl font-bold tracking-tight">Workbee</span>
           </div>
           <p className="text-xs text-slate-400 max-w-sm leading-relaxed">
             Ứng dụng đổi định dạng, nén và xử lý tệp tin đa phương tiện tức thì ngay trên máy của bạn. 100%
@@ -128,7 +128,7 @@ export default function Footer() {
       </div>
 
       <div className="max-w-7xl mx-auto mt-12 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-        <p>© 2026 Morphix Project. Phát hành theo giấy phép GPL-3.0-or-later.</p>
+        <p>© 2026 Workbee Project. Phát hành theo giấy phép GPL-3.0-or-later.</p>
         <p>FFmpeg và PDFium đi kèm tuân theo giấy phép mã nguồn mở tương ứng.</p>
       </div>
     </footer>

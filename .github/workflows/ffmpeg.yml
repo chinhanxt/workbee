@@ -56,6 +56,6 @@ jobs:
         with:
           name: ffmpeg-windows
           path: out
-      - run: gh release create "ffmpeg-8.1.3-morphix.${{ inputs.revision }}" out/* --repo "$GITHUB_REPOSITORY" --prerelease --title "ffmpeg 8.1.3 (Workbee, bản ${{ inputs.revision }})" --notes "ffmpeg gọn dựng từ nguồn cho Workbee. Xem scripts/build-ffmpeg-slim*.sh và BUILD-INFO.txt trong gói."
+      - run: gh release create "ffmpeg-8.1.3-workbee.${{ inputs.revision }}" out/* --repo "$GITHUB_REPOSITORY" --prerelease --title "ffmpeg 8.1.3 (Workbee, bản ${{ inputs.revision }})" --notes "ffmpeg gọn dựng từ nguồn cho Workbee. Xem scripts/build-ffmpeg-slim*.sh và BUILD-INFO.txt trong gói."
         env:
           GH_TOKEN: ${{ github.token }}

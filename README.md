@@ -4,8 +4,6 @@ Trợ lý văn phòng chạy ngay trên máy (Windows, macOS, Linux), không g�
 
 **Tải về:** https://github.com/chinhanxt/workbee/releases
 
-Workbee phát triển từ [Morphix](https://github.com/NeuroDev204/morphix) (GPL-3.0) và Tiện ích văn phòng v3.1 (Minh Hải).
-
 Hỗ trợ: ảnh (JPG, PNG, WebP, AVIF, GIF, TIFF, BMP, sang PDF), âm thanh và video (MP3, M4A, WAV, FLAC, OGG, OPUS, MP4, MKV, WebM, MOV, AVI, GIF), văn bản và phụ đề (TXT, MD, SRT, VTT, CSV, TSV, HTML, DOCX), PDF sang TXT hoặc MD, nén/giải nén ZIP, TAR.GZ, 7Z.
 
 ## Tiện ích văn phòng
@@ -97,7 +95,3 @@ Gỡ chương trình và các mục menu; dữ liệu của bạn (`~/.local/sha
 ## Dòng lệnh
 
 `workbee --help` liệt kê mọi lệnh, ví dụ `workbee convert --to webp ảnh.png`, `workbee doctor` để kiểm tra cài đặt.
-
-## Giấy phép
-
-Workbee phát hành theo [GPL-3.0-or-later](LICENSE). ffmpeg và PDFium đi kèm có giấy phép riêng, xem `packaging/LICENSES-THIRD-PARTY.md`.

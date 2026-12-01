@@ -273,7 +273,7 @@ export default function DropzonePlayground() {
       const url = URL.createObjectURL(zipBlob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "morphix.zip";
+      a.download = "workbee.zip";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

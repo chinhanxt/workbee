@@ -23,7 +23,7 @@ export default function StorageCalculator() {
               Bạn có bao nhiêu file ảnh & video cần lưu trữ?
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Kéo thanh trượt để xem công nghệ nén WebP/AVIF và 7-Zip LZMA2 của Morphix tiết kiệm cho bạn bao
+              Kéo thanh trượt để xem công nghệ nén WebP/AVIF và 7-Zip LZMA2 của Workbee tiết kiệm cho bạn bao
               nhiêu dung lượng ổ cứng.
             </p>
 

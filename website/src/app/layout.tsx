@@ -19,24 +19,24 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   // WHY: Facebook và Zalo cần URL tuyệt đối cho og:image; metadataBase biến "/og-image.png" thành URL đầy đủ.
   metadataBase: new URL("https://morphix.neuro.io.vn"),
-  title: "Morphix — Đổi định dạng, nén & xử lý file 100% Offline (v0.1.7)",
+  title: "Workbee — Đổi định dạng, nén & xử lý file 100% Offline (v0.1.7)",
   description:
     "Chuyển đổi định dạng, nén, tối ưu hoá ảnh, video, âm thanh, tài liệu ngay trên máy của bạn (Windows & Linux). 100% Offline, không gửi dữ liệu ra ngoài.",
   keywords: [
-    "morphix",
+    "workbee",
     "offline converter",
     "file converter",
     "rust file tool",
     "nén file offline",
     "chuyển định dạng",
   ],
-  authors: [{ name: "NeuroDev204" }],
+  authors: [{ name: "Workbee" }],
   openGraph: {
-    title: "Morphix — Đổi định dạng, nén & xử lý file 100% Offline",
+    title: "Workbee — Đổi định dạng, nén & xử lý file 100% Offline",
     description:
       "Chuyển đổi định dạng, nén, tối ưu hoá ảnh, video, âm thanh, tài liệu ngay trên máy. 100% Offline, viết bằng Rust.",
     url: "https://morphix.neuro.io.vn",
-    siteName: "Morphix",
+    siteName: "Workbee",
     locale: "vi_VN",
     type: "website",
     images: [
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1240,
         height: 600,
-        alt: "Morphix - Chuyển đổi file ngay trên máy của bạn",
+        alt: "Workbee - Chuyển đổi file ngay trên máy của bạn",
       },
     ],
   },

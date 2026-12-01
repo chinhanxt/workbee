@@ -32,7 +32,7 @@ export default function Header() {
             </svg>
           </div>
           <div className="flex flex-col">
-            <span className="text-lg font-bold tracking-tight leading-none text-slate-900">Morphix</span>
+            <span className="text-lg font-bold tracking-tight leading-none text-slate-900">Workbee</span>
             <span className="text-[10px] text-slate-500 font-medium uppercase tracking-wider mt-0.5">
               Offline File Utility
             </span>

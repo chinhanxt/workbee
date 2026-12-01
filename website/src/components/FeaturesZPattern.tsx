@@ -22,7 +22,7 @@ export default function FeaturesZPattern() {
             Bấm chuột phải là xong. Không mở cửa sổ thừa.
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Khác với các ứng dụng cồng kềnh bắt bạn mở giao diện, bấm nút Import, chọn thư mục lưu, Morphix
+            Khác với các ứng dụng cồng kềnh bắt bạn mở giao diện, bấm nút Import, chọn thư mục lưu, Workbee
             tích hợp trực tiếp vào trình quản lý file của hệ điều hành. Chỉ cần bấm chuột phải lên file, chọn
             định dạng cần đổi, file kết quả xuất hiện ngay bên cạnh.
           </p>
@@ -103,7 +103,7 @@ export default function FeaturesZPattern() {
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             Các dịch vụ chuyển đổi trực tuyến yêu cầu bạn tải tài liệu lên máy chủ của họ. Bạn không thể kiểm
-            soát ai có quyền truy cập hay file được lưu lại bao lâu. Morphix chạy hoàn toàn trên CPU máy tính
+            soát ai có quyền truy cập hay file được lưu lại bao lâu. Workbee chạy hoàn toàn trên CPU máy tính
             của bạn: không cần mạng, không có máy chủ trung gian, 0 nguy cơ rò rỉ.
           </p>
           <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700 pt-2 font-medium">
@@ -132,7 +132,7 @@ export default function FeaturesZPattern() {
             Động cơ Rust siêu tốc. Tiết kiệm tài nguyên máy tính.
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Được xây dựng từ đầu bằng Rust 2021 Edition, Morphix khởi động chỉ dưới 15 mili-giây, chiếm chưa
+            Được xây dựng từ đầu bằng Rust 2021 Edition, Workbee khởi động chỉ dưới 15 mili-giây, chiếm chưa
             đầy 30 MB bộ nhớ RAM khi chạy nền và tận dụng tối đa kiến trúc đa nhân CPU để chuyển đổi file
             song song với băng thông phần cứng cao nhất.
           </p>

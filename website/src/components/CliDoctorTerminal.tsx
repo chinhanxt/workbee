@@ -15,12 +15,12 @@ interface CommandDetail {
 const COMMANDS: Record<CliTabKey, CommandDetail> = {
   doctor: {
     id: "doctor",
-    tabLabel: "morphix doctor",
-    command: "morphix doctor",
+    tabLabel: "workbee doctor",
+    command: "workbee doctor",
     output: (
       <div className="space-y-2">
         <div>
-          <span className="text-teal-400 font-bold">$ morphix doctor</span>
+          <span className="text-teal-400 font-bold">$ workbee doctor</span>
         </div>
         <div className="text-slate-400">
           Đang kiểm tra môi trường và tích hợp menu chuột phải...
@@ -54,12 +54,12 @@ const COMMANDS: Record<CliTabKey, CommandDetail> = {
   convert: {
     id: "convert",
     tabLabel: "convert --to webp",
-    command: "morphix convert --to webp anh-chup-may-anh.png",
+    command: "workbee convert --to webp anh-chup-may-anh.png",
     output: (
       <div className="space-y-2">
         <div>
           <span className="text-teal-400 font-bold">
-            $ morphix convert --to webp anh-chup-may-anh.png
+            $ workbee convert --to webp anh-chup-may-anh.png
           </span>
         </div>
         <div className="text-slate-400">[1/2] Đang giải mã ảnh PNG 48.2 MB...</div>
@@ -81,12 +81,12 @@ const COMMANDS: Record<CliTabKey, CommandDetail> = {
   audio: {
     id: "audio",
     tabLabel: "extract --audio",
-    command: "morphix extract --audio --bitrate 320k video-hoi-thao.mp4",
+    command: "workbee extract --audio --bitrate 320k video-hoi-thao.mp4",
     output: (
       <div className="space-y-2">
         <div>
           <span className="text-teal-400 font-bold">
-            $ morphix extract --audio --bitrate 320k video-hoi-thao.mp4
+            $ workbee extract --audio --bitrate 320k video-hoi-thao.mp4
           </span>
         </div>
         <div className="text-slate-400">
@@ -100,7 +100,7 @@ const COMMANDS: Record<CliTabKey, CommandDetail> = {
           <div className="pl-3 text-slate-300">Đã tạo: video-hoi-thao.mp3 (112.4 MB)</div>
         </div>
         <div className="text-teal-300 text-[11px] pt-1">
-          Đã gửi thông báo hệ thống: &quot;Morphix: Trích xuất audio thành công&quot;
+          Đã gửi thông báo hệ thống: &quot;Workbee: Trích xuất audio thành công&quot;
         </div>
       </div>
     ),
@@ -121,7 +121,7 @@ export default function CliDoctorTerminal() {
             Điều khiển bằng dòng lệnh CLI & Công cụ chẩn đoán
           </h2>
           <p className="text-xs sm:text-sm text-slate-400">
-            Ngoài menu chuột phải, Morphix cung cấp CLI siêu nhanh và lệnh <code>morphix doctor</code> để
+            Ngoài menu chuột phải, Workbee cung cấp CLI siêu nhanh và lệnh <code>workbee doctor</code> để
             kiểm tra tính tương thích.
           </p>
         </div>
@@ -134,7 +134,7 @@ export default function CliDoctorTerminal() {
               <div className="w-3 h-3 rounded-full bg-rose-500" />
               <div className="w-3 h-3 rounded-full bg-amber-500" />
               <div className="w-3 h-3 rounded-full bg-emerald-500" />
-              <span className="ml-2 text-slate-400 text-[11px]">bash — neuro@morphix-pc:~</span>
+              <span className="ml-2 text-slate-400 text-[11px]">bash — neuro@workbee-pc:~</span>
             </div>
 
             {/* Command Switcher */}

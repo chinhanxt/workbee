@@ -14,10 +14,10 @@ export default function ComparisonTable() {
       <div className="max-w-5xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
           <span className="text-xs font-bold uppercase tracking-widest text-teal-700">
-            Tại sao chọn Morphix?
+            Tại sao chọn Workbee?
           </span>
           <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-950">
-            So sánh Morphix với Công cụ Online
+            So sánh Workbee với Công cụ Online
           </h2>
           <p className="text-sm text-slate-600">
             Đừng lãng phí thời gian và mạo hiểm tệp tin riêng tư của bạn trên các website tải lên đám mây.
@@ -35,7 +35,7 @@ export default function ComparisonTable() {
                     <div className="w-5 h-5 rounded-md bg-teal-700 text-white flex items-center justify-center text-[10px] font-bold shadow-2xs">
                       M
                     </div>
-                    Morphix (On-device)
+                    Workbee (On-device)
                   </div>
                 </th>
                 <th className="p-4 sm:p-5 w-1/3 text-slate-500">

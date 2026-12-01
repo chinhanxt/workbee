@@ -31,7 +31,7 @@ export default function DownloadMatrix() {
           Tải về máy tính
         </span>
         <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-950">
-          Cài đặt Morphix v{DOWNLOADS.version}
+          Cài đặt Workbee v{DOWNLOADS.version}
         </h2>
         <p className="text-sm text-slate-600">
           Chọn gói cài đặt phù hợp với hệ điều hành Windows hoặc Linux của bạn.
@@ -96,7 +96,7 @@ export default function DownloadMatrix() {
           </div>
 
           <div className="pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-500">
-            <span>Gỡ cài: Settings → Apps hoặc <code>morphix uninstall</code></span>
+            <span>Gỡ cài: Settings → Apps hoặc <code>workbee uninstall</code></span>
             <a
               href={`${DOWNLOADS.releasesPage}/tag/v${DOWNLOADS.version}`}
               target="_blank"
@@ -172,8 +172,8 @@ export default function DownloadMatrix() {
             </div>
 
             <div className="pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-500">
-              <span>Kiểm tra hệ thống: <code>morphix doctor</code></span>
-              <span>Gỡ cài đặt: <code>morphix uninstall</code></span>
+              <span>Kiểm tra hệ thống: <code>workbee doctor</code></span>
+              <span>Gỡ cài đặt: <code>workbee uninstall</code></span>
             </div>
           </div>
         </div>

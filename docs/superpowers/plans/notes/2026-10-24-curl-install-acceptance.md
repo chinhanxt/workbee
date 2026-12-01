@@ -1,12 +1,12 @@
 # Nghiệm thu bản cài bằng lệnh curl — 2026-10-24
 
 Tarball dựng trong container `ubuntu:22.04` bằng `scripts/build-tarball.sh` (glibc floor 2.34, ffmpeg tĩnh BtbN n8.1.3).
-Chưa phát hành: chạy `install.sh` qua `curl file:///release/install.sh | MORPHIX_RELEASE_BASE=file:///release MORPHIX_SKIP_INTEGRATION=1 sh`
-bằng user thường, sau khi cài thư viện bằng đúng lệnh `install.sh` in ra. Script: `morphix-acceptance/run.sh` (ngoài repo).
+Chưa phát hành: chạy `install.sh` qua `curl file:///release/install.sh | WORKBEE_RELEASE_BASE=file:///release WORKBEE_SKIP_INTEGRATION=1 sh`
+bằng user thường, sau khi cài thư viện bằng đúng lệnh `install.sh` in ra. Script: `workbee-acceptance/run.sh` (ngoài repo).
 
 ## Container (không giao diện)
 
-| Image | Cài | JPG→PNG | AVIF→PNG | WebM→MP4 | FLAC→MP3 | PDF→TXT | `morphix uninstall` |
+| Image | Cài | JPG→PNG | AVIF→PNG | WebM→MP4 | FLAC→MP3 | PDF→TXT | `workbee uninstall` |
 |---|---|---|---|---|---|---|---|
 | ubuntu:22.04 | ok | ok | ok | ok | ok | ok | 0 file còn lại, giữ dữ liệu |
 | ubuntu:24.04 | ok | ok | ok | ok | ok | ok | như trên |
@@ -23,11 +23,11 @@ bằng user thường, sau khi cài thư viện bằng đúng lệnh `install.sh
 
 | Máy ảo | Phiên | Matrix | Công cụ | Menu & chuyển đổi | Ghi chú |
 |---|---|---|---|---|---|
-| Fedora 44 Workstation (UEFI, ổ ảo 30 GB) | Wayland, GNOME | 118/118 | 9/9 | Scripts → Morphix trong Files; `anh.avif` → `anh (1).png` | Cần `nautilus-python` (dnf). Tray thiếu extension AppIndicator. |
-| Kubuntu 24.04.5 live | X11, KDE Plasma | 118/118 | 9/9 | Dolphin: chuột phải → Morphix; `anh.jpg` → `anh (1).webp` | Live thiếu `curl`; phải `sudo apt update && sudo apt install curl`. Log cũ ghi `desktop=` rỗng, log này ghi `desktop=KDE`. |
-| Debian 13 (trixie) GNOME live | Wayland, GNOME | 118/118 | 9/9 | Scripts → Morphix; `anh.avif` → GIF | Cần `python3-nautilus`; sau khi cài, Scripts hoạt động. |
-| Arch Linux (archiso + XFCE/LightDM) | X11, XFCE | 118/118 | 9/9 | Thunar: chuột phải → Morphix; `anh.avif` → `anh (1).webp` | Live chỉ có ~32 MB trống ở `/`: phải `mount -o remount,size=3G /run/archiso/cowspace` trước khi `pacman`. |
-| openSUSE Tumbleweed GNOME live | Wayland, GNOME | 118/118 | 9/9 | Scripts → Morphix; `anh.avif` → TIFF | Cần `nautilus-python`. zypper hỏi xác nhận, cần `-n` khi chạy không tương tác. |
+| Fedora 44 Workstation (UEFI, ổ ảo 30 GB) | Wayland, GNOME | 118/118 | 9/9 | Scripts → Workbee trong Files; `anh.avif` → `anh (1).png` | Cần `nautilus-python` (dnf). Tray thiếu extension AppIndicator. |
+| Kubuntu 24.04.5 live | X11, KDE Plasma | 118/118 | 9/9 | Dolphin: chuột phải → Workbee; `anh.jpg` → `anh (1).webp` | Live thiếu `curl`; phải `sudo apt update && sudo apt install curl`. Log cũ ghi `desktop=` rỗng, log này ghi `desktop=KDE`. |
+| Debian 13 (trixie) GNOME live | Wayland, GNOME | 118/118 | 9/9 | Scripts → Workbee; `anh.avif` → GIF | Cần `python3-nautilus`; sau khi cài, Scripts hoạt động. |
+| Arch Linux (archiso + XFCE/LightDM) | X11, XFCE | 118/118 | 9/9 | Thunar: chuột phải → Workbee; `anh.avif` → `anh (1).webp` | Live chỉ có ~32 MB trống ở `/`: phải `mount -o remount,size=3G /run/archiso/cowspace` trước khi `pacman`. |
+| openSUSE Tumbleweed GNOME live | Wayland, GNOME | 118/118 | 9/9 | Scripts → Workbee; `anh.avif` → TIFF | Cần `nautilus-python`. zypper hỏi xác nhận, cần `-n` khi chạy không tương tác. |
 | Xubuntu 24.04.5 | X11, XFCE | 118/118 | 9/9 | (log) | |
 | Ubuntu MATE 24.04.5 | X11, MATE | 118/118 | 9/9 | (log) | |
 | Linux Mint 22.3 | X11, Cinnamon | 118/118 | 9/9 | (log) | |

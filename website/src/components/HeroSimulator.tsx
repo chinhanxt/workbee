@@ -280,7 +280,7 @@ export default function HeroSimulator() {
               <div className="w-3.5 h-3.5 rounded bg-teal-700 text-white flex items-center justify-center text-[9px] font-bold">
                 M
               </div>
-              Menu Morphix
+              Menu Workbee
             </div>
             <span className="text-[10px] text-teal-400">Bấm tác vụ để chạy thử:</span>
           </div>
@@ -346,7 +346,7 @@ export default function HeroSimulator() {
             </div>
             <div className="space-y-0.5">
               <div className="text-xs font-bold text-white flex items-center gap-2">
-                <span>Morphix hoàn tất tức thì</span>
+                <span>Workbee hoàn tất tức thì</span>
                 <span className="text-[10px] font-normal px-1.5 py-0.2 rounded bg-teal-900 text-teal-300 font-mono">
                   18ms
                 </span>
