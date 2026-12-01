@@ -266,6 +266,10 @@ pub enum FileKind {
     Media(MediaFormat),
     Archive(ArchiveFormat),
     Text(TextFormat),
+    /// Tài liệu Word có macro VBA (DOCM, DOTM): chuyển văn bản như DOCX, thêm việc gỡ macro.
+    WordMacro,
+    /// Bảng tính Excel (XLSX, XLSM...); `macros` khi có VBA.
+    Spreadsheet { macros: bool },
     Unknown,
 }
 
@@ -286,10 +290,15 @@ pub fn detect(path: &Path) -> Result<FileKind> {
         .map_err(io_error)?;
 
     let kind = sniff_binary(&head, path);
-    // WHY: `infer` chỉ nhận DOCX khi các mục zip theo đúng thứ tự Word hay ghi; trình khác ghi
+    // WHY: `infer` chỉ nhận DOCX/XLSX khi các mục zip theo đúng thứ tự Office hay ghi; trình khác ghi
     // `[Content_Types].xml` trước nên phải xem mục lục zip. Zip không đọc được thì vẫn là file nén.
-    if kind == FileKind::Archive(ArchiveFormat::Zip) && zip_has_word_document(path) {
-        return Ok(FileKind::Text(TextFormat::Docx));
+    if matches!(
+        kind,
+        FileKind::Archive(ArchiveFormat::Zip) | FileKind::Text(TextFormat::Docx) | FileKind::Spreadsheet { .. }
+    ) {
+        if let Some(office) = office_kind_of_zip(path) {
+            return Ok(office);
+        }
     }
     // WHY: DOCX có mật khẩu được Word lưu dạng OLE, không phải zip; nhận là Word (theo đuôi) để
     // người dùng thấy lý do "có mật khẩu" thay vì "không hỗ trợ".
@@ -313,11 +322,21 @@ pub fn detect(path: &Path) -> Result<FileKind> {
     })
 }
 
-fn zip_has_word_document(path: &Path) -> bool {
-    File::open(path)
-        .ok()
-        .and_then(|file| zip::ZipArchive::new(file).ok())
-        .is_some_and(|archive| archive.index_for_name("word/document.xml").is_some())
+/// Word/Excel theo mục lục zip: `word/document.xml` hay `xl/workbook.xml`, có `vbaProject.bin` là có macro.
+fn office_kind_of_zip(path: &Path) -> Option<FileKind> {
+    let archive = File::open(path).ok().and_then(|file| zip::ZipArchive::new(file).ok())?;
+    let has = |name: &str| archive.index_for_name(name).is_some();
+    if has("word/document.xml") {
+        return Some(if has("word/vbaProject.bin") {
+            FileKind::WordMacro
+        } else {
+            FileKind::Text(TextFormat::Docx)
+        });
+    }
+    if has("xl/workbook.xml") {
+        return Some(FileKind::Spreadsheet { macros: has("xl/vbaProject.bin") });
+    }
+    None
 }
 
 fn sniff_binary(head: &[u8], path: &Path) -> FileKind {
@@ -354,6 +373,9 @@ fn sniff_binary(head: &[u8], path: &Path) -> FileKind {
         // WHY: DOCX là zip; nhận là Word để được đề nghị chuyển văn bản thay vì chỉ "Giải nén".
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document" => {
             FileKind::Text(TextFormat::Docx)
+        }
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" => {
+            FileKind::Spreadsheet { macros: false }
         }
         "application/zip" => FileKind::Archive(ArchiveFormat::Zip),
         "application/vnd.rar" => FileKind::Archive(ArchiveFormat::Rar),

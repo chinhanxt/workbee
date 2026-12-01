@@ -464,6 +464,7 @@ fn operation_name(operation: &Operation) -> String {
             format!("Nén thành {}", format.extension().to_uppercase())
         }
         Operation::ExtractArchive => "Giải nén".to_string(),
+        Operation::Office(action) => action.label().to_string(),
     }
 }
 

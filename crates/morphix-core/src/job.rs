@@ -7,6 +7,7 @@ use crate::{
     error::{MorphixError, Result},
     kind::{detect, ArchiveFormat, FileKind, ImgFormat, MediaFormat, TextFormat},
     naming::{desired_output, extension_of, natural_sort, write_output},
+    office::{run_office, OfficeAction, SUFFIX_OFFICE},
     ops::{
         archive::{create_archive, extract, planned_folder, SUFFIX_ARCHIVE},
         compress::{
@@ -77,6 +78,8 @@ pub enum Operation {
     },
     /// Giải nén từng file nén vào thư mục riêng cạnh file (xem `ops::archive::extract`).
     ExtractArchive,
+    /// Việc văn phòng trên file Word/Excel, ra file `-vp` cạnh file gốc (xem `office`).
+    Office(OfficeAction),
 }
 
 #[derive(Debug, Clone)]
@@ -178,6 +181,7 @@ fn run_item(
         }
         Operation::CreateArchive { format } => create_archive(inputs, *format, out_dir, cancel),
         Operation::ExtractArchive => extract_archive(&inputs[0], out_dir, cancel),
+        Operation::Office(action) => run_office(&inputs[0], &detect(&inputs[0])?, *action, out_dir),
     }
 }
 
@@ -551,6 +555,8 @@ fn planned_output(job: &Job, inputs: &[PathBuf]) -> PathBuf {
         Operation::ChangeSpeed { .. } => {
             desired_output(input, SUFFIX_SPEED, &media_extension(input), out_dir)
         }
+        // WHY đuôi gốc: chỉ "Gỡ macro" đổi đuôi (.docm → .docx); dry-run chỉ là dự kiến.
+        Operation::Office(_) => desired_output(input, SUFFIX_OFFICE, &extension_of(input, "docx"), out_dir),
         Operation::ResizeImage(spec) => {
             let suffix = display_dimensions(input)
                 .and_then(|(width, height)| target_dimensions(width, height, *spec))

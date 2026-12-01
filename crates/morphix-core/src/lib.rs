@@ -4,6 +4,7 @@ pub mod error;
 pub mod job;
 pub mod kind;
 pub mod naming;
+pub mod office;
 pub mod ops;
 pub mod paths;
 pub mod quality;
@@ -18,6 +19,7 @@ pub use job::{
     item_count, planned_outputs, run_job, ItemReport, Job, JobReport, Operation, Progress,
 };
 pub use kind::{detect, FileKind, ImgFormat};
+pub use office::{office_actions_for, OfficeAction, OfficeDoc};
 pub use ops::compress::{compress_image, resize_image, ResizeSpec};
 pub use ops::image_io::{convert_image, encode_image, load_oriented};
 pub use ops::image_pdf::images_to_pdf;

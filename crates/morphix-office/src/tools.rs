@@ -65,6 +65,13 @@ pub fn run_tool(
         "xl_unhide" => combine::unhide(args(name, value)?, ctx).and_then(reply),
         // Nén ảnh trong Word/Excel/PowerPoint.
         "media_compress" => crate::media_compress::run(args(name, value)?, ctx).and_then(reply),
+        // So sánh, đếm từ, đổi tên hàng loạt
+        "compare_run" => crate::compare::run(args(name, value)?, ctx).and_then(reply),
+        "compare_export" => crate::compare::export(args(name, value)?, ctx).and_then(reply),
+        "count_run" => crate::compare::count(args(name, value)?, ctx).and_then(reply),
+        "rename_preview" => crate::rename::run_preview(args(name, value)?, ctx).and_then(reply),
+        "rename_apply" => crate::rename::run_apply(args(name, value)?, ctx).and_then(reply),
+        "rename_undo" => crate::rename::run_undo(value, ctx).and_then(reply),
         _ => Err(OfficeError::Invalid(format!("Không có công cụ {name}."))),
     }
 }

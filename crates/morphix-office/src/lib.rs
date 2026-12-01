@@ -5,6 +5,7 @@
 //! mà không cần cài Office. Các việc gắn với cấu hình Office trên máy nằm ở `system`.
 
 pub mod admin;
+pub mod compare;
 pub mod error;
 pub mod excel;
 pub mod excel_tools;
@@ -14,6 +15,7 @@ pub mod output;
 pub mod package;
 pub mod pdf;
 pub mod props;
+pub mod rename;
 pub mod system;
 pub mod task;
 pub mod tools;
