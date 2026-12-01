@@ -5,6 +5,7 @@ import { HomePage } from "./HomePage";
 import { pageById, type PageMeta } from "./registry";
 import { SpecPage } from "./SpecPage";
 import { TextPage } from "./TextPage";
+import { ConvertPage } from "./ConvertPage";
 
 export type PageComponent = ComponentType<{ meta: PageMeta }>;
 
@@ -13,6 +14,7 @@ export const PAGE_COMPONENTS: Record<string, PageComponent> = {
   excel: SpecPage,
   encoding: SpecPage,
   text: TextPage,
+  convert: ConvertPage,
 };
 
 function Pending({ meta }: { meta: PageMeta }): JSX.Element {

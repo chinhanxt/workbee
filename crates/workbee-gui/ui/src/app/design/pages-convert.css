@@ -1,0 +1,224 @@
+/* Chuyển đổi tệp (trang chính) và các khối dùng chung với cửa sổ Khay. */
+
+.convert-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: 24px;
+}
+
+.convert-main,
+.convert-side {
+  min-width: 0;
+}
+
+@media (max-width: 1100px) {
+  .convert-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------------- Lưới việc */
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.action-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 14px 10px 10px;
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--on-surface);
+  text-align: left;
+  animation: wb-rise-in var(--dur-long) var(--ease-emphasized-decel) both;
+  transition:
+    border-color var(--dur-medium) var(--ease-standard),
+    box-shadow var(--dur-medium) var(--ease-standard),
+    transform var(--dur-medium) var(--ease-emphasized-decel);
+}
+
+.action-card:hover:not(:disabled) {
+  border-color: transparent;
+  box-shadow: var(--elev-1);
+  transform: translateY(-1px);
+}
+
+.action-card:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.action-card--suggested {
+  border-color: var(--primary);
+}
+
+.action-card__label {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.action-card__badge {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.action-list .action-card {
+  min-height: 48px;
+  padding: 6px 12px 6px 6px;
+  border-radius: var(--radius-md);
+}
+
+/* ---------------------------------------------------------------- Việc đang chạy */
+.running-job {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.running-job__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.running-job__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.running-job__text .muted {
+  overflow: hidden;
+  color: inherit;
+  opacity: 0.8;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.running-job .progress {
+  background: color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+/* ---------------------------------------------------------------- Gần đây */
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 4px 6px 6px;
+  border-radius: var(--radius-md);
+  animation: wb-rise-in var(--dur-medium) var(--ease-emphasized-decel) both;
+  transition: background-color var(--dur-short) var(--ease-standard);
+}
+
+.recent-row:hover {
+  background: var(--surface-container);
+}
+
+.recent-row .spinner {
+  justify-self: center;
+}
+
+.recent-row__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.recent-row__title {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-row__detail {
+  overflow: hidden;
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-row__detail--err {
+  color: var(--error);
+}
+
+.recent-row__time {
+  color: var(--on-surface-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.recent-empty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  color: var(--on-surface-variant);
+}
+
+/* ---------------------------------------------------------------- Thư mục lưu */
+.output-folder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 4px 0 12px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-sm);
+  color: var(--on-surface-variant);
+}
+
+.output-folder__path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--on-surface);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+/* Nút phân đoạn trong ô cài đặt giữ đúng bề rộng nội dung, không giãn theo cột. */
+.field > .segmented {
+  align-self: flex-start;
+}
