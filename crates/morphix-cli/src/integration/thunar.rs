@@ -35,7 +35,8 @@ fn type_tags(key: &str) -> &'static [&'static str] {
         "audio" => &["audio-files"],
         "video" => &["video-files"],
         "text" => &["text-files", "other-files"],
-        "pdf" | "archive" => &["other-files"],
+        // WHY other-files: Thunar xếp DOCX/XLSX (MIME application/...) vào "tệp khác".
+        "pdf" | "archive" | "word" | "excel" => &["other-files"],
         _ => &["audio-files", "image-files", "other-files", "text-files", "video-files"],
     }
 }
@@ -329,6 +330,22 @@ mod tests {
         assert_eq!(remove_action(&updated).as_deref(), Some(USER_FILE));
         // Chạy lại không đổi gì: cài lại phải idempotent.
         assert_eq!(upsert_action(Some(&updated), &blocks()).unwrap(), updated);
+    }
+
+    #[test]
+    fn thunar_office_actions_only_match_word_and_excel_files() {
+        let text = blocks();
+        let nd30 = text
+            .split("</action>")
+            .find(|block| block.contains("office:nd30"))
+            .expect("có mục Chuẩn hoá NĐ30");
+        assert!(nd30.contains("*.docx;*.DOCX;*.docm;*.DOCM"), "{nd30}");
+        assert!(!nd30.contains("*.xlsx"));
+        let dates = text
+            .split("</action>")
+            .find(|block| block.contains("office:dates"))
+            .expect("có mục ngày tháng Excel");
+        assert!(dates.contains("*.xlsx;*.XLSX;*.xlsm;*.XLSM"));
     }
 
     #[test]

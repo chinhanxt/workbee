@@ -1,4 +1,5 @@
 use crate::kind::{ArchiveFormat, FileKind, ImgFormat, MediaFormat, TextFormat};
+use crate::office::{office_actions_for, OfficeAction, OFFICE_ID_PREFIX};
 use crate::ops::media::encoder_for;
 
 /// Các đích nén, theo thứ tự hiện trên vòng tròn. Nhãn nằm ở đây để giữ một nguồn chữ hiển thị.
@@ -85,6 +86,8 @@ pub enum ActionKind {
     CreateArchive(ArchiveFormat),
     /// Giải nén file nén đã chọn vào một thư mục cạnh file (chỉ ZIP, TAR.GZ, 7Z).
     ExtractArchive,
+    /// Việc văn phòng cho Word/Excel (chuẩn hoá NĐ30, đổi mã, trang in...), xem `office`.
+    Office(OfficeAction),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -131,6 +134,16 @@ fn type_actions(kinds: &[FileKind]) -> Vec<Action> {
             .all(|kind| matches!(kind, FileKind::Archive(format) if *format != ArchiveFormat::Rar))
     {
         return vec![action(ActionKind::ExtractArchive, "Giải nén", false)];
+    }
+    // WHY trước nhánh văn bản: DOCX vừa chuyển văn bản được vừa có việc văn phòng; XLSX chỉ có việc văn phòng.
+    if let Some(office) = office_actions_for(kinds) {
+        let mut actions = text_formats(kinds).map(|t| text_actions(&t)).unwrap_or_default();
+        actions.extend(
+            office
+                .into_iter()
+                .map(|kind| action(ActionKind::Office(kind), kind.label(), true)),
+        );
+        return actions;
     }
     if let Some(texts) = text_formats(kinds) {
         return text_actions(&texts);
@@ -183,6 +196,8 @@ fn text_formats(kinds: &[FileKind]) -> Option<Vec<TextFormat>> {
         .iter()
         .map(|kind| match kind {
             FileKind::Text(format) => Some(*format),
+            // WHY: DOCM đọc và chuyển văn bản y như DOCX; macro không ảnh hưởng nội dung chữ.
+            FileKind::WordMacro => Some(TextFormat::Docx),
             _ => None,
         })
         .collect::<Option<Vec<TextFormat>>>()
@@ -286,6 +301,7 @@ pub fn action_id(kind: ActionKind) -> String {
         ActionKind::PdfToMarkdown => "pdf-to-markdown".to_string(),
         ActionKind::CreateArchive(format) => format!("archive:{}", format.extension()),
         ActionKind::ExtractArchive => "extract".to_string(),
+        ActionKind::Office(office) => format!("{OFFICE_ID_PREFIX}{}", office.id()),
     }
 }
 
@@ -353,6 +369,7 @@ pub fn static_menu_groups() -> Vec<MenuGroup> {
         .into_iter()
         .map(FileKind::Archive)
         .collect();
+    let office_order: Vec<ActionKind> = OfficeAction::all().map(ActionKind::Office).collect();
     let to_archive_actions = menu_actions(&[FileKind::Unknown])
         .into_iter()
         .filter(|a| action_id(a.kind).starts_with("archive:"))
@@ -399,7 +416,38 @@ pub fn static_menu_groups() -> Vec<MenuGroup> {
             extensions: vec![
                 "txt", "md", "markdown", "srt", "vtt", "csv", "tsv", "html", "htm", "docx",
             ],
-            actions: union_actions(&texts, &text_order),
+            // WHY bỏ việc văn phòng: nhóm này lọc theo cả .txt/.md; việc văn phòng của DOCX nằm ở nhóm "word".
+            actions: union_actions(&texts, &text_order)
+                .into_iter()
+                .filter(|a| !matches!(a.kind, ActionKind::Office(_)))
+                .collect(),
+        },
+        MenuGroup {
+            key: "word",
+            label: "Word",
+            mime_types: vec![
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                "application/vnd.ms-word.document.macroEnabled.12",
+            ],
+            extensions: vec!["docx", "docm"],
+            // WHY chỉ việc văn phòng: chuyển văn bản của DOCX đã có ở nhóm "text".
+            actions: office_only(union_actions(
+                &[FileKind::Text(TextFormat::Docx), FileKind::WordMacro],
+                &office_order,
+            )),
+        },
+        MenuGroup {
+            key: "excel",
+            label: "Excel",
+            mime_types: vec![
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                "application/vnd.ms-excel.sheet.macroEnabled.12",
+            ],
+            extensions: vec!["xlsx", "xlsm"],
+            actions: union_actions(
+                &[FileKind::Spreadsheet { macros: false }, FileKind::Spreadsheet { macros: true }],
+                &office_order,
+            ),
         },
         MenuGroup {
             key: "pdf",
@@ -426,6 +474,14 @@ pub fn static_menu_groups() -> Vec<MenuGroup> {
             actions: to_archive_actions,
         },
     ]
+}
+
+/// Chỉ giữ việc văn phòng trong danh sách.
+fn office_only(actions: Vec<Action>) -> Vec<Action> {
+    actions
+        .into_iter()
+        .filter(|a| matches!(a.kind, ActionKind::Office(_)))
+        .collect()
 }
 
 /// Nhãn dùng trong menu chuột phải: có động từ, vì một mục chỉ ghi "JPG" hay "PDF" trong menu không nói được nó làm gì.
@@ -456,7 +512,10 @@ pub fn menu_actions(kinds: &[FileKind]) -> Vec<Action> {
             ) {
                 return false;
             }
-            !action.is_tool || WIRED_TOOL_IDS.contains(&action_id(action.kind).as_str())
+            // WHY: việc văn phòng chạy thẳng qua `Operation::Office`, không cần hộp thoại tham số.
+            !action.is_tool
+                || matches!(action.kind, ActionKind::Office(_))
+                || WIRED_TOOL_IDS.contains(&action_id(action.kind).as_str())
         })
         .collect()
 }
@@ -472,7 +531,7 @@ mod tests {
         let keys: Vec<_> = groups.iter().map(|g| g.key).collect();
         assert_eq!(
             keys,
-            ["image", "audio", "video", "text", "pdf", "archive", "any"]
+            ["image", "audio", "video", "text", "word", "excel", "pdf", "archive", "any"]
         );
         let any = groups.iter().find(|g| g.key == "any").unwrap();
         assert_eq!(any.mime_types, ["all/allfiles"]);

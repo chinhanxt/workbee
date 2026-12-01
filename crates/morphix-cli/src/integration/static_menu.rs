@@ -132,6 +132,29 @@ mod tests {
     }
 
     #[test]
+    fn word_and_excel_get_their_own_office_menus() {
+        let menus = dolphin_service_menus(Path::new("/usr/bin/morphix")).unwrap();
+        let word = menus
+            .iter()
+            .find(|m| m.relative == Path::new("morphix-word.desktop"))
+            .expect("có service menu Word");
+        assert!(word.body.contains("application/vnd.openxmlformats-officedocument.wordprocessingml.document;"));
+        assert!(word.body.contains("Name=Chuẩn hoá thể thức NĐ30"));
+        assert!(word.body.contains("menu --action office:nd30 -- %F"));
+        let excel = menus
+            .iter()
+            .find(|m| m.relative == Path::new("morphix-excel.desktop"))
+            .expect("có service menu Excel");
+        assert!(excel.body.contains("Name=Trang in A4 vừa khổ"));
+        assert!(excel.body.contains("office:dates"));
+        let scripts = scripts_menu_tree(Path::new("/usr/bin/morphix")).unwrap();
+        // Nhãn có "/" (dd/mm/yyyy) không được tạo thêm cấp thư mục.
+        assert!(scripts
+            .iter()
+            .any(|f| f.relative.ends_with("Excel/Ngày tháng dd-mm-yyyy") && f.body.contains("'office:dates'")));
+    }
+
+    #[test]
     fn dolphin_menus_match_the_catalog() {
         let files = dolphin_service_menus(Path::new("/opt/morphix")).unwrap();
         let groups = static_menu_groups();

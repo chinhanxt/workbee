@@ -20,7 +20,7 @@ use morphix_core::{
     check_dir_writable, data_dir, detect, find_ffmpeg,
     kind::{ArchiveFormat, FileKind, MediaFormat, TextFormat},
     planned_outputs, run_job, ActionKind, CancelToken, ImgFormat, ItemReport, Job, MorphixError,
-    Operation, Quality, ResizeSpec,
+    OfficeAction, Operation, Quality, ResizeSpec,
 };
 use morphix_ipc::{send_request, socket_name, MenuRequest};
 use morphix_shell::entries::{shell_menu, ShellMenu};
@@ -107,6 +107,15 @@ enum Command {
     StripMeta {
         #[arg(required = true)]
         files: Vec<PathBuf>,
+    },
+    /// Việc văn phòng trên file Word/Excel, như mục trong menu chuột phải; ra file `<tên>-vp.<đuôi>` cạnh file gốc.
+    /// `--action`: nd30 (chuẩn hoá thể thức NĐ30), print-a4, dates, tcvn3-unicode, vni-unicode, clean-info,
+    /// remove-macros.
+    VanPhong {
+        #[arg(required = true)]
+        files: Vec<PathBuf>,
+        #[arg(long)]
+        action: String,
     },
     /// Mở Menu nhanh cho các file đã cho; GUI chưa chạy thì tự khởi động.
     Menu {
@@ -415,6 +424,13 @@ fn build_jobs(cli: &Cli) -> Result<Vec<Job>, String> {
                 Operation::CreateArchive { format },
             )])
         }
+        Command::VanPhong { files, action } => {
+            let office = OfficeAction::from_id(action).ok_or_else(|| {
+                let ids: Vec<&str> = OfficeAction::all().map(OfficeAction::id).collect();
+                format!("không có việc văn phòng \"{action}\"; dùng một trong: {}", ids.join(", "))
+            })?;
+            Ok(vec![job(files.clone(), Operation::Office(office))])
+        }
         Command::Compress { files } => Ok(vec![job(files.clone(), Operation::CompressImage)]),
         Command::StripMeta { files } => Ok(vec![job(files.clone(), Operation::StripMetadata)]),
         Command::Resize {
@@ -481,6 +497,15 @@ fn unsupported_reason(name: &str, kind: &FileKind, operation: &Operation) -> Opt
     match (kind, operation) {
         // WHY: file không nhận dạng được là lỗi dữ liệu (file rỗng, hỏng); job báo lỗi đó với exit 1.
         (FileKind::Unknown, _) => None,
+        // WHY: cùng luật với menu (`office::office_doc` + `applies_to`), để CLI và menu không lệch nhau.
+        (_, Operation::Office(action)) => match morphix_core::office::office_doc(kind) {
+            Some((doc, macros)) if action.applies_to(doc, macros) => None,
+            Some(_) => Some(format!(
+                "{name}: việc \"{}\" không dùng được với file này",
+                action.label()
+            )),
+            None => Some(format!("{name}: chỉ file Word hoặc Excel mới dùng được việc văn phòng")),
+        },
         // WHY: đích có được hay không do catalog quyết định, để CLI và vòng tròn không lệch nhau.
         (FileKind::Media(_), Operation::ConvertMedia { to }) => {
             let offered = actions_for(std::slice::from_ref(kind))

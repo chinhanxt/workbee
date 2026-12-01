@@ -2873,6 +2873,7 @@ dependencies = [
  "infer",
  "kamadak-exif",
  "lopdf",
+ "morphix-office",
  "natord",
  "pdf-writer",
  "pdfium-render",

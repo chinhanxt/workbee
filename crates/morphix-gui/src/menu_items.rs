@@ -60,6 +60,7 @@ pub fn wheel_items(kinds: &[FileKind]) -> Vec<WheelItem> {
 /// - `text:<đuôi>` → `ConvertText { to }`
 /// - `pdf-to-text` → `PdfToText`; `pdf-to-markdown` → `PdfToMarkdown`
 /// - `archive:<đuôi>` → `CreateArchive { format }`; `extract` → `ExtractArchive`
+/// - `office:<việc>` → `Office(action)` (chuẩn hoá NĐ30, đổi mã, trang in Excel...)
 /// - Các mã khác hoặc định dạng không nhận dạng được trả về `Err`.
 pub fn operation_for(
     id: &str,
@@ -84,6 +85,11 @@ pub fn operation_for(
         let to = TextFormat::from_extension(ext)
             .ok_or_else(|| format!("Định dạng văn bản không được hỗ trợ: {ext}"))?;
         return Ok(Operation::ConvertText { to });
+    }
+    if id.starts_with(morphix_core::office::OFFICE_ID_PREFIX) {
+        let action = morphix_core::OfficeAction::from_id(id)
+            .ok_or_else(|| format!("Việc văn phòng không được hỗ trợ: {id}"))?;
+        return Ok(Operation::Office(action));
     }
     if let Some(ext) = id.strip_prefix("media:") {
         let to = MediaFormat::from_extension(ext)

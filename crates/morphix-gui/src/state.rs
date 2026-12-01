@@ -175,7 +175,7 @@ fn kind_label(kind: FileKind) -> &'static str {
         FileKind::Image(_) => "image",
         FileKind::Pdf => "pdf",
         // WHY: giao diện chỉ dùng kind làm mã định danh, không hiện chữ nên không thêm nhãn tiếng Việt.
-        FileKind::Text(_) => "text",
+        FileKind::Text(_) | FileKind::WordMacro => "text",
         _ => "other",
     }
 }
