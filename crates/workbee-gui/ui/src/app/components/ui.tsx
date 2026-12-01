@@ -3,6 +3,9 @@ import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { ICONS, type IconName } from "../icons";
 
+// Ô chọn và ô gõ có gợi ý nằm ở menu.tsx; xuất lại để các trang import một chỗ.
+export { Combobox, Select } from "./menu";
+
 // ------------------------------------------------------------------ Icon
 
 export function Icon({ name, class: cls = "", label }: { name: IconName; class?: string; label?: string }): JSX.Element {
@@ -176,28 +179,6 @@ export function NumberInput(props: {
         />
         {props.unit && <span class="input-affix__unit">{props.unit}</span>}
       </div>
-    </Field>
-  );
-}
-
-export function Select(props: {
-  label: string;
-  value: string;
-  options: readonly (readonly [string, string])[];
-  onChange: (v: string) => void;
-  hint?: string;
-  class?: string;
-}): JSX.Element {
-  const id: string = useId("sel");
-  return (
-    <Field label={props.label} hint={props.hint} htmlFor={id} class={props.class}>
-      <select id={id} class="select" value={props.value} onChange={(e) => props.onChange(e.currentTarget.value)}>
-        {props.options.map(([v, t]) => (
-          <option key={v} value={v}>
-            {t}
-          </option>
-        ))}
-      </select>
     </Field>
   );
 }

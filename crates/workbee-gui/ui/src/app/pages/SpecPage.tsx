@@ -17,7 +17,7 @@ import {
 } from "../../office-spec";
 import { ActionBar, JobResults } from "../components/feedback";
 import { addFiles, filesOf, FilePicker, type PickedFile } from "../components/files";
-import { Button, Dialog, NumberInput, PageHead, Panel as Box, Segmented, Select, Switch, Tabs, TextInput } from "../components/ui";
+import { Button, Combobox, Dialog, NumberInput, PageHead, Panel as Box, Segmented, Select, Switch, Tabs, TextInput } from "../components/ui";
 import type { IconName } from "../icons";
 import { job, runOffice } from "../lib/job";
 import { fonts } from "../lib/fonts";
@@ -97,7 +97,7 @@ function FieldControl({ field, values, rerender }: { field: SpecField; values: V
     case "password":
       return <TextInput label={field.label} type="password" value={String(values[field.key] ?? "")} hint={field.hint} onInput={set} />;
     case "font":
-      return <TextInput label={field.label} value={String(values[field.key] ?? "")} list="wb-fonts" onInput={set} />;
+      return <Combobox label={field.label} value={String(values[field.key] ?? "")} suggestions={fonts.value} onInput={set} />;
     case "margins": {
       const m = values[field.key] as MarginsValue;
       const side = (key: keyof MarginsValue, label: string): JSX.Element => (
@@ -260,11 +260,6 @@ export function SpecPage({ meta }: { meta: PageMeta }): JSX.Element {
       <div class="stack stack--lg enter-fade" key={panel.id}>
         <PanelForm panel={panel} owner={meta.id} />
       </div>
-      <datalist id="wb-fonts">
-        {fonts.value.map((f) => (
-          <option key={f} value={f} />
-        ))}
-      </datalist>
     </div>
   );
 }
