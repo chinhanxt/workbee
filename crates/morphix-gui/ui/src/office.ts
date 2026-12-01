@@ -18,6 +18,9 @@ import {
   type Section,
   type Values,
 } from "./office-spec";
+import { baseName, button, checkbox, describeError, el } from "./dom";
+import { EXTRA_VIEWS } from "./views";
+import type { ExtraView, ViewContext } from "./views/types";
 
 interface FileReport {
   input: string;
@@ -48,16 +51,39 @@ interface SystemReport {
   items: SystemItem[];
 }
 
-type View = "word" | "excel" | "chung" | "text" | "system" | "convert";
+type View = string;
 
 const NAV: readonly { id: View; title: string; icon: string }[] = [
   { id: "word", title: "Word", icon: "📜" },
   { id: "excel", title: "Excel", icon: "🧮" },
   { id: "chung", title: "Đổi mã - Macro", icon: "🔤" },
   { id: "text", title: "Chữ tiếng Việt", icon: "✍️" },
+  ...EXTRA_VIEWS.map((v) => ({ id: v.id, title: v.title, icon: v.icon })),
   { id: "system", title: "Office & Hệ thống", icon: "🛠️" },
   { id: "convert", title: "Chuyển đổi file", icon: "🔄" },
 ];
+
+const viewContext: ViewContext = {
+  rerender: () => render(),
+  banner: (kind, text) => showBanner(kind, text),
+  reveal: (path) => revealPath(path),
+  progress: () => progress,
+  begin: () => {
+    running = true;
+    progress = null;
+    render();
+    return () => {
+      running = false;
+      progress = null;
+      render();
+    };
+  },
+  running: () => running,
+};
+
+function extraView(id: string): ExtraView | undefined {
+  return EXTRA_VIEWS.find((v) => v.id === id);
+}
 
 const COMMON_FONTS: readonly string[] = [
   "Times New Roman",
@@ -98,31 +124,9 @@ let addinItems: SystemItem[] = [];
 let cleanFolders: string[] = [];
 let tweaks = { disableProtectedView: true, disableStartScreen: true, disableSpellCheck: false };
 
-function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string = "", text: string = ""): HTMLElementTagNameMap[K] {
-  const node: HTMLElementTagNameMap[K] = document.createElement(tag);
-  if (className !== "") {
-    node.className = className;
-  }
-  // WHY textContent: tên file là dữ liệu người dùng, không bao giờ được hiểu là HTML.
-  node.textContent = text;
-  return node;
-}
 
-function button(label: string, className: string, onClick: () => void, disabled: boolean = false): HTMLButtonElement {
-  const b: HTMLButtonElement = el("button", className, label);
-  b.type = "button";
-  b.disabled = disabled;
-  b.addEventListener("click", onClick);
-  return b;
-}
 
-function describeError(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
-}
 
-function baseName(path: string): string {
-  return path.split(/[\\/]/).filter((p) => p !== "").pop() ?? path;
-}
 
 function looksLikeDir(path: string): boolean {
   return !/\.[A-Za-z0-9]{1,5}$/.test(baseName(path));
@@ -517,15 +521,6 @@ function systemCard(title: string, desc: string, kind: string, body: HTMLElement
   return card;
 }
 
-function checkbox(label: string, checked: boolean, onChange: (v: boolean) => void): HTMLLabelElement {
-  const wrap: HTMLLabelElement = el("label", "of-check");
-  const input: HTMLInputElement = el("input");
-  input.type = "checkbox";
-  input.checked = checked;
-  input.addEventListener("change", () => onChange(input.checked));
-  wrap.append(input, el("span", "", label));
-  return wrap;
-}
 
 function renderSystem(): HTMLElement {
   const box: HTMLDivElement = el("div", "of-section");
@@ -826,6 +821,8 @@ function render(): void {
     main.append(renderPanel(section));
   } else if (view === "text") {
     main.append(renderTextTools());
+  } else if (extraView(view) !== undefined) {
+    main.append(extraView(view)!.render(viewContext));
   } else if (view === "system") {
     main.append(renderSystem());
   } else {
@@ -863,6 +860,8 @@ async function init(): Promise<void> {
         render();
       } else if (view === "word" || view === "excel" || view === "chung") {
         addTargets(paths, null);
+      } else if (extraView(view)?.onDrop !== undefined) {
+        extraView(view)!.onDrop!(paths, viewContext);
       } else if (view === "text") {
         showBanner("info", "Mục Chữ tiếng Việt nhận chữ dán vào; muốn đổi mã cả file hãy dùng mục Đổi mã - Macro.");
       }

@@ -367,6 +367,7 @@ pub fn run(startup: StartupRequest) -> Result<(), String> {
             commands::quit,
             integration::integration_status,
             office::office_run,
+            office::office_tool,
             office::office_cancel,
             office::office_text_tool,
             office::office_system,

@@ -73,6 +73,28 @@ pub async fn office_run(request: serde_json::Value, app: AppHandle) -> Result<Ve
     .await
 }
 
+/// Chạy công cụ mở rộng theo tên (trộn thư, PDF, OCR, so sánh văn bản...), xem `morphix_office::tools`.
+/// Dùng chung cờ chạy/dừng và sự kiện tiến trình với `office_run`.
+#[tauri::command]
+pub async fn office_tool(name: String, args: serde_json::Value, app: AppHandle) -> Result<serde_json::Value, String> {
+    blocking(move || {
+        let _guard = RunningGuard::acquire()?;
+        CANCEL.store(false, Ordering::SeqCst);
+        let mut progress = |done: usize, total: usize| {
+            if let Err(error) = app.emit(OFFICE_PROGRESS_EVENT, OfficeProgress { done, total }) {
+                tracing::warn!(%error, "không gửi được tiến trình văn phòng");
+            }
+        };
+        let cancelled = || CANCEL.load(Ordering::SeqCst);
+        let mut ctx = morphix_office::tools::ToolContext {
+            progress: &mut progress,
+            cancelled: &cancelled,
+        };
+        morphix_office::tools::run_tool(&name, args, &mut ctx).map_err(|error| error.to_string())
+    })
+    .await
+}
+
 /// Dừng việc văn phòng đang chạy sau file hiện tại.
 #[tauri::command]
 pub fn office_cancel() {

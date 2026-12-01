@@ -12,6 +12,7 @@ pub mod package;
 pub mod props;
 pub mod system;
 pub mod task;
+pub mod tools;
 pub mod vn;
 pub mod word;
 pub mod xml;
