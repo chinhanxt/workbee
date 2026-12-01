@@ -26,8 +26,15 @@ pub fn reply<T: Serialize>(value: T) -> Result<serde_json::Value> {
 
 /// Chạy công cụ `name`. Thêm công cụ mới: thêm một nhánh `"tên" => module::run(args(name, value)?, ctx).and_then(reply)`.
 pub fn run_tool(name: &str, value: serde_json::Value, ctx: &mut ToolContext<'_>) -> Result<serde_json::Value> {
-    let _ = (&value, &ctx);
+    use crate::admin::{mail_merge, nd30_check, templates};
     match name {
+        "merge_inspect" => mail_merge::inspect(args(name, value)?).and_then(reply),
+        "merge_fields" => mail_merge::fields(args(name, value)?).and_then(reply),
+        "merge_run" => mail_merge::run(args(name, value)?, ctx).and_then(reply),
+        "nd30_check" => nd30_check::check(args(name, value)?).and_then(reply),
+        "nd30_fix" => nd30_check::fix(args(name, value)?, ctx).and_then(reply),
+        "template_list" => reply(templates::list()),
+        "template_create" => templates::create(args(name, value)?).and_then(reply),
         _ => Err(OfficeError::Invalid(format!("Không có công cụ {name}."))),
     }
 }

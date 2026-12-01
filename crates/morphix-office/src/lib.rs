@@ -4,6 +4,7 @@
 //! vào Morphix bằng cách sửa trực tiếp file DOCX/XLSX, nên chạy được trên Windows, macOS và Linux
 //! mà không cần cài Office. Các việc gắn với cấu hình Office trên máy nằm ở `system`.
 
+pub mod admin;
 pub mod error;
 pub mod excel;
 pub mod macros;
