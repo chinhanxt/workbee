@@ -1327,3 +1327,56 @@ pre {
 .snackbar-host {
   bottom: 96px;
 }
+
+/* ---------------------------------------------------------------- Cuộn: khoá vùng điều hướng, chỉ trượt nội dung
+   Người dùng đọc trang công cụ từ trên xuống: tên công cụ có thể trôi đi, nhưng thanh tab (đổi mục),
+   cột Tệp + Kết quả và thanh nút luôn trong tầm tay; chỉ phần tuỳ chọn trượt. */
+.page > .tabs {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  margin: -12px -32px 0;
+  padding: 12px 32px 0;
+  background: var(--surface);
+  /* Lớp riêng cho vùng dính: cuộn không phải vẽ lại thanh tab. */
+  transform: translateZ(0);
+}
+
+.page > .tabs.tabs--menu {
+  padding-bottom: 8px;
+}
+
+@container (min-width: 880px) {
+  /* Cột trái dính ngay dưới thanh tab, cao vừa khoảng giữa thanh tab và thanh nút; dài thì cuộn riêng. */
+  .page:has(> .tabs) .work-grid__side {
+    top: 72px;
+    max-height: calc(100vh - 64px - 16px - 72px - 104px);
+  }
+}
+
+.work-grid__side,
+.menu,
+.tab-menu__list,
+.textarea,
+.search__menu,
+.table-scroll,
+.xl-table-wrap {
+  /* Cuộn tới đáy vùng con thì dừng, không kéo cả trang trượt theo. */
+  overscroll-behavior: contain;
+}
+
+.sheet__scroll {
+  scroll-behavior: auto;
+  overscroll-behavior: contain;
+}
+
+.action-bar {
+  transform: translateZ(0);
+}
+
+@media (max-width: 760px) {
+  .page > .tabs {
+    margin: -8px -16px 0;
+    padding: 8px 16px 0;
+  }
+}

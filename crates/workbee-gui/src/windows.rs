@@ -282,6 +282,23 @@ fn office_window(app: &AppHandle) -> Result<WebviewWindow, String> {
     .visible(false)
     .build()
     .map_err(|error| format!("Không tạo được cửa sổ Tiện ích văn phòng: {error}"))
+    .inspect(enable_smooth_scrolling)
+}
+
+/// Bật cuộn mượt (có quán tính) của WebKitGTK: mặc định Linux cuộn giật từng nấc theo con lăn.
+/// Windows (WebView2) và macOS (WKWebView) đã cuộn mượt sẵn.
+pub fn enable_smooth_scrolling(window: &WebviewWindow) {
+    #[cfg(target_os = "linux")]
+    if let Err(error) = window.with_webview(|webview| {
+        use webkit2gtk::{SettingsExt, WebViewExt};
+        if let Some(settings) = WebViewExt::settings(&webview.inner()) {
+            settings.set_enable_smooth_scrolling(true);
+        }
+    }) {
+        tracing::warn!(error = %error, "không bật được cuộn mượt: {error}");
+    }
+    #[cfg(not(target_os = "linux"))]
+    let _ = window;
 }
 
 /// Kích thước cửa sổ chính vừa vùng làm việc của màn hình (chừa lề), rồi đặt vào giữa vùng đó.

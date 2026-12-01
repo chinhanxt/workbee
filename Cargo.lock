@@ -6241,6 +6241,7 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "url",
+ "webkit2gtk",
  "windows",
  "workbee-core",
  "workbee-ipc",

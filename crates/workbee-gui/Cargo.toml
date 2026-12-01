@@ -39,6 +39,8 @@ image = { version = "0.25.10", default-features = false, features = ["png", "jpe
 
 [target.'cfg(target_os = "linux")'.dependencies]
 gtk = "0.18.2"
+# Cùng phiên bản Tauri dùng; để bật cuộn mượt (quán tính) của WebKitGTK cho cửa sổ.
+webkit2gtk = "2.0.2"
 url = "2.5.8"
 x11rb = { version = "0.13.2", features = ["xtest"] }
 

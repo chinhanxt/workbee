@@ -293,6 +293,9 @@ pub fn run(startup: StartupRequest) -> Result<(), String> {
             &workbee_core::data_dir(),
         )))
         .setup(move |app| {
+            if let Some(khay) = app.get_webview_window(windows::KHAY_WINDOW_LABEL) {
+                windows::enable_smooth_scrolling(&khay);
+            }
             let handle = app.handle().clone();
             // WHY log-only: khay hệ thống có thể không có trên một số môi trường Linux; Workbee vẫn chạy được qua Menu nhanh.
             if let Err(error) = tray::build_tray(&handle) {

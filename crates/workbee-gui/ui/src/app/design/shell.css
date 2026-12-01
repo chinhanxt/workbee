@@ -239,7 +239,6 @@
 .sheet__scroll {
   height: 100%;
   overflow-y: auto;
-  scroll-behavior: smooth;
 }
 
 .page {
