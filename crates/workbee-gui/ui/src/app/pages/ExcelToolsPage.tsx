@@ -600,9 +600,9 @@ export function ExcelToolsPage({ meta }: { meta: PageMeta }): JSX.Element {
       <Tabs
         value={tab.value}
         tabs={[
-          ["columns", "Theo cột"],
-          ["combine", "Gộp & tách"],
-          ["media", "Nén ảnh"],
+          ["columns", "Theo cột", "view_column"],
+          ["combine", "Gộp & tách", "call_merge"],
+          ["media", "Nén ảnh", "image"],
         ]}
         onChange={(t) => {
           tab.value = t;

@@ -52,6 +52,24 @@ const TASK_ICON: Record<string, IconName> = {
 
 const SECTION_FOR_PAGE: Record<string, string> = { word: "word", excel: "excel", encoding: "chung" };
 
+/** Nhãn tab ngắn + icon (tiêu đề đầy đủ vẫn hiện ở đầu khối nội dung). */
+const TAB_FOR_PANEL: Record<string, readonly [string, IconName]> = {
+  "word-format": ["Định dạng", "format_paint"],
+  "word-page-numbers": ["Số trang", "format_list_numbered"],
+  "word-orientation": ["Hướng trang", "rotate_right"],
+  "word-toc": ["Mục lục", "toc"],
+  "word-nd30": ["Heading NĐ30", "title"],
+  "word-fix": ["Sửa lỗi", "cleaning_services"],
+  "word-security": ["Bảo mật", "shield"],
+  "excel-page-numbers": ["Số trang", "format_list_numbered"],
+  "excel-print": ["Trang in", "print"],
+  "excel-dates": ["Ngày & dọn tệp", "calendar_month"],
+  "excel-security": ["Bảo mật", "shield"],
+  encoding: ["Bảng mã", "translate"],
+  case: ["Hoa / thường", "format_size"],
+  macros: ["Gỡ macro", "pest_control"],
+};
+
 const outputMode = signal<"new_file" | "overwrite">("new_file");
 const valuesByPanel: Map<string, Values> = new Map();
 
@@ -230,7 +248,10 @@ export function SpecPage({ meta }: { meta: PageMeta }): JSX.Element {
       <PageHead icon={meta.icon} tone={meta.tone} title={meta.title} description={meta.description} />
       <Tabs
         value={panel.id}
-        tabs={section.panels.map((p) => [p.id, p.title] as const)}
+        tabs={section.panels.map((p) => {
+          const short = TAB_FOR_PANEL[p.id];
+          return short ? ([p.id, short[0], short[1]] as const) : ([p.id, p.title] as const);
+        })}
         onChange={(id) => {
           tabByPage.set(meta.id, id);
           setTab(id);

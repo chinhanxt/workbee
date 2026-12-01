@@ -5,7 +5,7 @@ import { useEffect, useState } from "preact/hooks";
 import { signal } from "@preact/signals";
 import { ActionBar, JobResults } from "../components/feedback";
 import { filesOf, FilePicker, type PickedFile } from "../components/files";
-import { Button, Icon, IconButton, NumberInput, PageHead, Panel, Segmented, Select, Switch, Tabs, TextInput, Notice } from "../components/ui";
+import { Button, Icon, IconButton, NumberInput, PageHead, Panel, Segmented, Select, Switch, Tabs, TextInput, Notice, type TabItem } from "../components/ui";
 import { errorText, tool, type FileReport } from "../lib/ipc";
 import { job, runTool } from "../lib/job";
 import { toast } from "../lib/store";
@@ -24,13 +24,13 @@ interface EngineStatus {
 
 type Tab = "convert" | "merge" | "pages" | "number" | "compress" | "watermark";
 
-const TABS: readonly (readonly [Tab, string])[] = [
-  ["convert", "Sang PDF"],
-  ["merge", "Gộp"],
-  ["pages", "Tách & trang"],
-  ["number", "Số trang"],
-  ["compress", "Nén"],
-  ["watermark", "Chữ chìm"],
+const TABS: readonly TabItem<Tab>[] = [
+  ["convert", "Sang PDF", "picture_as_pdf"],
+  ["merge", "Gộp", "call_merge"],
+  ["pages", "Tách & trang", "call_split"],
+  ["number", "Số trang", "format_list_numbered"],
+  ["compress", "Nén", "compress"],
+  ["watermark", "Chữ chìm", "branding_watermark"],
 ];
 
 const OFFICE_EXT: readonly string[] = ["doc", "docx", "docm", "dotx", "rtf", "odt", "txt", "xls", "xlsx", "xlsm", "ods", "csv", "ppt", "pptx", "odp"];

@@ -1,6 +1,6 @@
 // Component giao diện cơ bản theo Material 3 (phong cách Google Workspace).
 import type { ComponentChildren, JSX } from "preact";
-import { useEffect, useRef } from "preact/hooks";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { ICONS, type IconName } from "../icons";
 
 // ------------------------------------------------------------------ Icon
@@ -255,25 +255,116 @@ export function Segmented<T extends string>(props: {
   );
 }
 
-// ------------------------------------------------------------------ Tabs: chip tự xuống dòng, không cuộn ngang
+// ------------------------------------------------------------------ Tabs gạch chân, tự co theo bề ngang
 
-export function Tabs<T extends string>(props: { value: T; tabs: readonly (readonly [T, string])[]; onChange: (v: T) => void }): JSX.Element {
-  return (
-    <div class="tabs" role="tablist">
-      {props.tabs.map(([v, t]) => (
-        <button
-          key={v}
-          type="button"
-          role="tab"
-          class="tab interactive"
-          aria-selected={props.value === v}
-          onPointerDown={ripple}
-          onClick={() => props.onChange(v)}
-        >
-          {props.value === v && <Icon name="check" />}
-          {t}
+export type TabItem<T extends string> = readonly [value: T, label: string, icon?: IconName];
+type TabMode = "full" | "compact" | "menu";
+
+/**
+ * Thanh tab kiểu Google: một hàng, gạch chân trượt dưới mục đang chọn. Không đủ chỗ thì bỏ icon;
+ * vẫn không đủ thì gom thành nút chọn mục có menu. Không bao giờ cuộn ngang hay xuống dòng.
+ */
+export function Tabs<T extends string>(props: { value: T; tabs: readonly TabItem<T>[]; onChange: (v: T) => void }): JSX.Element {
+  const host = useRef<HTMLDivElement>(null);
+  const [mode, setMode] = useState<TabMode>("full");
+  const [width, setWidth] = useState<number>(0);
+  const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
+  const [open, setOpen] = useState<boolean>(false);
+  const hasIcons: boolean = props.tabs.some((t) => t[2] !== undefined);
+
+  // Đo lại từ đầu mỗi khi bề ngang đổi: thử đầy đủ → gọn → menu.
+  useLayoutEffect(() => {
+    const el: HTMLDivElement | null = host.current;
+    if (el === null) return;
+    const observer = new ResizeObserver((entries) => {
+      const next: number = Math.round(entries[0]?.contentRect.width ?? 0);
+      setWidth((prev) => (Math.abs(prev - next) > 1 ? next : prev));
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  useLayoutEffect(() => {
+    setMode("full");
+  }, [width, props.tabs.length]);
+  useLayoutEffect(() => {
+    const el: HTMLDivElement | null = host.current;
+    if (el === null || mode === "menu") return;
+    const row: HTMLElement | null = el.querySelector<HTMLElement>(".tabs__row");
+    if (row !== null && row.scrollWidth > el.clientWidth + 1) {
+      setMode(mode === "full" && hasIcons ? "compact" : "menu");
+      return;
+    }
+    const active: HTMLElement | null = el.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (active) {
+      const label: HTMLElement = active.querySelector<HTMLElement>(".tab__inner") ?? active;
+      setIndicator({ left: active.offsetLeft + label.offsetLeft, width: label.offsetWidth });
+    }
+  }, [mode, width, props.value, props.tabs.length]);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: Event): void => {
+      if (!host.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("pointerdown", close);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("pointerdown", close);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const current: TabItem<T> | undefined = props.tabs.find((t) => t[0] === props.value);
+  if (mode === "menu") {
+    return (
+      <div class="tabs tabs--menu" ref={host}>
+        <button type="button" class="tab-menu__button interactive" aria-haspopup="listbox" aria-expanded={open} onPointerDown={ripple} onClick={() => setOpen(!open)}>
+          {current?.[2] && <Icon name={current[2]} />}
+          <span class="tab-menu__label">{current?.[1]}</span>
+          <span class="tab-menu__count">
+            {props.tabs.findIndex((t) => t[0] === props.value) + 1}/{props.tabs.length}
+          </span>
+          <Icon name="keyboard_arrow_down" class={open ? "tab-menu__chevron tab-menu__chevron--open" : "tab-menu__chevron"} />
         </button>
-      ))}
+        {open && (
+          <div class="tab-menu__list" role="listbox">
+            {props.tabs.map(([v, t, icon]) => (
+              <button
+                key={v}
+                type="button"
+                role="option"
+                class="tab-menu__item interactive"
+                aria-selected={v === props.value}
+                onClick={() => {
+                  props.onChange(v);
+                  setOpen(false);
+                }}
+              >
+                {icon ? <Icon name={icon} /> : <span class="icon" />}
+                <span>{t}</span>
+                {v === props.value && <Icon name="check" class="tab-menu__check" />}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
+  return (
+    <div class={`tabs ${mode === "compact" ? "tabs--compact" : ""}`} role="tablist" ref={host}>
+      <div class="tabs__row">
+        {props.tabs.map(([v, t, icon]) => (
+          <button key={v} type="button" role="tab" class="tab interactive" aria-selected={props.value === v} onPointerDown={ripple} onClick={() => props.onChange(v)}>
+            <span class="tab__inner">
+              {icon && mode === "full" && <Icon name={icon} />}
+              {t}
+            </span>
+          </button>
+        ))}
+      </div>
+      {indicator && <span class="tabs__indicator" style={{ left: `${indicator.left}px`, width: `${indicator.width}px` }} />}
     </div>
   );
 }

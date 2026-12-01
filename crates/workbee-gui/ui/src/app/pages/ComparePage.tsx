@@ -413,8 +413,8 @@ export function ComparePage({ meta }: { meta: PageMeta }): JSX.Element {
       <Tabs
         value={tab.value}
         tabs={[
-          ["compare", "So sánh hai bản"],
-          ["count", "Đếm từ"],
+          ["compare", "So sánh hai bản", "difference"],
+          ["count", "Đếm từ", "numbers"],
         ]}
         onChange={(v) => (tab.value = v)}
       />
