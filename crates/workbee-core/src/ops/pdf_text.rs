@@ -31,7 +31,25 @@ fn pdfium() -> Result<&'static Pdfium> {
         })
 }
 
+/// Tệp có chữ ký `%PDF-` trong 1 KB đầu (chuẩn PDF cho phép rác nhỏ trước chữ ký).
+fn has_pdf_signature(path: &Path) -> bool {
+    use std::io::Read;
+    let mut head = [0u8; 1024];
+    let read = std::fs::File::open(path)
+        .and_then(|mut file| file.read(&mut head))
+        .unwrap_or(0);
+    head[..read].windows(5).any(|w| w == b"%PDF-")
+}
+
 fn load_error(path: &Path, error: PdfiumError) -> WorkbeeError {
+    // WHY kiểm chữ ký trước: bản PDFium cho macOS báo tệp rác là "cần mật khẩu"; tệp không có `%PDF-`
+    // thì chắc chắn không phải PDF, báo hỏng cấu trúc trên mọi nền tảng.
+    if !matches!(error, PdfiumError::IoError(_)) && !has_pdf_signature(path) {
+        return WorkbeeError::Corrupt {
+            path: path.to_path_buf(),
+            reason: "không đọc được cấu trúc PDF, file có thể bị hỏng".to_string(),
+        };
+    }
     let reason = match error {
         PdfiumError::IoError(source) => {
             return WorkbeeError::Io {
