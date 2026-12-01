@@ -15,6 +15,7 @@ import { SpecPage } from "./SpecPage";
 import { TemplatesPage } from "./TemplatesPage";
 import { SystemPage } from "./SystemPage";
 import { TextPage } from "./TextPage";
+import { ConvertPage } from "./ConvertPage";
 
 export type PageComponent = ComponentType<{ meta: PageMeta }>;
 
@@ -33,6 +34,7 @@ export const PAGE_COMPONENTS: Record<string, PageComponent> = {
   ocr: OcrPage,
   compare: ComparePage,
   rename: RenamePage,
+  convert: ConvertPage,
 };
 
 function Pending({ meta }: { meta: PageMeta }): JSX.Element {
