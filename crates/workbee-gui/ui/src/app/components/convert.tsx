@@ -4,7 +4,7 @@ import { formatRelativeTime, truncateName } from "../../format";
 import { progressView, type ProgressView } from "../../progress-view";
 import { composeRecentRows, type RecentRow } from "../../recent";
 import { S } from "../../strings";
-import { activeJob, actionIcon, actionTone, cancelConversion, history, historyError, openOutput, type WheelItem } from "../lib/convert";
+import { activeJob, actionIcon, actionTone, cancelConversion, history, historyError, openOutput, type WheelItem, actionHint } from "../lib/convert";
 import { errorText } from "../lib/ipc";
 import { fieldError, settingsForm, updateSettings } from "../lib/settings-store";
 import { toast } from "../lib/store";
@@ -29,7 +29,10 @@ export function ActionGrid(props: { items: readonly WheelItem[]; disabled: boole
           <span class="tool-glyph tool-glyph--sm" data-tone={actionTone(item.id)}>
             <Icon name={actionIcon(item.id)} />
           </span>
-          <span class="action-card__label">{item.label}</span>
+          <span class="action-card__text">
+            <span class="action-card__label">{item.label}</span>
+            {actionHint(item.label) !== "" && <span class="action-card__hint">{actionHint(item.label)}</span>}
+          </span>
           {item.is_suggested && <span class="action-card__badge">Gợi ý</span>}
         </button>
       ))}

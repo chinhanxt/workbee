@@ -144,3 +144,49 @@ export function splitActions(items: readonly WheelItem[]): { convert: WheelItem[
   const ordered: WheelItem[] = [...items].sort((a, b) => Number(b.is_suggested) - Number(a.is_suggested));
   return { convert: ordered.filter((i) => !i.is_tool), tools: ordered.filter((i) => i.is_tool) };
 }
+
+/** Một dòng giải thích dưới tên việc, để người dùng văn phòng biết nên chọn gì. */
+const FORMAT_HINTS: Record<string, string> = {
+  pdf: "Gửi, in, nộp hồ sơ",
+  png: "Ảnh nét, nền trong suốt",
+  jpg: "Ảnh chụp, nhẹ, dùng mọi nơi",
+  jpeg: "Ảnh chụp, nhẹ, dùng mọi nơi",
+  webp: "Nhẹ hơn JPG, đăng web/Zalo",
+  avif: "Nhẹ nhất, máy mới mới mở được",
+  gif: "Ảnh động, ít màu",
+  tiff: "Lưu trữ, in ấn chất lượng cao",
+  bmp: "Ảnh thô, dung lượng lớn",
+  mp3: "Âm thanh phổ biến nhất",
+  m4a: "Âm thanh nhẹ, nghe trên điện thoại",
+  wav: "Âm thanh gốc, không nén",
+  flac: "Âm thanh nén không mất chất lượng",
+  ogg: "Âm thanh mở, nhẹ",
+  opus: "Ghi âm giọng nói rất nhẹ",
+  mp4: "Video xem được mọi nơi",
+  mkv: "Video nhiều phụ đề, âm thanh",
+  webm: "Video cho web",
+  mov: "Video cho máy Apple",
+  avi: "Video cho máy cũ",
+  zip: "Nén gửi kèm email",
+  "7z": "Nén nhỏ nhất",
+  "tar.gz": "Nén cho máy Linux",
+  txt: "Chỉ lấy chữ",
+  md: "Chữ có định dạng nhẹ",
+  docx: "Mở bằng Word",
+  html: "Trang web",
+  csv: "Mở bằng Excel",
+};
+
+const TOOL_HINTS: Array<[RegExp, string]> = [
+  [/nén|compress/i, "Giảm dung lượng, giữ định dạng"],
+  [/cỡ|resize/i, "Thu nhỏ kích thước ảnh"],
+  [/metadata|thông tin|sạch/i, "Xoá thông tin máy chụp, vị trí"],
+  [/gộp|merge/i, "Ghép nhiều ảnh thành một PDF"],
+  [/giải nén|extract/i, "Bung tệp ra thư mục cạnh tệp nén"],
+];
+
+export function actionHint(label: string): string {
+  const key: string = label.trim().toLowerCase().replace(/^(sang|nén thành)\s+/, "");
+  if (FORMAT_HINTS[key] !== undefined) return FORMAT_HINTS[key]!;
+  return TOOL_HINTS.find(([re]) => re.test(label))?.[1] ?? "";
+}
