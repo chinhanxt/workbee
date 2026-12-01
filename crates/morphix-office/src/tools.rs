@@ -26,8 +26,13 @@ pub fn reply<T: Serialize>(value: T) -> Result<serde_json::Value> {
 
 /// Chạy công cụ `name`. Thêm công cụ mới: thêm một nhánh `"tên" => module::run(args(name, value)?, ctx).and_then(reply)`.
 pub fn run_tool(name: &str, value: serde_json::Value, ctx: &mut ToolContext<'_>) -> Result<serde_json::Value> {
-    let _ = (&value, &ctx);
     match name {
+        "compare_run" => crate::compare::run(args(name, value)?, ctx).and_then(reply),
+        "compare_export" => crate::compare::export(args(name, value)?, ctx).and_then(reply),
+        "count_run" => crate::compare::count(args(name, value)?, ctx).and_then(reply),
+        "rename_preview" => crate::rename::run_preview(args(name, value)?, ctx).and_then(reply),
+        "rename_apply" => crate::rename::run_apply(args(name, value)?, ctx).and_then(reply),
+        "rename_undo" => crate::rename::run_undo(value, ctx).and_then(reply),
         _ => Err(OfficeError::Invalid(format!("Không có công cụ {name}."))),
     }
 }

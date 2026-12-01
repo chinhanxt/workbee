@@ -4,12 +4,14 @@
 //! vào Morphix bằng cách sửa trực tiếp file DOCX/XLSX, nên chạy được trên Windows, macOS và Linux
 //! mà không cần cài Office. Các việc gắn với cấu hình Office trên máy nằm ở `system`.
 
+pub mod compare;
 pub mod error;
 pub mod excel;
 pub mod macros;
 pub mod output;
 pub mod package;
 pub mod props;
+pub mod rename;
 pub mod system;
 pub mod task;
 pub mod tools;

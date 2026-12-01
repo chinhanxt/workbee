@@ -2930,8 +2930,10 @@ name = "morphix-office"
 version = "0.1.7"
 dependencies = [
  "base64 0.22.1",
+ "chrono",
  "directories",
  "getrandom 0.3.4",
+ "regex",
  "serde",
  "serde_json",
  "sha2 0.10.9",

@@ -393,3 +393,175 @@ h3.of-card-title {
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+/* ---- So sánh văn bản (views/compare.ts) ---- */
+.cmp-slots {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.cmp-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: 0.6rem;
+}
+
+.cmp-file {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.cmp-checks {
+  margin-top: 0.6rem;
+}
+
+.cmp-chip {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--background);
+  font-size: 0.8rem;
+}
+
+.cmp-chip-added {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.cmp-chip-removed {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.cmp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 0.7rem;
+}
+
+.cmp-row {
+  padding: 0.35rem 0.55rem;
+  border-left: 3px solid transparent;
+  border-radius: 0.35rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cmp-side .cmp-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.cmp-row-head {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.cmp-same-row {
+  color: var(--muted);
+}
+
+.cmp-added-row {
+  border-left-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.cmp-removed-row {
+  border-left-color: #dc2626;
+  background: #fef2f2;
+}
+
+.cmp-changed-row {
+  border-left-color: #d97706;
+  background: #fffbeb;
+}
+
+.cmp-text ins,
+.cmp-added {
+  background: #bbf7d0;
+  color: #14532d;
+  text-decoration: none;
+}
+
+.cmp-text del,
+.cmp-removed {
+  background: #fecaca;
+  color: #7f1d1d;
+  text-decoration: line-through;
+}
+
+.cmp-collapsed {
+  padding: 0.25rem 0.55rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.cmp-table th,
+.cmp-table td {
+  padding: 0.4rem 0.55rem;
+  border-bottom: 1px solid var(--border-strong);
+  text-align: left;
+}
+
+.cmp-table th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.cmp-table tr.is-failed td {
+  color: var(--error-strong);
+}
+
+.cmp-table tr.is-muted td {
+  color: var(--muted);
+}
+
+.cmp-total td {
+  font-weight: 600;
+}
+
+/* ---- Đổi tên file (views/rename.ts) ---- */
+.rn-vars {
+  margin-top: 0.3rem;
+}
+
+.rn-summary {
+  margin: 0 0 0.5rem;
+  font-weight: 500;
+}
+
+.rn-summary.is-failed {
+  color: var(--error-strong);
+}
+
+.rn-new {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.rn-table tr.is-failed .rn-new {
+  color: var(--error-strong);
+}
+
+.rn-status {
+  white-space: nowrap;
+}
