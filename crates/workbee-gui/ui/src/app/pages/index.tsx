@@ -1,12 +1,16 @@
 // Component của từng trang. Trang chưa có ở đây hiện thông báo đang hoàn thiện.
 import type { ComponentType, JSX } from "preact";
 import { EmptyState, PageHead } from "../components/ui";
+import { ComparePage } from "./ComparePage";
 import { HomePage } from "./HomePage";
 import { MailMergePage } from "./MailMergePage";
 import { Nd30Page } from "./Nd30Page";
 import { pageById, type PageMeta } from "./registry";
 import { ExcelToolsPage } from "./ExcelToolsPage";
 import { SettingsPage } from "./SettingsPage";
+import { OcrPage } from "./OcrPage";
+import { PdfPage } from "./PdfPage";
+import { RenamePage } from "./RenamePage";
 import { SpecPage } from "./SpecPage";
 import { TemplatesPage } from "./TemplatesPage";
 import { SystemPage } from "./SystemPage";
@@ -25,6 +29,10 @@ export const PAGE_COMPONENTS: Record<string, PageComponent> = {
   "excel-tools": ExcelToolsPage,
   system: SystemPage,
   settings: SettingsPage,
+  pdf: PdfPage,
+  ocr: OcrPage,
+  compare: ComparePage,
+  rename: RenamePage,
 };
 
 function Pending({ meta }: { meta: PageMeta }): JSX.Element {
