@@ -347,6 +347,9 @@ pub fn summarize(ops: &[ParaOp], a: &[String], b: &[String]) -> CompareReply {
 }
 
 /// Thay mỗi dãy dài đoạn giống nhau bằng một khối `same` có `count`, giữ `CONTEXT` đoạn hai đầu.
+/// Số ký tự tối đa của chữ kèm theo một khối "giống nhau" đã thu gọn.
+const HIDDEN_TEXT_LIMIT: usize = 20_000;
+
 fn collapse(blocks: Vec<Block>) -> Vec<Block> {
     let mut out = Vec::with_capacity(blocks.len());
     let mut run: Vec<Block> = Vec::new();
@@ -358,7 +361,21 @@ fn collapse(blocks: Vec<Block>) -> Vec<Block> {
             let mut rest = run.split_off(head);
             out.append(run);
             let tail_blocks = rest.split_off(rest.len() - tail);
-            out.push(Block { kind: "same".into(), a: None, b: None, parts: None, count: Some(hidden) });
+            // WHY kèm chữ: giao diện cho bấm mở khối thu gọn; giới hạn độ dài để kết quả không phình với tài liệu dài.
+            let mut text = String::new();
+            for block in &rest {
+                if let Some(line) = block.b.as_deref().or(block.a.as_deref()) {
+                    if text.len() + line.len() > HIDDEN_TEXT_LIMIT {
+                        text.push_str("\n…");
+                        break;
+                    }
+                    if !text.is_empty() {
+                        text.push('\n');
+                    }
+                    text.push_str(line);
+                }
+            }
+            out.push(Block { kind: "same".into(), a: None, b: Some(text), parts: None, count: Some(hidden) });
             out.extend(tail_blocks);
         } else {
             out.append(run);
