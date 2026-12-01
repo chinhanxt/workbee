@@ -1,4 +1,6 @@
 // Chuyển đổi tệp: chọn tệp → việc hợp lệ (đổi định dạng, nén, đổi cỡ...) → chạy, theo dõi, lịch sử.
+import { InstallButton } from "../components/addons";
+import { componentOf, deps, loadDeps } from "../lib/deps";
 import "../design/pages-convert.css";
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
@@ -21,6 +23,20 @@ type PayloadState =
 
 const files = filesOf("convert");
 let started: boolean = false;
+
+/** Âm thanh/video cần FFmpeg; thiếu (thường chỉ trên macOS) thì mời cài một chạm. */
+function FfmpegNotice(): JSX.Element | null {
+  useEffect(() => {
+    void loadDeps();
+  }, []);
+  if (deps.value === null || componentOf("ffmpeg")?.installed !== false) return null;
+  return (
+    <div class="stack stack--sm enter-fade">
+      <Notice tone="info">Đổi định dạng âm thanh và video cần FFmpeg. Ảnh, PDF, văn bản và tệp nén dùng được ngay.</Notice>
+      <InstallButton ids={["ffmpeg"]} label="Cài FFmpeg" variant="tonal" />
+    </div>
+  );
+}
 
 export function ConvertPage({ meta }: { meta: PageMeta }): JSX.Element {
   const [state, setState] = useState<PayloadState>({ kind: "idle" });
@@ -78,6 +94,7 @@ export function ConvertPage({ meta }: { meta: PageMeta }): JSX.Element {
   return (
     <div class="page">
       <PageHead icon={meta.icon} tone={meta.tone} title={meta.title} description={meta.description} />
+      <FfmpegNotice />
       <div class="convert-layout">
         <div class="stack stack--lg convert-main">
           <Panel title="Tệp" description="Chọn hoặc kéo thả tệp; các việc phù hợp hiện ngay bên dưới.">

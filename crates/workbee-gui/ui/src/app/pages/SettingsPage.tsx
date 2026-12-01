@@ -1,5 +1,6 @@
 // Cài đặt: chất lượng, thư mục lưu, tỉ lệ đổi cỡ (lưu tự động), giao diện sáng/tối, tích hợp desktop, giới thiệu.
 // Lõi: get_settings / save_settings (crates/workbee-gui/src/commands.rs), integration_status (integration.rs).
+import { AddonList } from "../components/addons";
 import "../design/pages-excel.css";
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
@@ -185,6 +186,12 @@ export function SettingsPage({ meta }: { meta: PageMeta }): JSX.Element {
             Chạy <code>workbee install-integration</code> trong terminal để cài lại menu chuột phải.
           </Notice>
         )}
+      </section>
+
+      <section class="stack stack--sm" id="addons">
+        <h2 class="section-title">Thành phần bổ sung</h2>
+        <p class="t-body-sm muted">Một số việc cần chương trình miễn phí bên ngoài. Bấm Cài đặt, Workbee tự tải và cài đúng cách cho máy này.</p>
+        <AddonList />
       </section>
 
       <section class="stack stack--sm">

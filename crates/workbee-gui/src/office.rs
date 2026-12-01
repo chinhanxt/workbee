@@ -13,6 +13,8 @@ use tauri::{AppHandle, Emitter};
 pub const OFFICE_PROGRESS_EVENT: &str = "office-progress";
 /// Kết quả từng file, gửi ngay khi file đó xong (giao diện hiện dần).
 pub const OFFICE_ITEM_EVENT: &str = "office-item";
+/// Dòng nhật ký của việc dài (cài thành phần bổ sung...).
+pub const OFFICE_LOG_EVENT: &str = "office-log";
 
 /// WHY static: cửa sổ văn phòng chỉ chạy một việc một lúc; cờ huỷ và cờ đang chạy không cần gắn với
 /// `AppState` của việc chuyển đổi (hai hàng đợi độc lập).
@@ -100,7 +102,14 @@ pub async fn office_tool(name: String, args: serde_json::Value, app: AppHandle) 
                 tracing::warn!(%error, "không gửi được kết quả từng file");
             }
         };
+        let log_app = app.clone();
+        let mut log = move |line: &str| {
+            if let Err(error) = log_app.emit(OFFICE_LOG_EVENT, line) {
+                tracing::warn!(%error, "không gửi được nhật ký");
+            }
+        };
         let mut ctx = workbee_office::tools::ToolContext {
+            log: Some(&mut log),
             item: Some(&mut item),
             progress: &mut progress,
             cancelled: &cancelled,
@@ -304,6 +313,45 @@ pub async fn office_reveal(path: String) -> Result<(), String> {
     .await
 }
 
+/// Địa chỉ được phép mở bằng trình duyệt/kho ứng dụng (chỉ http(s) và Microsoft Store).
+pub fn allowed_url(url: &str) -> bool {
+    url.starts_with("https://") || url.starts_with("http://") || url.starts_with("ms-windows-store://")
+}
+
+/// Lệnh mở một địa chỉ bằng ứng dụng mặc định của hệ điều hành.
+pub fn open_url_command(url: &str) -> (OsString, Vec<OsString>) {
+    #[cfg(target_os = "windows")]
+    {
+        // WHY explorer: `start` là lệnh nội bộ của cmd; explorer mở URL bằng trình mặc định, không bật console.
+        (OsString::from("explorer"), vec![OsString::from(url)])
+    }
+    #[cfg(target_os = "macos")]
+    {
+        (OsString::from("open"), vec![OsString::from(url)])
+    }
+    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    {
+        (OsString::from("xdg-open"), vec![OsString::from(url)])
+    }
+}
+
+/// Mở trang hướng dẫn/tải (brew.sh, App Installer) khi không tự cài được.
+#[tauri::command]
+pub async fn office_open_url(url: String) -> Result<(), String> {
+    if !allowed_url(&url) {
+        return Err("Địa chỉ không hợp lệ.".into());
+    }
+    blocking(move || {
+        let (program, args) = open_url_command(&url);
+        std::process::Command::new(&program)
+            .args(&args)
+            .spawn()
+            .map(|_| ())
+            .map_err(|error| format!("Không mở được trình duyệt: {error}"))
+    })
+    .await
+}
+
 /// Mở Khay chuyển đổi file từ cửa sổ chính.
 #[tauri::command]
 pub async fn office_open_khay(app: AppHandle) -> Result<(), String> {
@@ -319,6 +367,14 @@ mod tests {
         let text = "\r\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts\r\n    Arial (TrueType)    REG_SZ    arial.ttf\r\n    Arial Bold (TrueType)    REG_SZ    arialbd.ttf\r\n    Times New Roman (TrueType)    REG_SZ    times.ttf\r\n";
         let names = parse_reg_font_names(text);
         assert_eq!(names, ["Arial", "Arial", "Times New Roman"]);
+    }
+
+    #[test]
+    fn only_web_and_store_urls_can_be_opened() {
+        assert!(allowed_url("https://brew.sh"));
+        assert!(allowed_url("ms-windows-store://pdp/?productid=9NBLGGH4NNS1"));
+        assert!(!allowed_url("file:///etc/passwd"));
+        assert!(!allowed_url("javascript:alert(1)"));
     }
 
     #[test]

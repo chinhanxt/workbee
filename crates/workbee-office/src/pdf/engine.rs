@@ -108,23 +108,13 @@ impl Engines {
     }
 }
 
+/// WHY không còn lệnh cài: Workbee tự cài bằng một nút (xem `crate::deps`), thông báo chỉ chỉ chỗ bấm.
 pub fn libreoffice_hint() -> String {
-    match os_name() {
-        "windows" => format!("Tải LibreOffice (miễn phí) tại {LIBREOFFICE_URL} rồi mở lại Workbee; máy có Microsoft Office thì dùng luôn Office."),
-        "macos" => format!("Tải LibreOffice tại {LIBREOFFICE_URL} (kéo vào Applications) hoặc `brew install --cask libreoffice`."),
-        _ => format!("Cài bằng `sudo apt install libreoffice` (Ubuntu/Debian), `sudo dnf install libreoffice` (Fedora) hoặc Flatpak; xem {LIBREOFFICE_URL}."),
-    }
+    "Bấm \"Cài LibreOffice\" (hoặc vào Cài đặt → Thành phần bổ sung) để Workbee tự cài.".into()
 }
 
 pub fn ghostscript_hint() -> String {
-    match os_name() {
-        "windows" => {
-            "Nén mạnh hơn cần Ghostscript: tải tại https://ghostscript.com/releases/gsdnld.html."
-                .into()
-        }
-        "macos" => "Nén mạnh hơn cần Ghostscript: `brew install ghostscript`.".into(),
-        _ => "Nén mạnh hơn cần Ghostscript: `sudo apt install ghostscript`.".into(),
-    }
+    "Nén mạnh hơn cần Ghostscript: bấm \"Cài Ghostscript\" để Workbee tự cài.".into()
 }
 
 /// Dò mọi bộ máy. Gọi mỗi lần cần (rẻ): người dùng có thể vừa cài thêm.
@@ -134,7 +124,7 @@ pub fn detect() -> Engines {
         ms_office: find_ms_office(),
         ghostscript: find_ghostscript(),
         tesseract: find_tesseract(),
-        pdftoppm: which::which("pdftoppm").ok(),
+        pdftoppm: find_pdftoppm(),
     }
 }
 
@@ -280,6 +270,61 @@ pub fn find_tesseract() -> Option<PathBuf> {
     first_existing(candidates)
 }
 
+/// Thư mục winget đặt lối tắt cho gói dạng portable (Poppler, FFmpeg). Tiến trình đang chạy không thấy
+/// thay đổi PATH sau khi cài nên phải dò thẳng thư mục này.
+fn winget_links() -> Option<PathBuf> {
+    std::env::var_os("LOCALAPPDATA").map(|local| {
+        PathBuf::from(local)
+            .join("Microsoft")
+            .join("WinGet")
+            .join("Links")
+    })
+}
+
+/// Chương trình theo tên: PATH, rồi thư mục winget (Windows), rồi Homebrew (macOS).
+fn find_program(name: &str) -> Option<PathBuf> {
+    if let Ok(path) = which::which(name) {
+        return Some(path);
+    }
+    let mut candidates = Vec::new();
+    if cfg!(target_os = "windows") {
+        if let Some(links) = winget_links() {
+            candidates.push(links.join(format!("{name}.exe")));
+        }
+    } else if cfg!(target_os = "macos") {
+        candidates.push(PathBuf::from("/opt/homebrew/bin").join(name));
+        candidates.push(PathBuf::from("/usr/local/bin").join(name));
+    }
+    first_existing(candidates)
+}
+
+/// `pdftoppm` của Poppler (dựng ảnh trang PDF cho OCR).
+pub fn find_pdftoppm() -> Option<PathBuf> {
+    find_program("pdftoppm")
+}
+
+/// ffmpeg: bản đi kèm Workbee (cạnh file chạy, hoặc `../lib/workbee` trên Linux), rồi PATH,
+/// winget, Homebrew — cùng thứ tự với workbee-core khi chuyển đổi âm thanh/video.
+pub fn find_ffmpeg() -> Option<PathBuf> {
+    let name = if cfg!(target_os = "windows") {
+        "ffmpeg.exe"
+    } else {
+        "ffmpeg"
+    };
+    if let Ok(exe) = std::env::current_exe() {
+        if let Some(dir) = exe.parent() {
+            let bundled = [
+                dir.join(name),
+                dir.join("..").join("lib").join("workbee").join(name),
+            ];
+            if let Some(found) = first_existing(bundled) {
+                return Some(found);
+            }
+        }
+    }
+    find_program("ffmpeg")
+}
+
 /// Lệnh không bật cửa sổ console trên Windows (app GUI gọi lệnh console thì Windows hiện cửa sổ đen).
 pub fn hidden_command(program: &Path) -> Command {
     #[allow(unused_mut)]
@@ -387,7 +432,8 @@ mod tests {
     }
 
     #[test]
-    fn hints_mention_libreoffice_link() {
-        assert!(libreoffice_hint().contains(LIBREOFFICE_URL));
+    fn hints_point_to_the_one_click_installer() {
+        assert!(libreoffice_hint().contains("Cài LibreOffice"));
+        assert!(ghostscript_hint().contains("Cài Ghostscript"));
     }
 }

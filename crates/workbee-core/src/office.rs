@@ -247,7 +247,7 @@ fn to_pdf(input: &Path) -> Result<PathBuf> {
     };
     let mut progress = |_: usize, _: usize| {};
     let cancelled = || false;
-    let mut ctx = workbee_office::tools::ToolContext { item: None, progress: &mut progress, cancelled: &cancelled };
+    let mut ctx = workbee_office::tools::ToolContext { log: None, item: None, progress: &mut progress, cancelled: &cancelled };
     let report = workbee_office::pdf::convert::convert(args, &mut ctx)
         .map_err(|error| WorkbeeError::InvalidInput(format!("{}: {error}", input.display())))?
         .into_iter()

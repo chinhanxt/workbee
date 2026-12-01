@@ -32,12 +32,31 @@ pub struct OcrStatus {
     pub ready: bool,
 }
 
+/// WHY không còn lệnh cài: Workbee tự cài bằng một nút (xem `crate::deps`).
 pub fn install_hint() -> String {
-    match engine::os_name() {
-        "windows" => "Cài Tesseract bản UB Mannheim (https://github.com/UB-Mannheim/tesseract/wiki), ở bước chọn ngôn ngữ tích \"Vietnamese\". Đọc PDF scan cần thêm Ghostscript (https://ghostscript.com/releases/gsdnld.html).".into(),
-        "macos" => "Chạy `brew install tesseract tesseract-lang` (có tiếng Việt). Đọc PDF scan cần thêm `brew install poppler`.".into(),
-        _ => "Chạy `sudo apt install tesseract-ocr tesseract-ocr-vie poppler-utils` (Ubuntu/Debian) hoặc `sudo dnf install tesseract tesseract-langpack-vie poppler-utils` (Fedora).".into(),
+    "Bấm \"Cài nhận dạng chữ tiếng Việt\" để Workbee tự cài Tesseract, dữ liệu tiếng Việt và bộ đọc PDF.".into()
+}
+
+/// Ngôn ngữ có sẵn trong Tesseract của hệ thống (không tính dữ liệu Workbee tải riêng).
+pub fn system_languages(tesseract: &Path) -> Vec<String> {
+    list_languages(tesseract)
+}
+
+/// Thư mục tessdata Workbee tải riêng, dùng khi Tesseract của hệ thống chưa có tiếng Việt.
+fn tessdata_override(tesseract: &Path, lang: &str) -> Option<PathBuf> {
+    if !lang.contains("vie") || list_languages(tesseract).iter().any(|l| l == "vie") {
+        return None;
     }
+    crate::deps::local_tessdata()
+}
+
+/// Lệnh Tesseract, kèm `--tessdata-dir` khi dùng dữ liệu Workbee tải riêng.
+fn tesseract_command(tesseract: &Path, tessdata: Option<&Path>) -> std::process::Command {
+    let mut command = hidden_command(tesseract);
+    if let Some(dir) = tessdata {
+        command.arg("--tessdata-dir").arg(dir);
+    }
+    command
 }
 
 fn list_languages(tesseract: &Path) -> Vec<String> {
@@ -63,9 +82,12 @@ pub fn parse_languages(text: &str) -> Vec<String> {
 
 pub fn status() -> OcrStatus {
     let tesseract = engine::find_tesseract();
-    let languages = tesseract.as_deref().map(list_languages).unwrap_or_default();
+    let mut languages = tesseract.as_deref().map(list_languages).unwrap_or_default();
+    if !languages.iter().any(|l| l == "vie") && crate::deps::local_tessdata().is_some() {
+        languages.push("vie".into());
+    }
     let vietnamese = languages.iter().any(|l| l == "vie");
-    let pdf_renderer = if which::which("pdftoppm").is_ok() {
+    let pdf_renderer = if engine::find_pdftoppm().is_some() {
         Some("pdftoppm".to_string())
     } else if engine::find_ghostscript().is_some() {
         Some("ghostscript".to_string())
@@ -117,14 +139,15 @@ pub fn run(args: OcrArgs, ctx: &mut ToolContext<'_>) -> Result<Vec<FileReport>> 
         OfficeError::Invalid(format!("Máy chưa có Tesseract OCR. {}", install_hint()))
     })?;
     let lang = args.lang.clone().unwrap_or_else(|| "vie+eng".into());
-    if lang.contains("vie") && !list_languages(&tesseract).iter().any(|l| l == "vie") {
+    let tessdata = tessdata_override(&tesseract, &lang);
+    if lang.contains("vie") && tessdata.is_none() && !list_languages(&tesseract).iter().any(|l| l == "vie") {
         return Err(OfficeError::Invalid(format!(
             "Tesseract chưa có dữ liệu tiếng Việt. {}",
             install_hint()
         )));
     }
     Ok(for_each(&args.paths, ctx, |path| {
-        ocr_one(&tesseract, path, args.output, &lang)
+        ocr_one(&tesseract, tessdata.as_deref(), path, args.output, &lang)
     }))
 }
 
@@ -135,7 +158,13 @@ fn extension(path: &Path) -> String {
         .to_ascii_lowercase()
 }
 
-fn ocr_one(tesseract: &Path, path: &Path, output: OcrOutput, lang: &str) -> Result<FileReport> {
+fn ocr_one(
+    tesseract: &Path,
+    tessdata: Option<&Path>,
+    path: &Path,
+    output: OcrOutput,
+    lang: &str,
+) -> Result<FileReport> {
     let work = tempfile::tempdir().map_err(|e| OfficeError::io(std::env::temp_dir(), e))?;
     let ext = extension(path);
     let images: Vec<PathBuf> = if ext == "pdf" {
@@ -156,7 +185,7 @@ fn ocr_one(tesseract: &Path, path: &Path, output: OcrOutput, lang: &str) -> Resu
         OcrOutput::Txt | OcrOutput::Docx => {
             let mut pages = Vec::with_capacity(images.len());
             for image in &images {
-                pages.push(recognize_text(tesseract, image, lang)?);
+                pages.push(recognize_text(tesseract, tessdata, image, lang)?);
             }
             let chars: usize = pages.iter().map(|p| p.trim().chars().count()).sum();
             let (out, bytes) = if output == OcrOutput::Txt {
@@ -183,7 +212,7 @@ fn ocr_one(tesseract: &Path, path: &Path, output: OcrOutput, lang: &str) -> Resu
             let mut parts = Vec::with_capacity(images.len());
             for (index, image) in images.iter().enumerate() {
                 let base = work.path().join(format!("ocr-{index:04}"));
-                let mut command = hidden_command(tesseract);
+                let mut command = tesseract_command(tesseract, tessdata);
                 command.arg(image).arg(&base).args(["-l", lang, "pdf"]);
                 check(run_with_timeout(command, PAGE_TIMEOUT, "Tesseract")?)?;
                 parts.push(base.with_extension("pdf"));
@@ -220,8 +249,8 @@ fn check(output: std::process::Output) -> Result<()> {
     )))
 }
 
-fn recognize_text(tesseract: &Path, image: &Path, lang: &str) -> Result<String> {
-    let mut command = hidden_command(tesseract);
+fn recognize_text(tesseract: &Path, tessdata: Option<&Path>, image: &Path, lang: &str) -> Result<String> {
+    let mut command = tesseract_command(tesseract, tessdata);
     command.arg(image).arg("stdout").args(["-l", lang]);
     let output = run_with_timeout(command, PAGE_TIMEOUT, "Tesseract")?;
     let text = String::from_utf8_lossy(&output.stdout).into_owned();
@@ -232,7 +261,7 @@ fn recognize_text(tesseract: &Path, image: &Path, lang: &str) -> Result<String> 
 /// Dựng mỗi trang PDF thành một ảnh PNG 300 DPI trong `dir`; trả danh sách theo thứ tự trang.
 fn render_pdf(path: &Path, dir: &Path) -> Result<Vec<PathBuf>> {
     let prefix = dir.join("trang");
-    let output = if let Ok(pdftoppm) = which::which("pdftoppm") {
+    let output = if let Some(pdftoppm) = engine::find_pdftoppm() {
         let mut command = hidden_command(&pdftoppm);
         command
             .args(["-r", &RENDER_DPI.to_string(), "-png"])

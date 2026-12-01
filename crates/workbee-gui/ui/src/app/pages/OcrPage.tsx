@@ -1,15 +1,16 @@
 // Nhận dạng chữ (OCR): ảnh chụp, PDF scan → Word, TXT hoặc PDF tìm kiếm được, bằng Tesseract trên máy.
 import "../design/pages-docs.css";
 import type { JSX } from "preact";
-import { useEffect, useState } from "preact/hooks";
+import { useEffect } from "preact/hooks";
 import { signal } from "@preact/signals";
+import { InstallButton } from "../components/addons";
 import { ActionBar, JobResults } from "../components/feedback";
 import { filesOf, FilePicker } from "../components/files";
 import { Button, Icon, IconButton, Notice, PageHead, Panel, Segmented, Skeleton } from "../components/ui";
+import { depsVersion, type DepId } from "../lib/deps";
 import { errorText, tool } from "../lib/ipc";
 import { job, runTool } from "../lib/job";
-import { toast } from "../lib/store";
-import { extractCommands, hasExtension } from "./docs-logic";
+import { hasExtension } from "./docs-logic";
 import type { PageMeta } from "./registry";
 
 interface OcrStatus {
@@ -56,7 +57,6 @@ function StatusItem({ ok, label, detail }: { ok: boolean; label: string; detail:
 
 function StatusCard(): JSX.Element {
   const s: OcrStatus | null = status.value;
-  const [showHelp, setShowHelp] = useState<boolean>(false);
   if (statusError.value !== null) {
     return (
       <Notice tone="error" action={<Button variant="text" small onClick={check}>Thử lại</Button>}>
@@ -71,8 +71,12 @@ function StatusCard(): JSX.Element {
       </Panel>
     );
   }
-  const { segments, commands } = extractCommands(s.hint);
-  const missing: boolean = !s.ready || s.pdfRenderer === null;
+  // Thứ cần cài: Tesseract, dữ liệu tiếng Việt, bộ dựng ảnh trang PDF.
+  const needed: DepId[] = [
+    ...(s.tesseract === null ? (["tesseract"] as const) : []),
+    ...(!s.vietnamese ? (["tesseract_vie"] as const) : []),
+    ...(s.pdfRenderer === null ? (["poppler"] as const) : []),
+  ];
   return (
     <Panel
       title="Bộ nhận dạng trên máy"
@@ -82,31 +86,10 @@ function StatusCard(): JSX.Element {
       <div class="stack enter-fade">
         <div class="ocr-checks">
           <StatusItem ok={s.tesseract !== null} label="Tesseract" detail={s.tesseract ?? "Chưa cài"} />
-          <StatusItem ok={s.vietnamese} label="Tiếng Việt" detail={s.vietnamese ? "Có dữ liệu vie" : s.tesseract ? "Thiếu gói ngôn ngữ vie" : "—"} />
-          <StatusItem ok={s.pdfRenderer !== null} label="Đọc PDF scan" detail={s.pdfRenderer ?? "Chưa có pdftoppm/Ghostscript"} />
+          <StatusItem ok={s.vietnamese} label="Tiếng Việt" detail={s.vietnamese ? "Có dữ liệu tiếng Việt" : "Chưa có dữ liệu tiếng Việt"} />
+          <StatusItem ok={s.pdfRenderer !== null} label="Đọc PDF scan" detail={s.pdfRenderer ?? "Chưa có bộ đọc PDF"} />
         </div>
-        {missing && (
-          <div class="stack stack--sm">
-            {!showHelp ? (
-              <Button variant="tonal" icon="terminal" onClick={() => setShowHelp(true)}>
-                Hướng dẫn cài
-              </Button>
-            ) : (
-              <div class="panel panel--soft stack stack--sm enter-fade">
-                <p class="t-body-sm">
-                  {segments.map((seg, i) => (seg.code ? <code key={i}>{seg.text}</code> : <span key={i}>{seg.text}</span>))}
-                </p>
-                {commands.map((c) => (
-                  <div key={c} class="cmd-block">
-                    <code>{c}</code>
-                    <IconButton icon="content_copy" label="Sao chép lệnh" small onClick={() => void navigator.clipboard.writeText(c).then(() => toast("Đã sao chép lệnh"))} />
-                  </div>
-                ))}
-                <p class="t-body-sm muted">Cài xong bấm Kiểm tra lại, không cần mở lại Workbee.</p>
-              </div>
-            )}
-          </div>
-        )}
+        {needed.length > 0 && <InstallButton ids={needed} label="Cài nhận dạng chữ tiếng Việt" />}
       </div>
     </Panel>
   );
@@ -116,6 +99,10 @@ export function OcrPage({ meta }: { meta: PageMeta }): JSX.Element {
   useEffect(() => {
     if (status.value === null && !checking.value) check();
   }, []);
+  // Vừa cài thêm thành phần: kiểm lại ngay, không bắt người dùng bấm.
+  useEffect(() => {
+    if (depsVersion.value > 0) check();
+  }, [depsVersion.value]);
   const files = filesOf("ocr");
   const paths: string[] = files.value.filter((f) => hasExtension(f.path, f.isDir, EXTENSIONS)).map((f) => f.path);
   const busy: boolean = job.value?.running === true;
@@ -140,7 +127,7 @@ export function OcrPage({ meta }: { meta: PageMeta }): JSX.Element {
         />
       </Panel>
       <JobResults owner={OWNER} />
-      <ActionBar owner={OWNER} note={!ready ? "Cài Tesseract có tiếng Việt để bắt đầu." : paths.length === 0 ? "Chọn ảnh hoặc PDF." : `${paths.length} tệp`}>
+      <ActionBar owner={OWNER} note={!ready ? "Bấm “Cài nhận dạng chữ tiếng Việt” ở trên để bắt đầu." : paths.length === 0 ? "Chọn ảnh hoặc PDF." : `${paths.length} tệp`}>
         <Button variant="filled" icon="document_scanner" disabled={busy || !ready || paths.length === 0} onClick={() => void runTool(OWNER, "Nhận dạng chữ", "ocr_run", { paths, output: output.value })}>
           Nhận dạng chữ
         </Button>

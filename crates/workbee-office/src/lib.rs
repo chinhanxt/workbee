@@ -6,6 +6,7 @@
 
 pub mod admin;
 pub mod compare;
+pub mod deps;
 pub mod error;
 pub mod excel;
 pub mod excel_tools;

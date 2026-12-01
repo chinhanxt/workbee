@@ -374,6 +374,7 @@ pub fn run(startup: StartupRequest) -> Result<(), String> {
             office::office_capabilities,
             office::office_fonts,
             office::office_reveal,
+            office::office_open_url,
             office::office_open_khay,
             open_office_window,
         ])
