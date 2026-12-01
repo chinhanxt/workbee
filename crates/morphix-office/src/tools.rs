@@ -26,8 +26,17 @@ pub fn reply<T: Serialize>(value: T) -> Result<serde_json::Value> {
 
 /// Chạy công cụ `name`. Thêm công cụ mới: thêm một nhánh `"tên" => module::run(args(name, value)?, ctx).and_then(reply)`.
 pub fn run_tool(name: &str, value: serde_json::Value, ctx: &mut ToolContext<'_>) -> Result<serde_json::Value> {
-    let _ = (&value, &ctx);
+    use crate::excel_tools::{columns, combine, inspect};
     match name {
+        // Excel nâng cao: theo cột, gộp/tách, hiện sheet ẩn.
+        "xl_inspect" => inspect::inspect(args(name, value)?).and_then(reply),
+        "xl_column" => columns::run(args(name, value)?).and_then(reply),
+        "xl_stack" => combine::stack(args(name, value)?, ctx).and_then(reply),
+        "xl_combine_sheets" => combine::combine_sheets(args(name, value)?, ctx).and_then(reply),
+        "xl_split_sheets" => combine::split_sheets(args(name, value)?, ctx).and_then(reply),
+        "xl_unhide" => combine::unhide(args(name, value)?, ctx).and_then(reply),
+        // Nén ảnh trong Word/Excel/PowerPoint.
+        "media_compress" => crate::media_compress::run(args(name, value)?, ctx).and_then(reply),
         _ => Err(OfficeError::Invalid(format!("Không có công cụ {name}."))),
     }
 }

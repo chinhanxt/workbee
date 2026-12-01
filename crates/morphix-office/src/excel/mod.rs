@@ -21,7 +21,13 @@ pub use dates::{excel_serial, is_date_format, parse_dmy};
 pub use header_footer::{page_code, strip_page_numbers, Sections};
 pub use print::parse_title_rows;
 pub use security::{hash_password, PasswordHash};
-pub use sheets::{list_sheets, SheetInfo};
+pub use print::column_index;
+pub use schema::{STYLESHEET, WORKSHEET, XF};
+pub use sheets::{
+    default_column_width, ensure_min_column_width, list_sheets, num, quote_sheet_name, truthy,
+    workbook_part, SheetInfo,
+};
+pub use styles::{ensure_styles, push_counted, set_count, shared_strings_part, string_item_text, styles_part};
 pub use text::{transform_item, transform_strings, FontFn, TextFn};
 
 /// Thêm hoặc xoá số trang ở header/footer.
