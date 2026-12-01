@@ -87,7 +87,7 @@ pub fn remove_macros(pkg: &mut Package) -> Result<Outcome> {
     let content_type = pkg.content_type(&main)?.unwrap_or_default();
     let conversion = macro_free(&content_type);
     if !has_macros(pkg) && conversion.is_none() {
-        return Ok(Outcome::unchanged("Không có macro."));
+        return Ok(Outcome::unchanged("Không có mã lệnh tự động."));
     }
 
     // 1. Bỏ quan hệ macro ở mọi file .rels, nhớ part chúng trỏ tới.
@@ -219,9 +219,9 @@ pub fn remove_macros(pkg: &mut Package) -> Result<Outcome> {
     };
     removed.sort();
     let message = match (removed.is_empty(), new_extension) {
-        (true, Some(ext)) => format!("Không có mã macro; đã đổi sang định dạng .{ext}."),
-        (false, Some(ext)) => format!("Đã gỡ macro ({} phần), lưu dạng .{ext}.", removed.len()),
-        (_, None) => format!("Đã gỡ macro ({} phần).", removed.len()),
+        (true, Some(ext)) => format!("Không có mã lệnh tự động; đã đổi sang định dạng .{ext}."),
+        (false, Some(ext)) => format!("Đã gỡ mã lệnh tự động ({} phần), lưu dạng .{ext}.", removed.len()),
+        (_, None) => format!("Đã gỡ mã lệnh tự động ({} phần).", removed.len()),
     };
     Ok(Outcome::Modified {
         message,

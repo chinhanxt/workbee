@@ -62,7 +62,7 @@ const SPECS: &[Spec] = &[
     Spec { action: OfficeAction::Tcvn3ToUnicode, id: "tcvn3-unicode", label: "Đổi mã TCVN3 → Unicode", word: true, excel: true, macro_only: false },
     Spec { action: OfficeAction::VniToUnicode, id: "vni-unicode", label: "Đổi mã VNI → Unicode", word: true, excel: true, macro_only: false },
     Spec { action: OfficeAction::CleanInfo, id: "clean-info", label: "Xoá thông tin cá nhân", word: true, excel: true, macro_only: false },
-    Spec { action: OfficeAction::RemoveMacros, id: "remove-macros", label: "Gỡ macro", word: true, excel: true, macro_only: true },
+    Spec { action: OfficeAction::RemoveMacros, id: "remove-macros", label: "Gỡ mã lệnh tự động", word: true, excel: true, macro_only: true },
 ];
 
 /// Tiền tố id của việc văn phòng (`office:nd30`).

@@ -110,11 +110,11 @@ impl Engines {
 
 /// WHY không còn lệnh cài: Workbee tự cài bằng một nút (xem `crate::deps`), thông báo chỉ chỉ chỗ bấm.
 pub fn libreoffice_hint() -> String {
-    "Bấm \"Cài LibreOffice\" (hoặc vào Cài đặt → Thành phần bổ sung) để Workbee tự cài.".into()
+    "Bấm \"Cài bộ chuyển sang PDF\" (hoặc vào Cài đặt → Thành phần bổ sung) để Workbee tự cài.".into()
 }
 
 pub fn ghostscript_hint() -> String {
-    "Nén mạnh hơn cần Ghostscript: bấm \"Cài Ghostscript\" để Workbee tự cài.".into()
+    "Nén mạnh hơn cần bộ nén PDF mạnh: bấm \"Cài bộ nén PDF mạnh\" để Workbee tự cài.".into()
 }
 
 /// Dò mọi bộ máy. Gọi mỗi lần cần (rẻ): người dùng có thể vừa cài thêm.
@@ -360,7 +360,7 @@ pub fn run_with_timeout(mut command: Command, timeout: Duration, what: &str) -> 
                 let _ = child.kill();
                 let _ = child.wait();
                 return Err(OfficeError::Invalid(format!(
-                    "{what} chạy quá {} giây nên đã dừng.",
+                    "Đã dừng {what} vì chạy quá {} giây.",
                     timeout.as_secs()
                 )));
             }
@@ -433,7 +433,7 @@ mod tests {
 
     #[test]
     fn hints_point_to_the_one_click_installer() {
-        assert!(libreoffice_hint().contains("Cài LibreOffice"));
-        assert!(ghostscript_hint().contains("Cài Ghostscript"));
+        assert!(libreoffice_hint().contains("Cài bộ chuyển sang PDF"));
+        assert!(ghostscript_hint().contains("Cài bộ nén PDF mạnh"));
     }
 }

@@ -201,9 +201,9 @@ function NormalForm(): JSX.Element {
             void runSystem("set_normal_template", { kind: "set_normal_template", ...task });
           }}
         >
-          Lưu vào Normal.dotm
+          Lưu vào mẫu mặc định của Word
         </Button>
-        <span class="t-body-sm muted">Bản cũ được sao lưu thành Normal.dotm.bak. Hãy đóng Word trước khi lưu.</span>
+        <span class="t-body-sm muted">Bản cũ được sao lưu. Hãy đóng Word trước khi lưu.</span>
       </div>
     </div>
   );
@@ -217,7 +217,7 @@ function AddinManager(): JSX.Element {
   }, [ok, addinApp.value]);
   const add = async (): Promise<void> => {
     const exts: string[] = addinApp.value === "word" ? ["dotm", "dot", "wll"] : ["xlam", "xla", "xll"];
-    const [path] = await pickFiles(exts, false, "Add-in");
+    const [path] = await pickFiles(exts, false, "Tiện ích gắn thêm");
     if (path === undefined) return;
     if ((await runSystem("add_addin", { kind: "add_addin", app: addinApp.value, path })) !== null) void loadAddins();
   };
@@ -236,14 +236,14 @@ function AddinManager(): JSX.Element {
         <div class="row">
           <IconButton icon="refresh" label="Tải lại danh sách" disabled={!ok || addinsLoading.value} onClick={() => void loadAddins()} />
           <Button variant="tonal" icon="add" small disabled={!supported("add_addin") || busy.value !== null} onClick={() => void add()}>
-            Thêm add-in
+            Thêm tiện ích
           </Button>
         </div>
       </div>
       {addinsLoading.value ? (
         <Skeleton rows={3} />
       ) : addins.value === null || addins.value.length === 0 ? (
-        <p class="t-body-sm muted">{addins.value === null ? "Chưa tải danh sách." : `Chưa có add-in nào cho ${addinApp.value === "word" ? "Word" : "Excel"}.`}</p>
+        <p class="t-body-sm muted">{addins.value === null ? "Chưa tải danh sách." : `Chưa có tiện ích gắn thêm nào cho ${addinApp.value === "word" ? "Word" : "Excel"}.`}</p>
       ) : (
         <div>
           {addins.value.map((item, i) => (
@@ -263,7 +263,7 @@ function AddinManager(): JSX.Element {
       )}
       <Dialog
         open={remove !== null}
-        title="Gỡ add-in?"
+        title="Gỡ tiện ích gắn thêm?"
         onClose={() => setRemove(null)}
         actions={
           <>
@@ -374,7 +374,7 @@ export function SystemPage({ meta }: { meta: PageMeta }): JSX.Element {
             kind="install_dictionary"
             icon="spellcheck"
             title="Từ điển chính tả tiếng Việt"
-            description="Khoảng 75.000 từ, làm từ điển tự tạo cho Microsoft Office hoặc LibreOffice."
+            description="Khoảng 75.000 từ, làm từ điển tự tạo cho Microsoft Office hoặc trình soạn văn bản khác trên máy."
             actionLabel="Cài từ điển"
             action={() => void runSystem("install_dictionary", { kind: "install_dictionary" })}
           />
@@ -383,8 +383,8 @@ export function SystemPage({ meta }: { meta: PageMeta }): JSX.Element {
             kind="install_addins"
             icon="extension"
             title="Tiện ích nâng cao cho Word và Excel"
-            description="Chép add-in Tiện ích Word (.dotm) và VnTools Excel (.xlam) vào thư mục khởi động của Office."
-            actionLabel="Cài add-in"
+            description="Chép bộ Tiện ích Word (.dotm) và VnTools Excel (.xlam) vào thư mục khởi động của Office."
+            actionLabel="Cài tiện ích"
             action={() => void runSystem("install_addins", { kind: "install_addins" })}
           />
         </div>
@@ -396,9 +396,9 @@ export function SystemPage({ meta }: { meta: PageMeta }): JSX.Element {
             index={index++}
             kind="enable_macros"
             icon="lock_open"
-            title="Bật macro và VBA"
-            description="Bật macro và cấp quyền Trust Access VBA cho Word, Excel, PowerPoint."
-            actionLabel="Bật"
+            title="Cho phép mã lệnh tự động"
+            description="Cho phép mã lệnh tự động chạy trong Word, Excel, PowerPoint và cho mã lệnh tự động điều khiển Word, Excel."
+            actionLabel="Cho phép"
             action={() => void runSystem("enable_macros", { kind: "enable_macros" })}
           />
           <SettingItem
@@ -406,13 +406,13 @@ export function SystemPage({ meta }: { meta: PageMeta }): JSX.Element {
             kind="office_tweaks"
             icon="tune"
             title="Tuỳ chọn Office"
-            description="Tắt Protected View, bỏ màn hình Start, tắt kiểm tra chính tả."
+            description="Tắt chế độ xem an toàn, bỏ màn hình chào, tắt kiểm tra chính tả."
             actionLabel="Áp dụng"
             action={() => void runSystem("office_tweaks", { kind: "office_tweaks", ...tweaks.value })}
           >
             <div class="switch-list">
-              <Switch label="Tắt Protected View" description="Mở tệp tải về mà không qua chế độ chỉ xem." checked={tweaks.value.disableProtectedView} onChange={(v) => (tweaks.value = { ...tweaks.value, disableProtectedView: v })} />
-              <Switch label="Bỏ màn hình Start" description="Mở Word/Excel vào thẳng tài liệu trống." checked={tweaks.value.disableStartScreen} onChange={(v) => (tweaks.value = { ...tweaks.value, disableStartScreen: v })} />
+              <Switch label="Tắt chế độ xem an toàn" description="Mở tệp tải về mà không qua chế độ chỉ xem." checked={tweaks.value.disableProtectedView} onChange={(v) => (tweaks.value = { ...tweaks.value, disableProtectedView: v })} />
+              <Switch label="Bỏ màn hình chào" description="Mở Word/Excel vào thẳng tài liệu trống." checked={tweaks.value.disableStartScreen} onChange={(v) => (tweaks.value = { ...tweaks.value, disableStartScreen: v })} />
               <Switch label="Tắt kiểm tra chính tả, ngữ pháp" checked={tweaks.value.disableSpellCheck} onChange={(v) => (tweaks.value = { ...tweaks.value, disableSpellCheck: v })} />
             </div>
           </SettingItem>
@@ -420,7 +420,7 @@ export function SystemPage({ meta }: { meta: PageMeta }): JSX.Element {
             index={index++}
             kind="set_normal_template"
             icon="description"
-            title="Mặc định văn bản Word mới (Normal.dotm)"
+            title="Mặc định văn bản Word mới"
             description="Font, khổ giấy, lề, giãn dòng cho mọi văn bản Word tạo mới."
             extraActions={
               <Button variant="text" small icon={normalOpen.value ? "close" : "edit"} disabled={!supported("set_normal_template")} onClick={() => (normalOpen.value = !normalOpen.value)}>
@@ -430,7 +430,7 @@ export function SystemPage({ meta }: { meta: PageMeta }): JSX.Element {
           >
             {normalOpen.value && <NormalForm />}
           </SettingItem>
-          <SettingItem index={index++} kind="list_addins" icon="extension" title="Quản lý add-in" description="Xem, thêm, gỡ add-in của Word và Excel.">
+          <SettingItem index={index++} kind="list_addins" icon="extension" title="Tiện ích gắn thêm của Word, Excel" description="Xem, thêm, gỡ tiện ích gắn thêm của Word và Excel.">
             <AddinManager />
           </SettingItem>
         </div>
@@ -442,8 +442,8 @@ export function SystemPage({ meta }: { meta: PageMeta }): JSX.Element {
             index={index++}
             kind="clean_macro_viruses"
             icon="pest_control"
-            title="Dọn virus macro Office"
-            description="Tệp lạ có macro trong thư mục khởi động được cách ly; tệp nhiễm trong thư mục bạn chọn được gỡ macro ra bản sạch."
+            title="Dọn virus ẩn trong tệp Office"
+            description="Tệp lạ có mã lệnh tự động trong thư mục khởi động được cách ly; tệp nhiễm trong thư mục bạn chọn được gỡ mã lệnh tự động ra bản sạch."
             actionLabel="Quét và dọn"
             action={() => void runSystem("clean_macro_viruses", { kind: "clean_macro_viruses", folders: cleanFolders.value })}
           >

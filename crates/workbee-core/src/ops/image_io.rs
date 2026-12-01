@@ -105,7 +105,7 @@ fn decode_avif_with_ffmpeg(path: &Path) -> Result<DynamicImage> {
             return Err(WorkbeeError::Corrupt {
                 path: path.to_path_buf(),
                 reason: format!(
-                    "ffmpeg giải mã quá {} giây, đã dừng",
+                    "đọc ảnh quá {} giây, đã dừng",
                     AVIF_DECODE_TIMEOUT.as_secs()
                 ),
             })

@@ -159,7 +159,7 @@ function AddonRow({ c, index }: { c: DepComponent; index: number }): JSX.Element
         <span class="t-body-sm muted">{c.purpose}</span>
         <span class="t-body-sm subtle">
           {c.installed
-            ? c.path
+            ? "Có sẵn trong máy"
             : c.installable
               ? `${c.method} · ${c.sizeHint}${c.needsAdmin ? " · hỏi mật khẩu máy một lần" : ""}`
               : c.note}
@@ -171,7 +171,7 @@ function AddonRow({ c, index }: { c: DepComponent; index: number }): JSX.Element
             <span class="spinner spinner--sm" /> Đang cài…
           </span>
         ) : c.installable ? (
-          <Button variant="tonal" small icon="download" disabled={installing.value !== null} onClick={() => void installDeps([c.id], `Cài ${c.name}`)}>
+          <Button variant="tonal" small icon="download" disabled={installing.value !== null} onClick={() => void installDeps([c.id], `Cài ${c.name.charAt(0).toLowerCase()}${c.name.slice(1)}`)}>
             Cài đặt
           </Button>
         ) : help ? (

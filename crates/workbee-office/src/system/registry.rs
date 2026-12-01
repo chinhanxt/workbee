@@ -51,7 +51,7 @@ impl WindowsRegistry {
     }
 
     fn err(key: &str, error: std::io::Error) -> OfficeError {
-        OfficeError::Invalid(format!("Không ghi được registry HKCU\\{key}: {error}"))
+        OfficeError::Invalid(format!("Không ghi được cài đặt vào Windows ({key}): {error}"))
     }
 }
 

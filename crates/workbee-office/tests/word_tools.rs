@@ -209,7 +209,7 @@ fn suite(run: &Run, rendered_mid_paragraph: bool) {
         OutputMode::NewFile,
     )
     .unwrap();
-    assert_eq!(message, "Có 3 section.");
+    assert_eq!(message, "Có 3 phần.");
 
     let (pkg, _, _) = run.apply(
         "ngang-toan-bo",

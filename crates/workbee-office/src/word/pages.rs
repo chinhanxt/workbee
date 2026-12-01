@@ -398,7 +398,7 @@ fn place_before_block(body: &mut Element, block: usize, sect: Element) -> (usize
 pub fn insert_section_break(body: &mut Element, b: &Break, page: usize) -> Result<usize> {
     match b {
         Break::Inside { .. } => Err(OfficeError::Invalid(format!(
-            "Trang {page} bắt đầu giữa một bảng hoặc khối không tách được, nên không tạo được section riêng cho nó."
+            "Trang {page} bắt đầu giữa một bảng hoặc khối không tách được, nên không tạo được phần riêng cho nó."
         ))),
         Break::Block { block } => {
             let has_existing = (0..*block)

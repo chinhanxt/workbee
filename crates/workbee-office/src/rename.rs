@@ -324,7 +324,7 @@ fn compile_find(rules: &RenameRules) -> Result<Option<regex::Regex>> {
         .case_insensitive(rules.ignore_case)
         .build()
         .map(Some)
-        .map_err(|e| OfficeError::Invalid(format!("Biểu thức tìm không hợp lệ: {e}")))
+        .map_err(|_| OfficeError::Invalid("Mẫu tìm nâng cao không hợp lệ: kiểm tra lại dấu ngoặc và ký tự đặc biệt.".into()))
 }
 
 /// Thứ tự file theo quy tắc sắp xếp (bỏ trùng, giữ thứ tự xuất hiện đầu).

@@ -160,7 +160,7 @@ function RulesPanel(): JSX.Element {
             </div>
           </div>
           <div class="switch-list">
-            <Switch label="Biểu thức chính quy (regex)" checked={r.regex} onChange={(v) => setRule("regex", v)} />
+            <Switch label="Tìm theo mẫu nâng cao" checked={r.regex} onChange={(v) => setRule("regex", v)} />
             <Switch label="Không phân biệt hoa, thường khi tìm" checked={r.ignoreCase} onChange={(v) => setRule("ignoreCase", v)} />
           </div>
         </div>

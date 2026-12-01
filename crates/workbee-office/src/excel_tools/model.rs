@@ -962,7 +962,7 @@ pub fn shift_defined_names(
             Ok(v) => updates.push(v),
             Err(NotARef) if formula_mentions_sheet(&formula, sheet) => {
                 return Err(format!(
-                    "Name \"{}\" có công thức trỏ tới sheet này",
+                    "Tên vùng \"{}\" có công thức trỏ tới sheet này",
                     name.attr("name").unwrap_or_default()
                 ));
             }

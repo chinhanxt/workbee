@@ -179,7 +179,7 @@ pub fn remove_page_numbers(pkg: &mut Package) -> Result<Outcome> {
         ));
     }
     Ok(Outcome::modified(format!(
-        "Đã xoá {removed} trường số trang ở header/footer."
+        "Đã xoá {removed} trường số trang ở đầu trang/chân trang."
     )))
 }
 
@@ -403,7 +403,7 @@ pub fn page_numbers(pkg: &mut Package, o: &WordPageNumberOptions) -> Result<Outc
                 format!("Số trang bỏ qua ({skip}) lớn hơn hoặc bằng tổng số trang ({total}).")
             } else {
                 format!(
-                    "Không xác định được trang {}: file chưa lưu thông tin dàn trang. Hãy mở và lưu lại file bằng Word/LibreOffice rồi thử lại.",
+                    "Không xác định được trang {}: file chưa lưu thông tin dàn trang. Hãy mở và lưu lại file bằng Word rồi thử lại.",
                     skip + 1
                 )
             }));
@@ -483,7 +483,7 @@ pub fn page_numbers(pkg: &mut Package, o: &WordPageNumberOptions) -> Result<Outc
         n => format!(", bỏ qua {n} trang đầu"),
     };
     Ok(Outcome::modified(format!(
-        "Đã đánh số trang kiểu \"{}\" ở {} cho {sections} section, bắt đầu từ {}{skip_note}.",
+        "Đã đánh số trang kiểu \"{}\" ở {} cho {sections} phần, bắt đầu từ {}{skip_note}.",
         format_name(o.format),
         position_name(o.position),
         o.start_number

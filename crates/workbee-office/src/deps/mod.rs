@@ -62,7 +62,7 @@ pub struct Component {
     pub installed: bool,
     pub path: Option<String>,
     pub installable: bool,
-    /// Cách cài trên máy này, viết cho người dùng ("Kho phần mềm của máy", "winget"...).
+    /// Cách cài trên máy này, viết cho người dùng ("Kho phần mềm của máy", "Trình cài ứng dụng của Windows"...).
     pub method: String,
     pub needs_admin: bool,
     pub size_hint: &'static str,
@@ -132,7 +132,7 @@ pub fn locate(id: DepId) -> Option<String> {
             crate::pdf::ocr::system_languages(&tesseract)
                 .iter()
                 .any(|l| l == "vie")
-                .then(|| "dữ liệu tiếng Việt của Tesseract".to_string())
+                .then(|| "gói tiếng Việt cho bộ đọc chữ".to_string())
         }
         DepId::Ghostscript => engine::find_ghostscript().map(show),
         DepId::Poppler => engine::find_pdftoppm().map(show),
@@ -146,10 +146,10 @@ fn method(env: &InstallEnv, id: DepId) -> String {
     }
     match env.os {
         Os::Linux if env.pkexec && env.package_manager.is_some() => "Kho phần mềm của máy".into(),
-        Os::Linux => "Flatpak".into(),
+        Os::Linux => "Kho phần mềm của máy".into(),
         Os::Windows if id == DepId::Ghostscript => "Bộ cài chính thức".into(),
-        Os::Windows => "winget".into(),
-        Os::Macos if env.brew.is_some() => "Homebrew".into(),
+        Os::Windows => "Trình cài ứng dụng của Windows".into(),
+        Os::Macos if env.brew.is_some() => "Trình cài ứng dụng cho Mac".into(),
         Os::Macos => "Bộ cài chính thức".into(),
     }
 }
@@ -242,13 +242,13 @@ pub fn install(args: InstallArgs, ctx: &mut ToolContext<'_>) -> Result<Vec<Insta
             let error = errors.iter().find(|(e, _)| *e == id).map(|(_, m)| m.clone());
             let (ok, message) = match (found, error) {
                 (Some(_), _) if !missing.contains(&id) => (true, format!("{} đã có sẵn.", id.name())),
-                (Some(_), _) => (true, format!("Đã cài {}.", id.name())),
+                (Some(_), _) => (true, format!("Đã cài {}.", plan::lower_first(id.name()))),
                 (None, Some(error)) => (false, error),
                 (None, None) => (
                     false,
                     format!(
                         "Đã chạy bộ cài nhưng chưa thấy {}. Đóng hẳn rồi mở lại Workbee để nhận.",
-                        id.name()
+                        plan::lower_first(id.name())
                     ),
                 ),
             };
@@ -382,9 +382,9 @@ pub fn download(url: &str, dest: &Path, ctx: &mut ToolContext<'_>) -> Result<()>
     let size = std::fs::metadata(&partial).map(|m| m.len()).unwrap_or(0);
     if code != 0 || size == 0 {
         let _ = std::fs::remove_file(&partial);
-        return Err(OfficeError::Invalid(format!(
-            "Không tải được {url}. Kiểm tra kết nối mạng rồi thử lại."
-        )));
+        return Err(OfficeError::Invalid(
+            "Không tải được tệp cần cài. Kiểm tra kết nối mạng rồi thử lại.".into(),
+        ));
     }
     std::fs::rename(&partial, dest).map_err(|e| OfficeError::io(dest, e))
 }
@@ -401,11 +401,11 @@ fn curl_program() -> &'static str {
 fn fetch_text(url: &str) -> Result<String> {
     let mut command = hidden_command(Path::new(curl_program()));
     command.args(["-fsSL", "--retry", "3", "--connect-timeout", "30", url]);
-    let output = engine::run_with_timeout(command, Duration::from_secs(120), "curl")?;
+    let output = engine::run_with_timeout(command, Duration::from_secs(120), "bộ tải tệp")?;
     if !output.status.success() {
-        return Err(OfficeError::Invalid(format!(
-            "Không đọc được {url}. Kiểm tra kết nối mạng rồi thử lại."
-        )));
+        return Err(OfficeError::Invalid(
+            "Không đọc được thông tin bản cài mới nhất. Kiểm tra kết nối mạng rồi thử lại.".into(),
+        ));
     }
     Ok(String::from_utf8_lossy(&output.stdout).into_owned())
 }
@@ -416,57 +416,62 @@ pub fn download_tessdata(dir: &Path, ctx: &mut ToolContext<'_>) -> Result<()> {
         if has_traineddata(dir, lang) {
             continue;
         }
-        ctx.log_line(&format!("Đang tải dữ liệu {lang} cho Tesseract…"));
+        let language = match lang {
+            "vie" => "tiếng Việt",
+            "eng" => "tiếng Anh",
+            _ => "nhận hướng trang",
+        };
+        ctx.log_line(&format!("Đang tải gói {language} cho bộ đọc chữ…"));
         download(&plan::tessdata_url(lang), &dir.join(format!("{lang}.traineddata")), ctx)?;
     }
-    ctx.log_line("Đã có dữ liệu tiếng Việt cho nhận dạng chữ.");
+    ctx.log_line("Đã có gói tiếng Việt cho bộ đọc chữ.");
     Ok(())
 }
 
 fn install_libreoffice_dmg(arch: &str, ctx: &mut ToolContext<'_>) -> Result<()> {
-    ctx.log_line("Tìm bản LibreOffice mới nhất…");
+    ctx.log_line("Tìm bản mới nhất của bộ chuyển PDF…");
     let listing = fetch_text("https://download.documentfoundation.org/libreoffice/stable/")?;
     let version = plan::latest_libreoffice_version(&listing)
-        .ok_or_else(|| OfficeError::Invalid("Không tìm được bản LibreOffice để tải.".into()))?;
+        .ok_or_else(|| OfficeError::Invalid("Không tìm được bản cài của bộ chuyển PDF để tải.".into()))?;
     let work = tempfile::tempdir().map_err(|e| OfficeError::io(std::env::temp_dir(), e))?;
     let dmg = work.path().join("LibreOffice.dmg");
-    ctx.log_line(&format!("Đang tải LibreOffice {version} (khoảng 350 MB)…"));
+    ctx.log_line(&format!("Đang tải bộ chuyển PDF bản {version} (khoảng 350 MB)…"));
     download(&plan::libreoffice_dmg_url(&version, arch), &dmg, ctx)?;
     let mount = work.path().join("mnt");
     std::fs::create_dir_all(&mount).map_err(|e| OfficeError::io(&mount, e))?;
     let mut attach = hidden_command(Path::new("hdiutil"));
     attach.args(["attach", "-nobrowse", "-readonly", "-mountpoint"]).arg(&mount).arg(&dmg);
-    if run_logged(attach, ctx, "Mở tệp .dmg")? != 0 {
-        return Err(OfficeError::Invalid("Không mở được tệp .dmg của LibreOffice.".into()));
+    if run_logged(attach, ctx, "Mở tệp cài")? != 0 {
+        return Err(OfficeError::Invalid("Không mở được tệp cài của bộ chuyển PDF.".into()));
     }
     let home = std::env::var_os("HOME")
         .map(PathBuf::from)
         .ok_or_else(|| OfficeError::Invalid("Không xác định được thư mục người dùng.".into()))?;
     let apps = home.join("Applications");
     std::fs::create_dir_all(&apps).map_err(|e| OfficeError::io(&apps, e))?;
-    ctx.log_line("Chép LibreOffice vào Applications…");
+    ctx.log_line("Chép bộ chuyển PDF vào thư mục Ứng dụng…");
     let mut copy = hidden_command(Path::new("ditto"));
     copy.arg(mount.join("LibreOffice.app")).arg(apps.join("LibreOffice.app"));
-    let copied = run_logged(copy, ctx, "Chép LibreOffice");
+    let copied = run_logged(copy, ctx, "Chép bộ chuyển PDF");
     let mut detach = hidden_command(Path::new("hdiutil"));
     detach.args(["detach", "-quiet"]).arg(&mount);
-    let _ = run_logged(detach, ctx, "Tháo tệp .dmg");
+    let _ = run_logged(detach, ctx, "Đóng tệp cài");
     match copied? {
         0 => Ok(()),
-        code => Err(OfficeError::Invalid(format!("Không chép được LibreOffice (mã {code})."))),
+        code => Err(OfficeError::Invalid(format!("Không chép được bộ chuyển PDF (mã {code})."))),
     }
 }
 
 fn install_windows_ghostscript(ctx: &mut ToolContext<'_>) -> Result<()> {
-    ctx.log_line("Tìm bộ cài Ghostscript mới nhất…");
+    ctx.log_line("Tìm bản mới nhất của bộ nén PDF mạnh…");
     let release = fetch_text("https://api.github.com/repos/ArtifexSoftware/ghostpdl-downloads/releases/latest")?;
     let url = plan::ghostscript_asset_url(&release)
-        .ok_or_else(|| OfficeError::Invalid("Không tìm được bộ cài Ghostscript để tải.".into()))?;
+        .ok_or_else(|| OfficeError::Invalid("Không tìm được bộ cài của bộ nén PDF mạnh để tải.".into()))?;
     let work = tempfile::tempdir().map_err(|e| OfficeError::io(std::env::temp_dir(), e))?;
     let setup = work.path().join("ghostscript-setup.exe");
-    ctx.log_line("Đang tải Ghostscript…");
+    ctx.log_line("Đang tải bộ nén PDF mạnh…");
     download(&url, &setup, ctx)?;
-    ctx.log_line("Đang cài Ghostscript (Windows sẽ hỏi quyền một lần)…");
+    ctx.log_line("Đang cài bộ nén PDF mạnh (Windows sẽ hỏi quyền một lần)…");
     // WHY Start-Process -Verb RunAs: bộ cài Ghostscript ghi vào Program Files nên cần UAC; /S = cài im lặng.
     let script = format!(
         "$p = Start-Process -FilePath '{}' -ArgumentList '/S' -Verb RunAs -Wait -PassThru; exit $p.ExitCode",
@@ -474,10 +479,10 @@ fn install_windows_ghostscript(ctx: &mut ToolContext<'_>) -> Result<()> {
     );
     let mut command = hidden_command(Path::new("powershell"));
     command.args(["-NoProfile", "-NonInteractive", "-Command", &script]);
-    match run_logged(command, ctx, "Cài Ghostscript")? {
+    match run_logged(command, ctx, "Cài bộ nén PDF mạnh")? {
         0 => Ok(()),
         code => Err(OfficeError::Invalid(format!(
-            "Chưa cài được Ghostscript (mã {code}). Nếu Windows hỏi quyền, hãy bấm Có."
+            "Chưa cài được bộ nén PDF mạnh (mã {code}). Nếu Windows hỏi quyền, hãy bấm Có."
         ))),
     }
 }

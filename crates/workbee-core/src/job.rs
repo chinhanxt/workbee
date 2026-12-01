@@ -206,8 +206,7 @@ fn pdf_to_txt(input: &Path, out_dir: Option<&Path>) -> Result<PathBuf> {
 pub fn require_ffmpeg() -> Result<PathBuf> {
     find_ffmpeg().ok_or_else(|| {
         WorkbeeError::InvalidInput(
-            "chưa có ffmpeg: tải bản ffmpeg dựng sẵn rồi đặt ffmpeg (ffmpeg.exe trên Windows) vào một \
-             thư mục trong PATH của bạn, ví dụ ~/.local/bin, hoặc cài ffmpeg qua trình quản lý gói"
+            "chưa có bộ xử lý âm thanh, video: mở Workbee → Cài đặt → Thành phần bổ sung để cài một chạm"
                 .to_string(),
         )
     })

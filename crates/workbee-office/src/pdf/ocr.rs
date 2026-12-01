@@ -34,7 +34,7 @@ pub struct OcrStatus {
 
 /// WHY không còn lệnh cài: Workbee tự cài bằng một nút (xem `crate::deps`).
 pub fn install_hint() -> String {
-    "Bấm \"Cài nhận dạng chữ tiếng Việt\" để Workbee tự cài Tesseract, dữ liệu tiếng Việt và bộ đọc PDF.".into()
+    "Bấm \"Cài bộ đọc chữ tiếng Việt\" để Workbee tự cài bộ đọc chữ trong ảnh, gói tiếng Việt và bộ đọc PDF scan.".into()
 }
 
 /// Ngôn ngữ có sẵn trong Tesseract của hệ thống (không tính dữ liệu Workbee tải riêng).
@@ -62,7 +62,7 @@ fn tesseract_command(tesseract: &Path, tessdata: Option<&Path>) -> std::process:
 fn list_languages(tesseract: &Path) -> Vec<String> {
     let mut command = hidden_command(tesseract);
     command.arg("--list-langs");
-    let Ok(output) = run_with_timeout(command, Duration::from_secs(20), "Tesseract") else {
+    let Ok(output) = run_with_timeout(command, Duration::from_secs(20), "bộ đọc chữ trong ảnh") else {
         return Vec::new();
     };
     // WHY cả stdout lẫn stderr: Tesseract 4 in danh sách ra stderr, bản 5 ra stdout.
@@ -136,13 +136,13 @@ pub fn run(args: OcrArgs, ctx: &mut ToolContext<'_>) -> Result<Vec<FileReport>> 
         return Err(OfficeError::Invalid("Chưa chọn ảnh hoặc PDF nào.".into()));
     }
     let tesseract = engine::find_tesseract().ok_or_else(|| {
-        OfficeError::Invalid(format!("Máy chưa có Tesseract OCR. {}", install_hint()))
+        OfficeError::Invalid(format!("Máy chưa có bộ đọc chữ trong ảnh. {}", install_hint()))
     })?;
     let lang = args.lang.clone().unwrap_or_else(|| "vie+eng".into());
     let tessdata = tessdata_override(&tesseract, &lang);
     if lang.contains("vie") && tessdata.is_none() && !list_languages(&tesseract).iter().any(|l| l == "vie") {
         return Err(OfficeError::Invalid(format!(
-            "Tesseract chưa có dữ liệu tiếng Việt. {}",
+            "Máy chưa có gói tiếng Việt cho bộ đọc chữ. {}",
             install_hint()
         )));
     }
@@ -173,7 +173,7 @@ fn ocr_one(
         vec![path.to_path_buf()]
     } else {
         return Err(OfficeError::Invalid(
-            "OCR nhận ảnh (PNG, JPG, TIFF, BMP, WebP) hoặc PDF scan.".into(),
+            "Chỉ đọc chữ được từ ảnh (PNG, JPG, TIFF, BMP, WebP) hoặc PDF scan.".into(),
         ));
     };
     if images.is_empty() {
@@ -214,7 +214,7 @@ fn ocr_one(
                 let base = work.path().join(format!("ocr-{index:04}"));
                 let mut command = tesseract_command(tesseract, tessdata);
                 command.arg(image).arg(&base).args(["-l", lang, "pdf"]);
-                check(run_with_timeout(command, PAGE_TIMEOUT, "Tesseract")?)?;
+                check(run_with_timeout(command, PAGE_TIMEOUT, "bộ đọc chữ trong ảnh")?)?;
                 parts.push(base.with_extension("pdf"));
             }
             let out = sibling(path, "-ocr", "pdf");
@@ -240,7 +240,7 @@ fn check(output: std::process::Output) -> Result<()> {
         return Ok(());
     }
     Err(OfficeError::Invalid(format!(
-        "Tesseract lỗi: {}",
+        "Bộ đọc chữ trong ảnh báo lỗi: {}",
         String::from_utf8_lossy(&output.stderr)
             .trim()
             .chars()
@@ -252,7 +252,7 @@ fn check(output: std::process::Output) -> Result<()> {
 fn recognize_text(tesseract: &Path, tessdata: Option<&Path>, image: &Path, lang: &str) -> Result<String> {
     let mut command = tesseract_command(tesseract, tessdata);
     command.arg(image).arg("stdout").args(["-l", lang]);
-    let output = run_with_timeout(command, PAGE_TIMEOUT, "Tesseract")?;
+    let output = run_with_timeout(command, PAGE_TIMEOUT, "bộ đọc chữ trong ảnh")?;
     let text = String::from_utf8_lossy(&output.stdout).into_owned();
     check(output)?;
     Ok(text)
@@ -267,7 +267,7 @@ fn render_pdf(path: &Path, dir: &Path) -> Result<Vec<PathBuf>> {
             .args(["-r", &RENDER_DPI.to_string(), "-png"])
             .arg(path)
             .arg(&prefix);
-        run_with_timeout(command, Duration::from_secs(900), "pdftoppm")?
+        run_with_timeout(command, Duration::from_secs(900), "bộ đọc PDF scan")?
     } else if let Some(gs) = engine::find_ghostscript() {
         let mut command = hidden_command(&gs);
         command
@@ -281,10 +281,10 @@ fn render_pdf(path: &Path, dir: &Path) -> Result<Vec<PathBuf>> {
             .arg(format!("-r{RENDER_DPI}"))
             .arg(format!("-sOutputFile={}-%04d.png", prefix.display()))
             .arg(path);
-        run_with_timeout(command, Duration::from_secs(900), "Ghostscript")?
+        run_with_timeout(command, Duration::from_secs(900), "bộ nén PDF mạnh")?
     } else {
         return Err(OfficeError::Invalid(format!(
-            "Đọc PDF scan cần pdftoppm (Poppler) hoặc Ghostscript. {}",
+            "Đọc PDF scan cần bộ đọc PDF scan hoặc bộ nén PDF mạnh. {}",
             install_hint()
         )));
     };

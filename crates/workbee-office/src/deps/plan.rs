@@ -28,22 +28,22 @@ impl DepId {
 
     pub fn name(self) -> &'static str {
         match self {
-            DepId::Libreoffice => "LibreOffice",
-            DepId::Tesseract => "Tesseract OCR",
-            DepId::TesseractVie => "Dữ liệu tiếng Việt cho OCR",
-            DepId::Ghostscript => "Ghostscript",
-            DepId::Poppler => "Poppler (đọc PDF scan)",
-            DepId::Ffmpeg => "FFmpeg",
+            DepId::Libreoffice => "Bộ chuyển sang PDF",
+            DepId::Tesseract => "Bộ đọc chữ trong ảnh",
+            DepId::TesseractVie => "Gói tiếng Việt cho bộ đọc chữ",
+            DepId::Ghostscript => "Bộ nén PDF mạnh",
+            DepId::Poppler => "Bộ đọc PDF scan",
+            DepId::Ffmpeg => "Bộ xử lý âm thanh, video",
         }
     }
 
     pub fn purpose(self) -> &'static str {
         match self {
             DepId::Libreoffice => "Chuyển Word, Excel, PowerPoint sang PDF khi máy không có Microsoft Office.",
-            DepId::Tesseract => "Nhận dạng chữ trong ảnh chụp và bản scan.",
-            DepId::TesseractVie => "Giúp OCR đọc đúng chữ tiếng Việt có dấu.",
-            DepId::Ghostscript => "Nén PDF mạnh hơn và đọc PDF scan cho OCR.",
-            DepId::Poppler => "Dựng ảnh từng trang PDF scan để nhận dạng chữ.",
+            DepId::Tesseract => "Đọc chữ trong ảnh chụp và bản scan.",
+            DepId::TesseractVie => "Giúp bộ đọc chữ đọc đúng tiếng Việt có dấu.",
+            DepId::Ghostscript => "Nén PDF mạnh hơn và giúp đọc chữ trong PDF scan.",
+            DepId::Poppler => "Dựng ảnh từng trang PDF scan để đọc chữ.",
             DepId::Ffmpeg => "Đổi định dạng, nén, cắt âm thanh và video.",
         }
     }
@@ -263,7 +263,7 @@ fn plan_linux(env: &InstallEnv, ids: &[DepId], out: &mut Plan) {
                     // WHY Flatpak --user: không cần quyền quản trị; engine đã biết gọi LibreOffice qua Flatpak.
                     out.steps.push(Step::Run {
                         ids: vec![DepId::Libreoffice],
-                        label: "Cài LibreOffice (Flatpak)".into(),
+                        label: format!("Cài {}", names(&[DepId::Libreoffice])),
                         program: "sh".into(),
                         args: vec![
                             "-c".into(),
@@ -273,9 +273,9 @@ fn plan_linux(env: &InstallEnv, ids: &[DepId], out: &mut Plan) {
                     });
                 } else {
                     let reason = if env.package_manager.is_none() {
-                        "Không nhận ra trình quản lý gói của máy (apt, dnf, zypper, pacman). Hãy cài bằng kho phần mềm của máy."
+                        "Workbee chưa nhận ra kho phần mềm của máy này. Hãy mở kho phần mềm của máy và cài từ đó."
                     } else {
-                        "Máy thiếu pkexec để xin quyền cài. Hãy cài bằng kho phần mềm của máy."
+                        "Máy không có hộp thoại xin quyền cài đặt. Hãy mở kho phần mềm của máy và cài từ đó."
                     };
                     out.unsupported.push((*id, reason.into()));
                 }
@@ -293,14 +293,14 @@ fn plan_windows(env: &InstallEnv, ids: &[DepId], out: &mut Plan) {
         match (winget_id(*id), env.winget) {
             (Some(package), true) => out.steps.push(Step::Run {
                 ids: vec![*id],
-                label: format!("Cài {}", id.name()),
+                label: format!("Cài {}", names(&[*id])),
                 program: "winget".into(),
                 args: winget_args(package),
                 admin: matches!(id, DepId::Libreoffice | DepId::Tesseract),
             }),
             _ => out.unsupported.push((
                 *id,
-                "Máy chưa có winget (App Installer). Cài \"App Installer\" từ Microsoft Store rồi bấm lại.".into(),
+                "Máy chưa có trình cài ứng dụng của Windows. Bấm nút bên cạnh để cài từ Microsoft Store rồi bấm lại.".into(),
             )),
         }
     }
@@ -328,7 +328,7 @@ fn plan_macos(env: &InstallEnv, ids: &[DepId], out: &mut Plan) {
             if ids.contains(&DepId::Libreoffice) {
                 out.steps.push(Step::Run {
                     ids: vec![DepId::Libreoffice],
-                    label: "Cài LibreOffice".into(),
+                    label: format!("Cài {}", names(&[DepId::Libreoffice])),
                     program: brew.display().to_string(),
                     args: vec!["install".into(), "--cask".into(), "libreoffice".into()],
                     admin: false,
@@ -342,7 +342,7 @@ fn plan_macos(env: &InstallEnv, ids: &[DepId], out: &mut Plan) {
             for id in formulae {
                 out.unsupported.push((
                     id,
-                    "Cần Homebrew để cài trên macOS. Cài Homebrew (brew.sh) một lần rồi bấm lại.".into(),
+                    "Cần trình cài ứng dụng cho Mac để cài. Bấm nút bên cạnh để tải và cài một lần rồi bấm lại.".into(),
                 ));
             }
         }
@@ -350,7 +350,16 @@ fn plan_macos(env: &InstallEnv, ids: &[DepId], out: &mut Plan) {
 }
 
 fn names(ids: &[DepId]) -> String {
-    ids.iter().map(|id| id.name()).collect::<Vec<_>>().join(", ")
+    ids.iter().map(|id| lower_first(id.name())).collect::<Vec<_>>().join(", ")
+}
+
+/// Tên thành phần viết thường chữ đầu để đặt giữa câu ("Cài bộ chuyển sang PDF").
+pub fn lower_first(name: &str) -> String {
+    let mut chars = name.chars();
+    match chars.next() {
+        Some(first) => first.to_lowercase().chain(chars).collect(),
+        None => String::new(),
+    }
 }
 
 /// Bản LibreOffice ổn định mới nhất từ trang liệt kê `download.documentfoundation.org/libreoffice/stable/`.

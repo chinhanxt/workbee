@@ -184,7 +184,7 @@ fn type_actions(kinds: &[FileKind]) -> Vec<Action> {
     }
     if formats.iter().all(|f| f.supports_metadata_tools()) {
         actions.push(action(ActionKind::Compress, "Nén ảnh", true));
-        actions.push(action(ActionKind::StripMetadata, "Xoá metadata", true));
+        actions.push(action(ActionKind::StripMetadata, "Xoá thông tin ẩn của ảnh", true));
     }
     actions.push(action(ActionKind::Resize, "Đổi kích thước", true));
     actions
@@ -675,7 +675,7 @@ mod tests {
         );
         assert_eq!(
             labels(&a, true),
-            ["Nén ảnh", "Xoá metadata", "Đổi kích thước"]
+            ["Nén ảnh", "Xoá thông tin ẩn của ảnh", "Đổi kích thước"]
         );
         assert_eq!(a[0].kind, ActionKind::MergeToPdf);
     }

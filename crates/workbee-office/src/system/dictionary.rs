@@ -86,7 +86,7 @@ pub fn install(host: &Host) -> Result<SystemReport> {
                     .set_string(CUSTOM_DICTS_KEY, &next.to_string(), &target)?;
             }
             items.push(SystemItem::new(
-                "Office Proofing Tools",
+                "Kiểm tra chính tả của Office",
                 if registered { "Đã đăng ký từ trước" } else { "Đã đăng ký từ điển" },
                 None,
             ));
@@ -100,7 +100,7 @@ pub fn install(host: &Host) -> Result<SystemReport> {
             words.len()
         ),
         Os::Linux => format!(
-            "Đã cài từ điển tiếng Việt ({} từ) cho LibreOffice. Mở lại LibreOffice; bật trong Công cụ → Tuỳ chọn → Cài đặt ngôn ngữ → Trợ giúp viết nếu chưa thấy.",
+            "Đã cài từ điển tiếng Việt ({} từ) cho trình soạn văn bản trên máy. Mở lại trình soạn văn bản; nếu chưa thấy, bật trong Công cụ → Tuỳ chọn → Cài đặt ngôn ngữ → Trợ giúp viết.",
             words.len()
         ),
     };

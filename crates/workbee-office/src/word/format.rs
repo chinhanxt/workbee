@@ -208,7 +208,7 @@ pub fn format(pkg: &mut Package, o: &WordFormatOptions) -> Result<Outcome> {
     let scope = if o.apply_to_all_text {
         format!(" cho toàn bộ {paragraphs} đoạn")
     } else {
-        " cho style Normal".to_string()
+        " cho kiểu định dạng mặc định".to_string()
     };
     Ok(Outcome::modified(format!(
         "Đã đặt {} {}pt, giãn dòng {}, khổ {}{margins}{scope}.",
@@ -353,6 +353,6 @@ pub fn nd30_headings(pkg: &mut Package) -> Result<Outcome> {
         Ok(())
     })?;
     Ok(Outcome::modified(
-        "Đã thiết lập Heading 1–4 theo NĐ30: Times New Roman 14, giãn dòng 1,5, cách trên 6pt, thụt đầu dòng 1,27 cm; H1 IN HOA đậm, H2 đậm, H3 đậm nghiêng, H4 nghiêng.",
+        "Đã thiết lập đề mục cấp 1–4 theo NĐ30: Times New Roman 14, giãn dòng 1,5, cách trên 6pt, thụt đầu dòng 1,27 cm; cấp 1 IN HOA đậm, cấp 2 đậm, cấp 3 đậm nghiêng, cấp 4 nghiêng.",
     ))
 }

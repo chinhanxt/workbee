@@ -32,8 +32,8 @@ function FfmpegNotice(): JSX.Element | null {
   if (deps.value === null || componentOf("ffmpeg")?.installed !== false) return null;
   return (
     <div class="stack stack--sm enter-fade">
-      <Notice tone="info">Đổi định dạng âm thanh và video cần FFmpeg. Ảnh, PDF, văn bản và tệp nén dùng được ngay.</Notice>
-      <InstallButton ids={["ffmpeg"]} label="Cài FFmpeg" variant="tonal" />
+      <Notice tone="info">Đổi định dạng âm thanh và video cần bộ xử lý âm thanh, video. Ảnh, PDF, văn bản và tệp nén dùng được ngay.</Notice>
+      <InstallButton ids={["ffmpeg"]} label="Cài bộ xử lý âm thanh, video" variant="tonal" />
     </div>
   );
 }

@@ -294,7 +294,7 @@ fn analyze(pkg: &Package) -> Result<Analysis> {
 
     // Khổ giấy và lề.
     for (i, sect) in body.descendants("sectPr").iter().enumerate() {
-        let where_ = if i == 0 { "Toàn văn bản".to_string() } else { format!("Section {}", i + 1) };
+        let where_ = if i == 0 { "Toàn văn bản".to_string() } else { format!("Phần {}", i + 1) };
         let size = sect.child("pgSz");
         let w: i64 = size.and_then(|s| s.attr("w:w")).and_then(|v| v.parse().ok()).unwrap_or(A4.0);
         let h: i64 = size.and_then(|s| s.attr("w:h")).and_then(|v| v.parse().ok()).unwrap_or(A4.1);

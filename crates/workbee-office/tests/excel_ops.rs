@@ -262,7 +262,7 @@ fn cleanup_removes_hidden_broken_names_and_unused_styles() {
     let dir = tempfile::tempdir().unwrap();
     let input = fixture(dir.path());
     let (out, msg) = run_one(OfficeTask::ExcelCleanup(ExcelCleanupOptions::default()), &input);
-    assert_eq!(msg, "Đã xoá 1 Name ẩn, 1 Name lỗi #REF! và 1 style thừa.");
+    assert_eq!(msg, "Đã xoá 1 tên vùng ẩn, 1 tên vùng bị lỗi và 1 kiểu định dạng thừa.");
     let wb = part(&out, "xl/workbook.xml");
     let names: Vec<_> = wb
         .root

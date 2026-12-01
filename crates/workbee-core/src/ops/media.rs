@@ -311,13 +311,13 @@ pub fn available_encoders(ffmpeg: &Path) -> Result<HashSet<String>> {
     if !output.status.success() {
         return Err(WorkbeeError::Io {
             path: ffmpeg.to_path_buf(),
-            source: io::Error::other(format!("ffmpeg -encoders thoát với {}", output.status)),
+            source: io::Error::other(format!("bộ xử lý âm thanh, video không liệt kê được định dạng ghi ({})", output.status)),
         });
     }
     let text: std::borrow::Cow<'_, str> = String::from_utf8_lossy(&output.stdout);
     parse_encoders(&text).ok_or_else(|| WorkbeeError::Corrupt {
         path: ffmpeg.to_path_buf(),
-        reason: "không đọc được danh sách encoder của ffmpeg".to_string(),
+        reason: "không đọc được danh sách định dạng ghi của bộ xử lý âm thanh, video".to_string(),
     })
 }
 
@@ -366,7 +366,7 @@ pub fn ensure_encoders(target: MediaFormat, ffmpeg: &Path) -> Result<()> {
         return Ok(());
     }
     Err(WorkbeeError::InvalidInput(format!(
-        "không ghi được {}: ffmpeg đang cài thiếu encoder {}",
+        "không ghi được {}: bộ xử lý âm thanh, video trên máy thiếu phần ghi định dạng này ({})",
         target.label(),
         missing_encoders(target, &encoders).join(", ")
     )))
@@ -452,7 +452,7 @@ pub fn probe(ffmpeg: &Path, input: &Path) -> Result<MediaInfo> {
             .lines()
             .rev()
             .find(|line: &&str| !line.trim().is_empty())
-            .unwrap_or("ffmpeg không in thông tin luồng nào")
+            .unwrap_or("bộ xử lý âm thanh, video không đọc được thông tin tệp")
             .to_string();
         WorkbeeError::Corrupt {
             path: input.to_path_buf(),

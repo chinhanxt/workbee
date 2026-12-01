@@ -450,7 +450,7 @@ fn operation_name(operation: &Operation) -> String {
         Operation::ConvertImage { to } => format!("Đổi sang {}", to.extension().to_uppercase()),
         Operation::MergeImagesToPdf => "Gộp PDF".to_string(),
         Operation::CompressImage => "Nén ảnh".to_string(),
-        Operation::StripMetadata => "Xoá metadata".to_string(),
+        Operation::StripMetadata => "Xoá thông tin ẩn của ảnh".to_string(),
         Operation::ResizeImage(_) => "Đổi kích thước".to_string(),
         Operation::ConvertText { to } => format!("Đổi sang {}", to.extension().to_uppercase()),
         Operation::ConvertMedia { to } => format!("Đổi sang {}", to.label()),

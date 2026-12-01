@@ -37,7 +37,7 @@ pub fn run_ffmpeg(
     let stderr: ChildStderr = child
         .stderr
         .take()
-        .ok_or_else(|| io_error(ffmpeg, io::Error::other("không mở được stderr của ffmpeg")))?;
+        .ok_or_else(|| io_error(ffmpeg, io::Error::other("không đọc được thông báo của bộ xử lý âm thanh, video")))?;
 
     let (tx, rx) = mpsc::channel::<String>();
     // WHY: đọc stderr trên luồng riêng. ffmpeg ghi tiến trình ra stderr; nếu đọc đồng bộ
@@ -70,7 +70,7 @@ pub fn run_ffmpeg(
         return Ok(());
     }
     let reason: String = if last_line.is_empty() {
-        format!("ffmpeg thoát với mã {status}")
+        format!("bộ xử lý âm thanh, video dừng với mã {status}")
     } else {
         last_line
     };
@@ -146,7 +146,7 @@ fn finish_reader(reader: JoinHandle<io::Result<()>>, ffmpeg: &Path) -> Result<()
         Ok(Err(source)) => Err(io_error(ffmpeg, source)),
         Err(_) => Err(io_error(
             ffmpeg,
-            io::Error::other("luồng đọc stderr của ffmpeg bị panic"),
+            io::Error::other("luồng đọc thông báo của bộ xử lý âm thanh, video dừng bất thường"),
         )),
     }
 }

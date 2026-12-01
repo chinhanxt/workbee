@@ -22,11 +22,11 @@ export const PAGES: readonly PageMeta[] = [
   {
     id: "word",
     title: "Định dạng Word",
-    description: "Font, lề, số trang, xoay trang, mục lục, Heading NĐ30, sửa lỗi, bảo mật.",
+    description: "Font, lề, số trang, xoay trang, mục lục, đề mục NĐ30, sửa lỗi, bảo mật.",
     icon: "description",
     tone: "blue",
     group: "Văn bản",
-    keywords: "word docx font le kho giay so trang muc luc heading section xoay ngang bao mat khoa",
+    keywords: "word docx font le kho giay so trang muc luc de muc heading ngat phan section xoay ngang bao mat khoa",
   },
   {
     id: "nd30",
@@ -58,11 +58,11 @@ export const PAGES: readonly PageMeta[] = [
   {
     id: "compare",
     title: "So sánh văn bản",
-    description: "Tìm chỗ khác nhau giữa hai bản, xuất bản so sánh Track Changes, đếm từ.",
+    description: "Tìm chỗ khác nhau giữa hai bản, xuất bản so sánh có theo dõi thay đổi, đếm từ.",
     icon: "difference",
     tone: "teal",
     group: "Văn bản",
-    keywords: "so sanh khac nhau diff track changes dem tu",
+    keywords: "so sanh khac nhau diff theo doi thay doi track changes dem tu",
   },
   {
     id: "excel",
@@ -93,21 +93,21 @@ export const PAGES: readonly PageMeta[] = [
   },
   {
     id: "ocr",
-    title: "Nhận dạng chữ (OCR)",
+    title: "Đọc chữ trong ảnh",
     description: "Ảnh chụp, bản scan → Word, TXT hoặc PDF tìm kiếm được.",
     icon: "document_scanner",
     tone: "red",
     group: "PDF & ảnh",
-    keywords: "ocr scan anh chu nhan dang tesseract",
+    keywords: "ocr doc chu trong anh scan anh chu nhan dang tesseract",
   },
   {
     id: "encoding",
-    title: "Đổi mã & macro",
-    description: "TCVN3, VNI ↔ Unicode cho cả file, chữ hoa/thường, gỡ macro virus.",
+    title: "Đổi mã & dọn tệp",
+    description: "TCVN3, VNI ↔ Unicode cho cả file, chữ hoa/thường, gỡ mã lệnh tự động chứa virus.",
     icon: "translate",
     tone: "blue",
     group: "Tiếng Việt",
-    keywords: "doi ma tcvn3 vni unicode font chu hoa thuong macro virus",
+    keywords: "doi ma tcvn3 vni unicode font chu hoa thuong don tep ma lenh tu dong macro virus",
   },
   {
     id: "text",
@@ -139,11 +139,11 @@ export const PAGES: readonly PageMeta[] = [
   {
     id: "system",
     title: "Office & hệ thống",
-    description: "Font Tiểu học, từ điển chính tả, add-in, Normal.dotm, bật macro, dọn virus.",
+    description: "Font Tiểu học, từ điển chính tả, tiện ích gắn thêm, mẫu mặc định của Word, mã lệnh tự động, dọn virus.",
     icon: "build_circle",
     tone: "gray",
     group: "Hệ thống",
-    keywords: "font tieu hoc tu dien chinh ta add-in normal macro protected view virus",
+    keywords: "font tieu hoc tu dien chinh ta tien ich gan them add-in mau mac dinh normal ma lenh tu dong macro che do xem an toan protected view virus",
   },
   {
     id: "settings",

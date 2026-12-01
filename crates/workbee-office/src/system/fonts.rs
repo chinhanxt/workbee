@@ -80,7 +80,7 @@ pub fn install_fonts(host: &Host) -> Result<SystemReport> {
             .is_ok_and(|s| s.success());
         if !refreshed {
             note =
-                " Chưa làm mới được bộ nhớ đệm font (thiếu fc-cache): đăng xuất rồi đăng nhập lại."
+                " Chưa làm mới được danh sách font của máy: đăng xuất rồi đăng nhập lại."
                     .into();
         }
     }

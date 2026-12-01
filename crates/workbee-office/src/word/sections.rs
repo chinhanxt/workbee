@@ -240,7 +240,7 @@ pub fn count_sections(pkg: &mut Package) -> Result<Outcome> {
     let main = main_part(pkg)?;
     let doc = pkg.xml(&main)?;
     let n = section_count(body(&doc)?);
-    Ok(Outcome::unchanged(format!("Có {n} section.")))
+    Ok(Outcome::unchanged(format!("Có {n} phần.")))
 }
 
 pub fn remove_sections(pkg: &mut Package) -> Result<Outcome> {
@@ -250,14 +250,14 @@ pub fn remove_sections(pkg: &mut Package) -> Result<Outcome> {
     let before = section_count(body);
     if before <= 1 {
         return Ok(Outcome::unchanged(
-            "File chỉ có 1 section (không có Section Break nào).",
+            "File chỉ có 1 phần (không có ngắt phần nào).",
         ));
     }
     let removed = strip_section_breaks(body);
     ensure_body_sect(body);
     pkg.set_xml(&main, &doc);
     Ok(Outcome::modified(format!(
-        "Đã xoá {removed} Section Break, tài liệu còn 1 section."
+        "Đã xoá {removed} ngắt phần, tài liệu còn 1 phần."
     )))
 }
 
@@ -274,7 +274,7 @@ pub fn orientation(pkg: &mut Package, o: &WordOrientationOptions) -> Result<Outc
     });
     pkg.set_xml(&main, &doc);
     Ok(Outcome::modified(format!(
-        "Đã đổi {n} section sang {} và đặt lề {}/{}/{}/{} cm (trên/dưới/trái/phải).",
+        "Đã đổi {n} phần sang {} và đặt lề {}/{}/{}/{} cm (trên/dưới/trái/phải).",
         orientation_name(o.orientation),
         o.margins.top,
         o.margins.bottom,
@@ -294,7 +294,7 @@ pub fn reset_orientation(pkg: &mut Package) -> Result<Outcome> {
     });
     pkg.set_xml(&main, &doc);
     Ok(Outcome::modified(format!(
-        "Đã đưa toàn bộ về khổ dọc và xoá {removed} Section Break."
+        "Đã đưa toàn bộ về khổ dọc và xoá {removed} ngắt phần."
     )))
 }
 
@@ -324,7 +324,7 @@ pub fn rotate_pages(pkg: &mut Package, o: &WordRotatePagesOptions) -> Result<Out
                 format!("Tài liệu chỉ có {total} trang, không có trang {p}.")
             } else {
                 format!(
-                    "Không xác định được trang {p}: file chưa lưu thông tin dàn trang. Hãy mở và lưu lại file bằng Word/LibreOffice rồi thử lại."
+                    "Không xác định được trang {p}: file chưa lưu thông tin dàn trang. Hãy mở và lưu lại file bằng Word rồi thử lại."
                 )
             }));
         }
@@ -401,7 +401,7 @@ pub fn rotate_pages(pkg: &mut Package, o: &WordRotatePagesOptions) -> Result<Out
     pkg.set_xml(&main, &doc);
     let list: Vec<String> = pages.iter().map(u32::to_string).collect();
     Ok(Outcome::modified(format!(
-        "Đã xoay trang {} sang {} ({rotated_sections} section).",
+        "Đã xoay trang {} sang {} ({rotated_sections} phần).",
         list.join(", "),
         orientation_name(o.orientation)
     )))

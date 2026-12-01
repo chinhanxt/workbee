@@ -252,7 +252,7 @@ export function MailMergePage({ meta }: { meta: PageMeta }): JSX.Element {
             n={2}
             title="Mẫu Word"
             state={!dataDone ? "locked" : templateDone ? "done" : "active"}
-            summary={template.value ? `${baseName(template.value)}${fields.value ? ` · ${fields.value.length} trường` : ""}` : "Văn bản có chỗ cần điền: «Tên cột», {{Tên cột}} hoặc trường MERGEFIELD"}
+            summary={template.value ? `${baseName(template.value)}${fields.value ? ` · ${fields.value.length} trường` : ""}` : "Văn bản có chỗ cần điền: «Tên cột», {{Tên cột}} hoặc trường trộn thư có sẵn trong Word"}
           >
             <div class="stack">
               <SingleFile label="Mẫu Word" value={template.value} extensions={WORD_EXTENSIONS} onChange={setTemplate} />

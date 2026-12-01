@@ -73,7 +73,7 @@ export function describeExtensions(extensions: readonly string[]): string {
     else if (kind === "pdf") add("PDF");
     else if (kind === "slides") add("PowerPoint");
     else if (kind === "image") add("ảnh");
-    else if (kind === "text") add(ext === "md" ? "Markdown" : "TXT");
+    else if (kind === "text") add(ext === "md" ? "văn bản .md" : "TXT");
     else add(`.${ext}`);
   }
   if (names.length <= 1) return names[0] ?? "tệp";

@@ -101,7 +101,7 @@ fn single_empty_page_reports_page_one_and_writes_nothing() {
     let reason = corrupt_reason(pdf_to_text(&path, &mut out).unwrap_err());
 
     assert!(
-        reason.contains("trang 1 không có chữ có thể chọn, cần OCR, chưa hỗ trợ"),
+        reason.contains("trang 1 không có chữ có thể chọn (bản scan), hãy dùng Đọc chữ trong ảnh"),
         "lý do: {reason}"
     );
     assert!(out.is_empty());
@@ -118,7 +118,7 @@ fn empty_later_page_blocks_the_whole_output() {
     let reason = corrupt_reason(pdf_to_text(&path, &mut out).unwrap_err());
 
     assert!(
-        reason.contains("trang 2 không có chữ có thể chọn, cần OCR, chưa hỗ trợ"),
+        reason.contains("trang 2 không có chữ có thể chọn (bản scan), hãy dùng Đọc chữ trong ảnh"),
         "lý do: {reason}"
     );
     assert!(out.is_empty());

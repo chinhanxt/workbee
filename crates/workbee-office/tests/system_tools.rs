@@ -136,7 +136,7 @@ fn addins_install_list_and_remove_on_windows() {
     assert!(word
         .items
         .iter()
-        .any(|i| i.name == "Grammarly.Addin" && i.status == "Đang bật (COM)"));
+        .any(|i| i.name == "Grammarly.Addin" && i.status == "Đang bật (do phần mềm khác cài)"));
 
     run(
         &host,

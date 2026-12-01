@@ -429,7 +429,7 @@ const COMBINE_ACTIONS: readonly CombineAction[] = [
   { id: "stack", title: "Gộp dữ liệu thành một bảng", description: "Nối các bảng cùng cấu trúc (báo cáo các đơn vị) vào một sheet, khớp cột theo tiêu đề.", icon: "call_merge", min: 2, run: stack },
   { id: "combine", title: "Gộp mọi sheet vào một tệp", description: "Mỗi sheet của mỗi tệp thành một sheet trong tệp mới.", icon: "stacks", min: 1, run: combineSheets },
   { id: "split", title: "Tách từng sheet ra tệp riêng", description: "Mỗi sheet thành một tệp, giữ nguyên định dạng.", icon: "call_split", min: 1, run: splitSheets },
-  { id: "unhide", title: "Hiện sheet, hàng, cột bị ẩn", description: "Hiện mọi sheet ẩn (cả veryHidden) và tuỳ chọn hàng/cột ẩn.", icon: "visibility", min: 1, run: unhide },
+  { id: "unhide", title: "Hiện sheet, hàng, cột bị ẩn", description: "Hiện mọi sheet ẩn (cả sheet ẩn sâu) và tuỳ chọn hàng/cột ẩn.", icon: "visibility", min: 1, run: unhide },
 ];
 
 function CombineTab(): JSX.Element {

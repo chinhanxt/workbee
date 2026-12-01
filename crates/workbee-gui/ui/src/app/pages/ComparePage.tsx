@@ -283,7 +283,7 @@ function CompareTab(): JSX.Element {
                 onChange={(v) => (options.value = { ...o, granularity: v })}
               />
             </div>
-            <TextInput label="Tên người sửa khi xuất Track Changes" value={o.author} onInput={(v) => (options.value = { ...o, author: v })} />
+            <TextInput label="Tên người sửa khi xuất bản theo dõi thay đổi" value={o.author} onInput={(v) => (options.value = { ...o, author: v })} />
           </div>
           <div class="switch-list">
             <Switch label="Không phân biệt chữ hoa, thường" checked={o.ignoreCase} onChange={(v) => (options.value = { ...o, ignoreCase: v })} />
@@ -305,7 +305,7 @@ function CompareTab(): JSX.Element {
       {result.value !== null && <CompareResult reply={result.value} />}
       <ActionBar owner="compare" note={fileA.value === null || fileB.value === null ? "Chọn đủ bản A và bản B — so sánh chạy ngay khi đủ." : null}>
         <Button variant="outlined" icon="track_changes" disabled={!ready} onClick={() => void exportDoc()}>
-          Xuất bản so sánh (Track Changes)
+          Xuất bản so sánh (theo dõi thay đổi)
         </Button>
         <Button variant="filled" icon="difference" disabled={!ready} onClick={() => void run()}>
           So sánh lại

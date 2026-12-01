@@ -17,7 +17,7 @@ import {
 describe("nén PDF", () => {
   it("đọc thông điệp nén của lõi", () => {
     expect(parseCompressMessage("16,2 MB → 3,6 MB (giảm 78%, Workbee), thu nhỏ 4 ảnh.")).toEqual({ before: "16,2 MB", after: "3,6 MB", percent: 78, method: "Workbee" });
-    expect(parseCompressMessage("640 KB → 120 KB (giảm 81%, Ghostscript).")?.method).toBe("Ghostscript");
+    expect(parseCompressMessage("640 KB → 120 KB (giảm 81%, bộ nén PDF mạnh).")?.method).toBe("bộ nén PDF mạnh");
     expect(parseCompressMessage("File đã gọn (40 KB), nén thêm không nhỏ hơn.")).toBeNull();
   });
 

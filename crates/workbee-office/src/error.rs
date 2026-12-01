@@ -13,7 +13,7 @@ pub enum OfficeError {
     NotOoxml(PathBuf),
     #[error("Thiếu phần {part} trong file.")]
     MissingPart { part: String },
-    #[error("XML lỗi trong {part}: {message}")]
+    #[error("Tệp bị hỏng ở phần {part}: {message}")]
     Xml { part: String, message: String },
     #[error("{0}")]
     Invalid(String),

@@ -60,13 +60,13 @@ function StatusCard(): JSX.Element {
   if (statusError.value !== null) {
     return (
       <Notice tone="error" action={<Button variant="text" small onClick={check}>Thử lại</Button>}>
-        Không kiểm tra được Tesseract: {statusError.value}
+        Không kiểm tra được bộ đọc chữ trong ảnh: {statusError.value}
       </Notice>
     );
   }
   if (s === null) {
     return (
-      <Panel title="Bộ nhận dạng trên máy">
+      <Panel title="Bộ đọc chữ trên máy">
         <Skeleton rows={3} />
       </Panel>
     );
@@ -79,17 +79,17 @@ function StatusCard(): JSX.Element {
   ];
   return (
     <Panel
-      title="Bộ nhận dạng trên máy"
-      description={s.ready ? "Sẵn sàng nhận dạng tiếng Việt." : "Cần cài thêm trước khi nhận dạng."}
+      title="Bộ đọc chữ trên máy"
+      description={s.ready ? "Sẵn sàng đọc chữ tiếng Việt." : "Cần cài thêm trước khi đọc chữ."}
       actions={<IconButton icon="refresh" label="Kiểm tra lại" onClick={check} disabled={checking.value} />}
     >
       <div class="stack enter-fade">
         <div class="ocr-checks">
-          <StatusItem ok={s.tesseract !== null} label="Tesseract" detail={s.tesseract ?? "Chưa cài"} />
-          <StatusItem ok={s.vietnamese} label="Tiếng Việt" detail={s.vietnamese ? "Có dữ liệu tiếng Việt" : "Chưa có dữ liệu tiếng Việt"} />
-          <StatusItem ok={s.pdfRenderer !== null} label="Đọc PDF scan" detail={s.pdfRenderer ?? "Chưa có bộ đọc PDF"} />
+          <StatusItem ok={s.tesseract !== null} label="Bộ đọc chữ trong ảnh" detail={s.tesseract !== null ? "Đã cài" : "Chưa cài"} />
+          <StatusItem ok={s.vietnamese} label="Tiếng Việt" detail={s.vietnamese ? "Đã có gói tiếng Việt" : "Chưa có gói tiếng Việt"} />
+          <StatusItem ok={s.pdfRenderer !== null} label="Đọc PDF scan" detail={s.pdfRenderer !== null ? "Đã cài" : "Chưa có bộ đọc PDF scan"} />
         </div>
-        {needed.length > 0 && <InstallButton ids={needed} label="Cài nhận dạng chữ tiếng Việt" />}
+        {needed.length > 0 && <InstallButton ids={needed} label="Cài bộ đọc chữ tiếng Việt" />}
       </div>
     </Panel>
   );
@@ -127,9 +127,9 @@ export function OcrPage({ meta }: { meta: PageMeta }): JSX.Element {
         />
       </Panel>
       <JobResults owner={OWNER} />
-      <ActionBar owner={OWNER} note={!ready ? "Bấm “Cài nhận dạng chữ tiếng Việt” ở trên để bắt đầu." : paths.length === 0 ? "Chọn ảnh hoặc PDF." : `${paths.length} tệp`}>
-        <Button variant="filled" icon="document_scanner" disabled={busy || !ready || paths.length === 0} onClick={() => void runTool(OWNER, "Nhận dạng chữ", "ocr_run", { paths, output: output.value })}>
-          Nhận dạng chữ
+      <ActionBar owner={OWNER} note={!ready ? "Bấm “Cài bộ đọc chữ tiếng Việt” ở trên để bắt đầu." : paths.length === 0 ? "Chọn ảnh hoặc PDF." : `${paths.length} tệp`}>
+        <Button variant="filled" icon="document_scanner" disabled={busy || !ready || paths.length === 0} onClick={() => void runTool(OWNER, "Đọc chữ trong ảnh", "ocr_run", { paths, output: output.value })}>
+          Đọc chữ
         </Button>
       </ActionBar>
     </div>

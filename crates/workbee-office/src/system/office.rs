@@ -55,13 +55,13 @@ pub fn enable_macros(host: &Host) -> Result<SystemReport> {
             reg.set_dword(&key, "AccessVBOM", 1)?;
             items.push(SystemItem::new(
                 format!("{app} {version}"),
-                "Đã bật macro + quyền truy cập VBA",
+                "Đã cho phép mã lệnh tự động",
                 None,
             ));
         }
     }
     Ok(SystemReport {
-        message: "Đã bật Macro và cấp quyền Trust Access VBA cho Word, Excel, PowerPoint. Khởi động lại Office để áp dụng.".into(),
+        message: "Đã cho phép mã lệnh tự động trong Word, Excel, PowerPoint và cho mã lệnh tự động điều khiển Word, Excel. Khởi động lại Office để áp dụng.".into(),
         items,
     })
 }
@@ -93,7 +93,7 @@ pub fn tweaks(
             }
             items.push(SystemItem::new(
                 format!("Office {version}"),
-                "Đã tắt Protected View (Word, Excel, PowerPoint)",
+                "Đã tắt chế độ xem an toàn (Word, Excel, PowerPoint)",
                 None,
             ));
         }
@@ -109,7 +109,7 @@ pub fn tweaks(
             }
             items.push(SystemItem::new(
                 format!("Office {version}"),
-                "Đã tắt màn hình Start, mở thẳng tài liệu trống",
+                "Đã bỏ màn hình chào, mở thẳng tài liệu trống",
                 None,
             ));
         }
@@ -139,11 +139,11 @@ pub fn tweaks(
 /// `hideSpellingErrors` của template là cách chính thức, đúng cho cả Windows và macOS.
 fn hide_spelling_in_normal(host: &Host) -> Result<SystemItem> {
     let Some(path) = host.normal_template() else {
-        return Ok(SystemItem::new("Word", "Không có Normal.dotm", None));
+        return Ok(SystemItem::new("Word", "Không có mẫu mặc định của Word", None));
     };
     if !path.exists() {
         return Ok(SystemItem::new(
-            "Normal.dotm",
+            "Mẫu mặc định của Word",
             "Chưa có (Word chưa chạy lần nào) — bỏ qua tắt chính tả Word",
             Some(path),
         ));
@@ -156,8 +156,8 @@ fn hide_spelling_in_normal(host: &Host) -> Result<SystemItem> {
     let mut pkg = Package::open(&path)?;
     if !pkg.has("word/settings.xml") {
         return Ok(SystemItem::new(
-            "Normal.dotm",
-            "Thiếu settings.xml — bỏ qua",
+            "Mẫu mặc định của Word",
+            "Thiếu phần cài đặt — bỏ qua",
             Some(path),
         ));
     }
@@ -196,7 +196,7 @@ fn hide_spelling_in_normal(host: &Host) -> Result<SystemItem> {
     std::fs::copy(&path, path.with_extension("dotm.bak")).map_err(|e| OfficeError::io(&path, e))?;
     pkg.save_to(&path)?;
     Ok(SystemItem::new(
-        "Normal.dotm",
+        "Mẫu mặc định của Word",
         "Đã tắt gạch chân chính tả/ngữ pháp cho văn bản mới",
         Some(path),
     ))

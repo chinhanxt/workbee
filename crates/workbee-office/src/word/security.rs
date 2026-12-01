@@ -373,7 +373,7 @@ pub fn security(pkg: &mut Package, o: &SecurityOptions) -> Result<Outcome> {
                 "có mật khẩu"
             };
             notes.push(if header_only {
-                format!("khoá header/footer, vẫn cho sửa nội dung ({with_pw})")
+                format!("khoá đầu trang/chân trang, vẫn cho sửa nội dung ({with_pw})")
             } else {
                 format!("khoá chỉ xem ({with_pw})")
             });

@@ -122,7 +122,7 @@ fn convert_one(path: &Path, args: &ConvertArgs, engines: &Engines) -> Result<Fil
     } else {
         let office = engines.libreoffice.as_ref().ok_or_else(|| {
             OfficeError::Invalid(format!(
-                "Chưa có LibreOffice. {}",
+                "Máy chưa có bộ chuyển sang PDF. {}",
                 engine::libreoffice_hint()
             ))
         })?;
@@ -136,7 +136,7 @@ fn convert_one(path: &Path, args: &ConvertArgs, engines: &Engines) -> Result<Fil
     let engine_name = if use_office {
         "Microsoft Office"
     } else {
-        "LibreOffice"
+        "bộ chuyển PDF"
     };
     Ok(FileReport {
         input: path.to_path_buf(),
@@ -198,7 +198,7 @@ pub fn run_libreoffice(office: &LibreOffice, source: &Path, out_dir: &Path) -> R
         .args(["--convert-to", "pdf", "--outdir"])
         .arg(out_dir)
         .arg(source);
-    let output = engine::run_with_timeout(command, CONVERT_TIMEOUT, "LibreOffice")?;
+    let output = engine::run_with_timeout(command, CONVERT_TIMEOUT, "bộ chuyển PDF")?;
     let stem = source.file_stem().unwrap_or_default().to_string_lossy();
     let pdf = out_dir.join(format!("{stem}.pdf"));
     if pdf.is_file() {
@@ -207,7 +207,7 @@ pub fn run_libreoffice(office: &LibreOffice, source: &Path, out_dir: &Path) -> R
     let detail = String::from_utf8_lossy(&output.stderr);
     let detail = detail.trim();
     Err(OfficeError::Invalid(format!(
-        "LibreOffice không tạo được PDF{}{}",
+        "Bộ chuyển PDF không tạo được PDF{}{}",
         if detail.is_empty() { "" } else { ": " },
         detail.chars().take(300).collect::<String>()
     )))

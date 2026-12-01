@@ -58,10 +58,10 @@ pub fn cleanup(pkg: &mut Package, o: &ExcelCleanupOptions) -> Result<Outcome> {
         }
     }
     if hidden + broken + styles_removed == 0 {
-        return Ok(Outcome::unchanged("File đã sạch: không có Name ẩn, Name lỗi hay style thừa."));
+        return Ok(Outcome::unchanged("File đã sạch: không có tên vùng ẩn, tên vùng bị lỗi hay kiểu định dạng thừa."));
     }
     Ok(Outcome::modified(format!(
-        "Đã xoá {hidden} Name ẩn, {broken} Name lỗi #REF! và {styles_removed} style thừa."
+        "Đã xoá {hidden} tên vùng ẩn, {broken} tên vùng bị lỗi và {styles_removed} kiểu định dạng thừa."
     )))
 }
 

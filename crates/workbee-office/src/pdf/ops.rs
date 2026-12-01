@@ -456,7 +456,7 @@ fn compress_one(path: &Path, args: &CompressArgs, gs: Option<&Path>) -> Result<F
         if let Ok(bytes) = ghostscript_compress(gs, path, args.level) {
             if bytes.len() < best.len() {
                 best = bytes;
-                method = "Ghostscript";
+                method = "bộ nén PDF mạnh";
             }
         }
     }
@@ -499,10 +499,10 @@ fn ghostscript_compress(gs: &Path, path: &Path, level: CompressLevel) -> Result<
         .args(["-dNOPAUSE", "-dBATCH", "-dQUIET", "-dSAFER"])
         .arg(format!("-sOutputFile={}", out.display()))
         .arg(path);
-    let output = engine::run_with_timeout(command, Duration::from_secs(600), "Ghostscript")?;
+    let output = engine::run_with_timeout(command, Duration::from_secs(600), "bộ nén PDF mạnh")?;
     if !output.status.success() {
         return Err(OfficeError::Invalid(format!(
-            "Ghostscript lỗi: {}",
+            "Bộ nén PDF mạnh báo lỗi: {}",
             String::from_utf8_lossy(&output.stderr).trim()
         )));
     }

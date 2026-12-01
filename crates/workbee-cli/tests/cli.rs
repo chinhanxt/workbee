@@ -620,7 +620,7 @@ fn media_command_without_ffmpeg_exits_1_and_suggests_apt() {
         .args(["cut", "a.mp4", "--from", "2", "--to", "5"])
         .assert()
         .code(1)
-        .stderr(contains("chưa có ffmpeg").and(contains("sudo").not()));
+        .stderr(contains("chưa có bộ xử lý âm thanh, video").and(contains("sudo").not()));
 }
 
 #[test]
@@ -677,7 +677,7 @@ fn pdf_without_text_layer_exits_1_with_vietnamese_reason_and_creates_nothing() {
     std::fs::write(s.path("scan.pdf"), pdf_with_text(None)).unwrap();
     s.run(&["convert", "scan.pdf", "--to", "txt"])
         .code(1)
-        .stderr(contains("cần OCR"));
+        .stderr(contains("hãy dùng Đọc chữ trong ảnh"));
     assert!(!s.path("scan.txt").exists());
 }
 

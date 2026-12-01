@@ -58,7 +58,7 @@ const TAB_FOR_PANEL: Record<string, readonly [string, IconName]> = {
   "word-page-numbers": ["Số trang", "format_list_numbered"],
   "word-orientation": ["Hướng trang", "rotate_right"],
   "word-toc": ["Mục lục", "toc"],
-  "word-nd30": ["Heading NĐ30", "title"],
+  "word-nd30": ["Đề mục NĐ30", "title"],
   "word-fix": ["Sửa lỗi", "cleaning_services"],
   "word-security": ["Bảo mật", "shield"],
   "excel-page-numbers": ["Số trang", "format_list_numbered"],
@@ -67,7 +67,7 @@ const TAB_FOR_PANEL: Record<string, readonly [string, IconName]> = {
   "excel-security": ["Bảo mật", "shield"],
   encoding: ["Bảng mã", "translate"],
   case: ["Hoa / thường", "format_size"],
-  macros: ["Gỡ macro", "pest_control"],
+  macros: ["Gỡ mã lệnh tự động", "pest_control"],
 };
 
 const outputMode = signal<"new_file" | "overwrite">("new_file");

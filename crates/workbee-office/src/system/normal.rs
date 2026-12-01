@@ -18,7 +18,7 @@ pub fn set_normal_template(
     ))?;
     if host.word_running() {
         return Err(OfficeError::Invalid(
-            "Word đang mở. Hãy đóng hết cửa sổ Word rồi bấm lại (Word ghi đè Normal.dotm khi thoát).".into(),
+            "Word đang mở. Hãy đóng hết cửa sổ Word rồi bấm lại (Word ghi đè mẫu mặc định khi thoát).".into(),
         ));
     }
     let existed = path.exists();
@@ -36,8 +36,8 @@ pub fn set_normal_template(
         let backup = path.with_extension("dotm.bak");
         std::fs::copy(&path, &backup).map_err(|e| OfficeError::io(&path, e))?;
         items.push(SystemItem::new(
-            "Normal.dotm.bak",
-            "Bản sao lưu",
+            "Bản cũ của mẫu mặc định",
+            "Đã sao lưu",
             Some(backup),
         ));
     } else if let Some(parent) = path.parent() {
@@ -47,7 +47,7 @@ pub fn set_normal_template(
     items.insert(
         0,
         SystemItem::new(
-            "Normal.dotm",
+            "Mẫu mặc định của Word",
             if existed {
                 "Đã cập nhật"
             } else {
@@ -116,12 +116,12 @@ pub fn minimal_normal_dotm() -> Result<Vec<u8>> {
         .compression_method(zip::CompressionMethod::Deflated);
     for (name, body) in parts {
         zip.start_file(name, options)
-            .map_err(|e| OfficeError::Invalid(format!("Không tạo được Normal.dotm: {e}")))?;
+            .map_err(|e| OfficeError::Invalid(format!("Không tạo được mẫu mặc định của Word: {e}")))?;
         zip.write_all(body.as_bytes())
             .map_err(|e| OfficeError::io(Path::new(name), e))?;
     }
     Ok(zip
         .finish()
-        .map_err(|e| OfficeError::Invalid(format!("Không tạo được Normal.dotm: {e}")))?
+        .map_err(|e| OfficeError::Invalid(format!("Không tạo được mẫu mặc định của Word: {e}")))?
         .into_inner())
 }

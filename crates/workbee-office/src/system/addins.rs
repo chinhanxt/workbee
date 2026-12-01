@@ -77,7 +77,7 @@ pub fn install_bundled(host: &Host) -> Result<SystemReport> {
         ));
     }
     Ok(SystemReport {
-        message: "Word và Excel đã nhận Add-in. Mở Word/Excel là thấy ngay trên thanh công cụ (nhớ bật Macro nếu Office hỏi).".into(),
+        message: "Word và Excel đã nhận tiện ích gắn thêm. Mở Word/Excel là thấy ngay trên thanh công cụ (nhớ cho phép mã lệnh tự động nếu Office hỏi).".into(),
         items,
     })
 }
@@ -91,7 +91,7 @@ pub fn add(host: &Host, app: OfficeApp, path: &Path) -> Result<SystemReport> {
     }
     if !valid_extension(app, path) {
         return Err(OfficeError::Invalid(format!(
-            "{} không phải add-in của {}.",
+            "{} không phải tiện ích gắn thêm của {}.",
             path.file_name().unwrap_or_default().to_string_lossy(),
             app.label()
         )));
@@ -177,7 +177,7 @@ pub fn list(host: &Host, app: OfficeApp) -> Result<SystemReport> {
         {
             items.push(SystemItem::new(
                 file_name(&path),
-                "Trong thư mục AddIns",
+                "Trong thư mục tiện ích",
                 Some(path),
             ));
         }
@@ -218,8 +218,8 @@ pub fn list(host: &Host, app: OfficeApp) -> Result<SystemReport> {
                 .find(|(n, _)| n.eq_ignore_ascii_case("LoadBehavior"))
                 .map(|(_, v)| v);
             let status = match load {
-                Some(RegValue::Dword(3)) => "Đang bật (COM)",
-                _ => "Đã tắt (COM)",
+                Some(RegValue::Dword(3)) => "Đang bật (do phần mềm khác cài)",
+                _ => "Đã tắt (do phần mềm khác cài)",
             };
             items.push(SystemItem::new(prog_id, status, None));
         }
@@ -228,9 +228,9 @@ pub fn list(host: &Host, app: OfficeApp) -> Result<SystemReport> {
     let mut seen = std::collections::HashSet::new();
     items.retain(|i| seen.insert((i.name.to_lowercase(), i.status.clone())));
     let message = if items.is_empty() {
-        format!("{} chưa có add-in nào.", app.label())
+        format!("{} chưa có tiện ích gắn thêm nào.", app.label())
     } else {
-        format!("{} có {} add-in.", app.label(), items.len())
+        format!("{} có {} tiện ích gắn thêm.", app.label(), items.len())
     };
     Ok(SystemReport { message, items })
 }
@@ -245,7 +245,7 @@ fn is_open_value_name(name: &str) -> bool {
 pub fn remove(host: &Host, app: OfficeApp, name: &str) -> Result<SystemReport> {
     let name = name.trim();
     if name.is_empty() {
-        return Err(OfficeError::Invalid("Chưa chọn add-in cần gỡ.".into()));
+        return Err(OfficeError::Invalid("Chưa chọn tiện ích gắn thêm cần gỡ.".into()));
     }
     let mut items = Vec::new();
     let mut dirs = vec![startup(host, app)?];
@@ -301,7 +301,7 @@ pub fn remove(host: &Host, app: OfficeApp, name: &str) -> Result<SystemReport> {
                 for (value_name, _) in reg.values(&manager) {
                     if base_name(&value_name).to_lowercase() == lower {
                         reg.delete_value(&manager, &value_name)?;
-                        items.push(SystemItem::new(name, "Đã xoá khỏi Add-in Manager", None));
+                        items.push(SystemItem::new(name, "Đã xoá khỏi danh sách tiện ích của Excel", None));
                     }
                 }
             }
@@ -310,13 +310,13 @@ pub fn remove(host: &Host, app: OfficeApp, name: &str) -> Result<SystemReport> {
         for prog_id in reg.subkeys(&com) {
             if prog_id.eq_ignore_ascii_case(name) {
                 reg.set_dword(&format!(r"{com}\{prog_id}"), "LoadBehavior", 0)?;
-                items.push(SystemItem::new(&prog_id, "Đã tắt add-in COM", None));
+                items.push(SystemItem::new(&prog_id, "Đã tắt tiện ích gắn thêm", None));
             }
         }
     }
     if items.is_empty() {
         return Err(OfficeError::Invalid(format!(
-            "Không tìm thấy add-in {name} của {}.",
+            "Không tìm thấy tiện ích gắn thêm {name} của {}.",
             app.label()
         )));
     }

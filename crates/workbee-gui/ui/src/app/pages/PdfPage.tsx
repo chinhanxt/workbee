@@ -118,11 +118,11 @@ function EngineStrip(): JSX.Element {
   return (
     <div class="stack stack--sm enter-fade">
       <div class="engine-strip">
-        <EngineChip label="LibreOffice" ok={e.libreoffice !== null} />
+        <EngineChip label="Bộ chuyển sang PDF" ok={e.libreoffice !== null} />
         {e.os === "windows" && <EngineChip label="Microsoft Office" ok={office} />}
-        <EngineChip label="Ghostscript" ok={e.ghostscript !== null} />
+        <EngineChip label="Bộ nén PDF mạnh" ok={e.ghostscript !== null} />
       </div>
-      {!e.canConvert && <InstallButton ids={["libreoffice"]} label="Cài LibreOffice để sang PDF" />}
+      {!e.canConvert && <InstallButton ids={["libreoffice"]} label="Cài bộ chuyển sang PDF" />}
     </div>
   );
 }
@@ -141,7 +141,7 @@ function ConvertOptions(): JSX.Element {
             value={o.engine}
             options={[
               ["auto", "Tự chọn (Office nếu có)"],
-              ["libreoffice", "LibreOffice"],
+              ["libreoffice", "Bộ chuyển sang PDF"],
               ["msoffice", "Microsoft Office (Windows)"],
             ]}
             onChange={(v) => (convertOpts.value = { ...o, engine: v })}
@@ -151,7 +151,7 @@ function ConvertOptions(): JSX.Element {
           <Switch label="Excel vừa chiều ngang trang" description="Thu mọi cột của mỗi sheet vừa một trang ngang trước khi chuyển (không sửa tệp gốc)." checked={o.excelFitWidth} onChange={(v) => (convertOpts.value = { ...o, excelFitWidth: v })} />
         </div>
         {e !== null && !e.canConvert && (
-          <Notice tone="warning">Máy chưa có bộ máy chuyển Word/Excel sang PDF. Bấm “Cài LibreOffice để sang PDF” ở đầu trang, Workbee tự cài.</Notice>
+          <Notice tone="warning">Máy chưa có bộ máy chuyển Word/Excel sang PDF. Bấm “Cài bộ chuyển sang PDF” ở đầu trang, Workbee tự cài.</Notice>
         )}
       </div>
     </Panel>
@@ -270,13 +270,13 @@ function CompressOptions(): JSX.Element {
         </div>
         <div class="switch-list">
           <Switch
-            label="Thử thêm Ghostscript"
-            description={hasGs ? "Lấy bản nhỏ hơn giữa Workbee và Ghostscript." : "Ghostscript nén mạnh hơn nữa; cài một lần là dùng được."}
+            label="Thử thêm bộ nén PDF mạnh"
+            description={hasGs ? "Lấy bản nhỏ hơn giữa cách nén thường và bộ nén PDF mạnh." : "Bộ nén PDF mạnh nén nhỏ hơn nữa; cài một lần là dùng được."}
             checked={o.useGhostscript && hasGs}
             onChange={(v) => (compressOpts.value = { ...o, useGhostscript: v })}
           />
         </div>
-        {!hasGs && engines.value !== null && <InstallButton ids={["ghostscript"]} label="Cài Ghostscript" variant="tonal" small />}
+        {!hasGs && engines.value !== null && <InstallButton ids={["ghostscript"]} label="Cài bộ nén PDF mạnh" variant="tonal" small />}
       </div>
     </Panel>
   );

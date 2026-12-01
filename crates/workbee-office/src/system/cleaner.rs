@@ -77,14 +77,14 @@ pub fn clean(host: &Host, folders: &[PathBuf]) -> Result<SystemReport> {
         for file in files {
             let name = name_of(&file);
             if is_bundled(&file) {
-                items.push(SystemItem::new(name, "Add-in Workbee — giữ", Some(file)));
+                items.push(SystemItem::new(name, "Tiện ích gắn thêm của Workbee — giữ", Some(file)));
                 continue;
             }
             if !file_has_macros(&file) {
                 continue;
             }
             if name.to_ascii_lowercase().starts_with("personal.xls") {
-                items.push(SystemItem::new(name, "Sổ macro cá nhân — giữ", Some(file)));
+                items.push(SystemItem::new(name, "Sổ mã lệnh tự động cá nhân — giữ", Some(file)));
                 continue;
             }
             let dest = quarantine.join(app.label()).join(&name);
@@ -92,7 +92,7 @@ pub fn clean(host: &Host, folders: &[PathBuf]) -> Result<SystemReport> {
             quarantined += 1;
             items.push(SystemItem::new(
                 name,
-                format!("Đã cách ly khỏi {} (tự chạy có macro)", app.label()),
+                format!("Đã cách ly khỏi {} (tự chạy, có mã lệnh tự động)", app.label()),
                 Some(dest),
             ));
         }
@@ -117,7 +117,7 @@ pub fn clean(host: &Host, folders: &[PathBuf]) -> Result<SystemReport> {
                 if file_has_macros(&file) {
                     items.push(SystemItem::new(
                         name_of(&file),
-                        "Định dạng cũ có macro — mở bằng Office và lưu lại dạng .docx/.xlsx",
+                        "Định dạng cũ có mã lệnh tự động — mở bằng Office và lưu lại dạng .docx/.xlsx",
                         Some(file),
                     ));
                     skipped += 1;
@@ -127,7 +127,7 @@ pub fn clean(host: &Host, folders: &[PathBuf]) -> Result<SystemReport> {
             match clean_file(&file) {
                 Ok(Some(dest)) => {
                     cleaned += 1;
-                    items.push(SystemItem::new(name_of(&file), "Đã gỡ macro", Some(dest)));
+                    items.push(SystemItem::new(name_of(&file), "Đã gỡ mã lệnh tự động", Some(dest)));
                 }
                 Ok(None) => {}
                 Err(error) => {
@@ -142,7 +142,7 @@ pub fn clean(host: &Host, folders: &[PathBuf]) -> Result<SystemReport> {
         }
     }
     let message = format!(
-        "Đã cách ly {quarantined} file tự chạy, gỡ macro {cleaned} file, bỏ qua/lỗi {skipped}.{}",
+        "Đã cách ly {quarantined} file tự chạy, gỡ mã lệnh tự động ở {cleaned} file, bỏ qua/lỗi {skipped}.{}",
         if quarantined > 0 {
             format!(" File cách ly nằm ở {}.", quarantine.display())
         } else {

@@ -45,7 +45,7 @@ export function summarize(results: readonly InstallResult[]): string {
 
 /** Trang hỗ trợ khi máy thiếu công cụ cài (Homebrew trên macOS, App Installer trên Windows). */
 export function helpLink(os: DepsStatus["os"] | undefined): { label: string; url: string } | null {
-  if (os === "macos") return { label: "Mở trang Homebrew", url: "https://brew.sh" };
-  if (os === "windows") return { label: "Mở App Installer", url: "ms-windows-store://pdp/?productid=9NBLGGH4NNS1" };
+  if (os === "macos") return { label: "Mở trang tải trình cài ứng dụng cho Mac", url: "https://brew.sh" };
+  if (os === "windows") return { label: "Mở trình cài ứng dụng của Windows", url: "ms-windows-store://pdp/?productid=9NBLGGH4NNS1" };
   return null;
 }

@@ -27,7 +27,7 @@ fn pdfium() -> Result<&'static Pdfium> {
         .get_or_init(|| bind().map_err(|error| error.to_string()))
         .as_ref()
         .map_err(|reason| {
-            WorkbeeError::InvalidInput(format!("không tải được thư viện PDFium: {reason}"))
+            WorkbeeError::InvalidInput(format!("không tải được bộ đọc PDF: {reason}"))
         })
 }
 
@@ -66,7 +66,7 @@ fn load_error(path: &Path, error: PdfiumError) -> WorkbeeError {
         PdfiumError::PdfiumLibraryInternalError(PdfiumInternalError::FormatError) => {
             "không đọc được cấu trúc PDF, file có thể bị hỏng".to_string()
         }
-        other => format!("PDFium không mở được file: {other:?}"),
+        other => format!("bộ đọc PDF không mở được file: {other:?}"),
     };
     WorkbeeError::Corrupt {
         path: path.to_path_buf(),
@@ -116,7 +116,7 @@ pub fn pdf_pages_text(path: &Path) -> Result<Vec<String>> {
         if text.trim().is_empty() {
             return Err(WorkbeeError::Corrupt {
                 path: path.to_path_buf(),
-                reason: format!("trang {number} không có chữ có thể chọn, cần OCR, chưa hỗ trợ"),
+                reason: format!("trang {number} không có chữ có thể chọn (bản scan), hãy dùng Đọc chữ trong ảnh"),
             });
         }
         pages.push(text);

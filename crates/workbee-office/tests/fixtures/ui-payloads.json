@@ -48,14 +48,14 @@
  },
  {
   "panel": "word-page-numbers",
-  "label": "Xoá tất cả Section",
+  "label": "Xoá tất cả ngắt phần",
   "task": {
    "kind": "word_remove_sections"
   }
  },
  {
   "panel": "word-page-numbers",
-  "label": "Đếm Section",
+  "label": "Đếm số phần",
   "task": {
    "kind": "word_count_sections"
   }
@@ -91,7 +91,7 @@
  },
  {
   "panel": "word-orientation",
-  "label": "Về dọc + xoá Section",
+  "label": "Về dọc + xoá ngắt phần",
   "task": {
    "kind": "word_reset_orientation"
   }
@@ -118,7 +118,7 @@
  },
  {
   "panel": "word-nd30",
-  "label": "Cập nhật Style Heading",
+  "label": "Cập nhật kiểu đề mục",
   "task": {
    "kind": "word_nd30_headings"
   }
@@ -263,7 +263,7 @@
  },
  {
   "panel": "macros",
-  "label": "Gỡ macro",
+  "label": "Gỡ mã lệnh tự động",
   "task": {
    "kind": "remove_macros"
   }

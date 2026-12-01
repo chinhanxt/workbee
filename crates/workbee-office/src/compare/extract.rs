@@ -233,7 +233,7 @@ fn pdf_paragraphs(path: &Path) -> Result<Vec<String>> {
         .output()
         .map_err(|_| {
             OfficeError::Invalid(
-                "So sánh PDF cần chương trình pdftotext (gói poppler-utils). Hãy cài nó hoặc đổi PDF sang Word trước.".into(),
+                "So sánh PDF cần bộ đọc PDF scan. Cài trong Cài đặt → Thành phần bổ sung, hoặc đổi PDF sang Word trước.".into(),
             )
         })?;
     if !output.status.success() {

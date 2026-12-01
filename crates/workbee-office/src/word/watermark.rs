@@ -246,7 +246,7 @@ pub fn add_watermark(pkg: &mut Package, style: &WatermarkStyle) -> Result<Outcom
         })?;
     }
     Ok(Outcome::modified(format!(
-        "Đã chèn chữ chìm \"{}\" vào {} header ({} header mới).",
+        "Đã chèn chữ chìm \"{}\" vào {} đầu trang ({} đầu trang mới).",
         style.text.trim(),
         headers.len(),
         created.len()
@@ -269,7 +269,7 @@ pub fn remove_watermark(pkg: &mut Package) -> Result<Outcome> {
         return Ok(Outcome::unchanged("Không có chữ chìm nào trong file."));
     }
     Ok(Outcome::modified(format!(
-        "Đã gỡ chữ chìm ở {removed} header."
+        "Đã gỡ chữ chìm ở {removed} đầu trang."
     )))
 }
 
@@ -338,7 +338,7 @@ mod tests {
         assert_eq!(doc.root.descendants("headerReference").len(), 1);
         assert_eq!(
             remove_watermark(&mut pkg).unwrap(),
-            Outcome::modified("Đã gỡ chữ chìm ở 1 header.")
+            Outcome::modified("Đã gỡ chữ chìm ở 1 đầu trang.")
         );
         assert!(pkg
             .xml(&headers[0])
