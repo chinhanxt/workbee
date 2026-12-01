@@ -290,6 +290,8 @@ export function RenamePage({ meta }: { meta: PageMeta }): JSX.Element {
       const reply = await tool<{ restored: number; message: string }>("rename_undo", {});
       replacePaths(lastMoves);
       lastMoves = new Map();
+      // WHY làm mới: chọn cả thư mục thì danh sách không đổi, nhưng tên tệp trong đó đã đổi trên đĩa.
+      void refresh(files.value.map((f) => f.path));
       toast(reply.message);
     } catch (error: unknown) {
       toast(errorText(error));
@@ -302,6 +304,7 @@ export function RenamePage({ meta }: { meta: PageMeta }): JSX.Element {
       const moved: Map<string, string> = new Map((preview.value?.items ?? []).filter((i) => i.status === "ok").map((i) => [i.from, i.to]));
       replacePaths(moved);
       lastMoves = new Map([...moved].map(([from, to]) => [to, from]));
+      void refresh(files.value.map((f) => f.path));
       toast(`Đã đổi tên ${reply.renamed} tệp`, { label: "Hoàn tác", run: () => void undo() }, 8000);
     } catch (error: unknown) {
       toast(errorText(error));
