@@ -9,6 +9,7 @@ pub mod excel;
 pub mod macros;
 pub mod output;
 pub mod package;
+pub mod pdf;
 pub mod props;
 pub mod system;
 pub mod task;

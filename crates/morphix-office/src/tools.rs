@@ -15,19 +15,36 @@ pub struct ToolContext<'a> {
 
 /// Đọc tham số JSON thành kiểu của công cụ, lỗi thì báo rõ tên công cụ.
 pub fn args<T: DeserializeOwned>(name: &str, value: serde_json::Value) -> Result<T> {
-    serde_json::from_value(value)
-        .map_err(|error| OfficeError::Invalid(format!("Tham số của công cụ {name} không hợp lệ: {error}")))
+    serde_json::from_value(value).map_err(|error| {
+        OfficeError::Invalid(format!("Tham số của công cụ {name} không hợp lệ: {error}"))
+    })
 }
 
 /// Ghi kết quả của công cụ ra JSON.
 pub fn reply<T: Serialize>(value: T) -> Result<serde_json::Value> {
-    serde_json::to_value(value).map_err(|error| OfficeError::Invalid(format!("Không ghi được kết quả: {error}")))
+    serde_json::to_value(value)
+        .map_err(|error| OfficeError::Invalid(format!("Không ghi được kết quả: {error}")))
 }
 
 /// Chạy công cụ `name`. Thêm công cụ mới: thêm một nhánh `"tên" => module::run(args(name, value)?, ctx).and_then(reply)`.
-pub fn run_tool(name: &str, value: serde_json::Value, ctx: &mut ToolContext<'_>) -> Result<serde_json::Value> {
-    let _ = (&value, &ctx);
+pub fn run_tool(
+    name: &str,
+    value: serde_json::Value,
+    ctx: &mut ToolContext<'_>,
+) -> Result<serde_json::Value> {
+    use crate::pdf;
     match name {
+        "pdf_engines" => reply(pdf::engine::detect().status()),
+        "pdf_convert" => pdf::convert::convert(args(name, value)?, ctx).and_then(reply),
+        "pdf_merge" => pdf::ops::merge(args(name, value)?, ctx).and_then(reply),
+        "pdf_split" => pdf::ops::split(args(name, value)?, ctx).and_then(reply),
+        "pdf_pages" => pdf::ops::pages(args(name, value)?, ctx).and_then(reply),
+        "pdf_number" => pdf::ops::number(args(name, value)?, ctx).and_then(reply),
+        "pdf_compress" => pdf::ops::compress(args(name, value)?, ctx).and_then(reply),
+        "watermark_add" => pdf::watermark::add(args(name, value)?, ctx).and_then(reply),
+        "watermark_remove" => pdf::watermark::remove(args(name, value)?, ctx).and_then(reply),
+        "ocr_status" => reply(pdf::ocr::status()),
+        "ocr_run" => pdf::ocr::run(args(name, value)?, ctx).and_then(reply),
         _ => Err(OfficeError::Invalid(format!("Không có công cụ {name}."))),
     }
 }
