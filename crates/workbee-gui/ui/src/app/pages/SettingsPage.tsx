@@ -7,9 +7,9 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { signal } from "@preact/signals";
 import { getVersion } from "@tauri-apps/api/app";
 import { BrandMark } from "../components/shell";
-import { Button, IconButton, Notice, NumberInput, PageHead, Segmented, Skeleton, ToolGlyph } from "../components/ui";
+import { Button, IconButton, Notice, NumberInput, PageHead, Segmented, Skeleton, Spinner, ToolGlyph } from "../components/ui";
 import { call, errorText, pickFolder } from "../lib/ipc";
-import { integrationRows, needsRepair, QUALITY_OPTIONS, validPercent, type IntegrationRow, type QualityChoice, type Settings } from "../lib/settings";
+import { installNote, integrationRows, isMissing, QUALITY_OPTIONS, validPercent, type IntegrationRow, type QualityChoice, type Settings } from "../lib/settings";
 import { applyTheme, theme, toast, type Theme } from "../lib/store";
 import type { PageMeta } from "./registry";
 
@@ -32,6 +32,23 @@ async function persist(next: Settings): Promise<boolean> {
     settings.value = previous;
     toast(`Không lưu được: ${errorText(error)}`);
     return false;
+  }
+}
+
+const installing = signal<boolean>(false);
+
+/** Cài mọi tích hợp còn thiếu bằng một nút (có thể hỏi mật khẩu máy một lần). */
+async function installIntegration(): Promise<void> {
+  installing.value = true;
+  try {
+    const report: unknown = await call<unknown>("integration_install");
+    integration.value = integrationRows(report);
+    const left: number = integration.value.filter(isMissing).length;
+    toast(installNote(report) ?? (left === 0 ? "Đã cài xong tích hợp với máy" : `Đã cài; còn ${left} mục chưa cài được trên máy này`));
+  } catch (error: unknown) {
+    toast(errorText(error));
+  } finally {
+    installing.value = false;
   }
 }
 
@@ -168,23 +185,34 @@ export function SettingsPage({ meta }: { meta: PageMeta }): JSX.Element {
         ) : (
           integration.value !== null && (
             <div class="set-list">
+              {integration.value.some(isMissing) && (
+                <div class="set-item set-item--head">
+                  <span class="t-body-sm muted">
+                    {integration.value.filter((r) => !isMissing(r)).length}/{integration.value.length} đã sẵn sàng · Workbee tự cài, không cần gõ lệnh.
+                  </span>
+                  <Button variant="filled" small icon="download" disabled={installing.value} onClick={() => void installIntegration()}>
+                    {installing.value ? "Đang cài…" : `Cài tất cả (${integration.value.filter(isMissing).length})`}
+                  </Button>
+                </div>
+              )}
               {integration.value.map((row, i) => (
                 <div key={row.id} class="set-item" style={{ animationDelay: `${i * 30}ms` }}>
                   <span class={`status-dot ${row.tone === "ok" ? "status-dot--ok" : row.tone === "warn" ? "status-dot--warn" : ""}`} />
                   <div class="set-item__text">
                     <span class="t-label">{row.label}</span>
-                    {row.message && <span class="t-body-sm muted">{row.message}</span>}
+                    {row.description && <span class="t-body-sm muted">{row.description}</span>}
                   </div>
-                  <span class={`chip ${row.tone === "ok" ? "chip--status-ok" : ""}`}>{row.statusLabel}</span>
+                  {isMissing(row) ? (
+                    <Button variant="tonal" small icon={installing.value ? undefined : "download"} disabled={installing.value} onClick={() => void installIntegration()}>
+                      {installing.value ? <Spinner small /> : "Cài"}
+                    </Button>
+                  ) : (
+                    <span class="chip chip--status-ok">{row.statusLabel}</span>
+                  )}
                 </div>
               ))}
             </div>
           )
-        )}
-        {integration.value !== null && needsRepair(integration.value) && (
-          <Notice tone="info">
-            Chạy <code>workbee install-integration</code> trong terminal để cài lại menu chuột phải.
-          </Notice>
         )}
       </section>
 

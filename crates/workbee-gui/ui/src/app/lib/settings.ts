@@ -25,6 +25,8 @@ export type IntegrationTone = "ok" | "warn" | "muted";
 export interface IntegrationRow {
   id: string;
   label: string;
+  /** Lời giải thích dễ hiểu (không lộ chi tiết kỹ thuật). */
+  description: string;
   status: string;
   statusLabel: string;
   tone: IntegrationTone;
@@ -45,19 +47,28 @@ const STATUS_LABEL: Record<string, readonly [string, IntegrationTone]> = {
   failed: ["Lỗi", "warn"],
 };
 
-const COMPONENT_LABEL: Record<string, string> = {
-  nautilus_extension: "Menu trong Files (Nautilus)",
-  nautilus_script: "Scripts của Files",
-  nautilus_accel: "Phím tắt trong Files",
-  desktop_context_menu: "Menu chuột phải trên màn hình",
-  application_launcher: "Biểu tượng trong danh sách ứng dụng",
-  autostart: "Tự chạy khi đăng nhập",
-  dolphin_service_menu: "Menu Dolphin (KDE)",
-  thunar_actions: "Menu Thunar (Xfce)",
-  nemo_script: "Scripts của Nemo",
-  caja_script: "Scripts của Caja",
-  windows_context_menu: "Menu chuột phải Windows",
+/** Tên và lời giải thích dễ hiểu của từng mục tích hợp desktop. */
+const COMPONENT_TEXT: Record<string, readonly [string, string]> = {
+  windows_context_menu: ["Menu chuột phải trong Windows", "Bấm chuột phải lên tệp → Workbee để chuyển đổi, nén, xử lý văn bản."],
+  nautilus_extension: ["Menu chuột phải trong Files", "Bấm chuột phải lên tệp trong Files → Workbee, chỉ hiện việc hợp với tệp đang chọn."],
+  nautilus_accel: ["Phím tắt trong Files", "Mở Workbee với các tệp đang chọn bằng phím tắt."],
+  gnome_shortcut: ["Phím tắt Alt + C", "Mở Workbee với các tệp đang chọn ở bất kỳ đâu."],
+  dolphin_service_menu: ["Menu chuột phải trong trình quản lý tệp KDE", "Bấm chuột phải lên tệp → Workbee."],
+  thunar_action: ["Menu chuột phải trong trình quản lý tệp Xfce", "Bấm chuột phải lên tệp → Workbee."],
+  nemo_script_menu: ["Menu chuột phải trong trình quản lý tệp Cinnamon", "Bấm chuột phải lên tệp → Workbee."],
+  caja_script: ["Menu chuột phải trong trình quản lý tệp MATE", "Bấm chuột phải lên tệp → Workbee."],
+  caja_script_menu: ["Menu chuột phải trong trình quản lý tệp MATE", "Bấm chuột phải lên tệp → Workbee."],
+  desktop_context_menu: ["Menu chuột phải trên màn hình nền", "Bấm chuột phải lên tệp đặt trên màn hình nền → Workbee."],
+  application_launcher: ["Biểu tượng trong danh sách ứng dụng", "Tìm và mở Workbee như mọi ứng dụng khác."],
+  autostart: ["Tự chạy khi đăng nhập", "Workbee sẵn sàng ở khay hệ thống để menu chuột phải mở nhanh."],
+  tray_support: ["Biểu tượng ở khay hệ thống", "Bấm biểu tượng con ong để mở Workbee nhanh."],
+  nautilus_script: ["Menu dự phòng trong Files", "Dùng khi máy chưa hỗ trợ menu Workbee đầy đủ."],
+  nautilus_script_menu: ["Menu dự phòng trong Files", "Dùng khi máy chưa hỗ trợ menu Workbee đầy đủ."],
 };
+
+/** Mục chỉ dùng để Workbee tự kiểm, người dùng không cần thấy. */
+const HIDDEN_COMPONENTS: ReadonlySet<string> = new Set(["desktop_validation"]);
+
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -74,19 +85,49 @@ export function integrationRows(report: unknown): IntegrationRow[] {
       const id: string = typeof c["id"] === "string" ? c["id"] : "?";
       const status: string = typeof c["status"] === "string" ? c["status"] : "unknown";
       const [statusLabel, tone] = STATUS_LABEL[status] ?? (["Không rõ", "warn"] as const);
+      const text = COMPONENT_TEXT[id];
       return {
         id,
-        label: COMPONENT_LABEL[id] ?? id.replace(/_/g, " "),
+        label: text?.[0] ?? "Tích hợp với máy",
+        description:
+          (text?.[1] ?? "") +
+          // Menu Files cần thêm một gói của máy: báo trước sẽ hỏi mật khẩu.
+          (id === "nautilus_extension" && status === "missing" && /nautilus/i.test(String(c["message"] ?? "")) ? " Khi cài, máy sẽ hỏi mật khẩu một lần." : ""),
         status,
         statusLabel,
         tone,
         message: typeof c["message"] === "string" ? c["message"] : "",
       };
     })
-    .filter((row) => row.status !== "not_applicable");
+    .filter((row) => row.status !== "not_applicable" && !HIDDEN_COMPONENTS.has(row.id))
+    .reduce<IntegrationRow[]>((rows, row) => {
+      // Hai thành phần cùng một việc với người dùng (vd. hai dạng menu dự phòng) gộp thành một dòng;
+      // dòng gộp chỉ "đã sẵn sàng" khi cả hai đã sẵn sàng.
+      const same: number = rows.findIndex((r) => r.label === row.label);
+      if (same < 0) rows.push(row);
+      else if (rows[same]!.tone === "ok" && row.tone !== "ok") rows[same] = row;
+      return rows;
+    }, [])
+    .sort((a, b) => order(a.id) - order(b.id));
+}
+
+/** Thứ tự hiện: theo thứ tự khai báo trong COMPONENT_TEXT (mục chính trước, dự phòng sau). */
+function order(id: string): number {
+  const index: number = Object.keys(COMPONENT_TEXT).indexOf(id);
+  return index < 0 ? 999 : index;
 }
 
 /** Có thành phần cần cài lại không. */
+/** Lời nhắn kèm theo sau khi bấm Cài (vd. chưa nhập mật khẩu máy). */
+export function installNote(report: unknown): string | null {
+  return isRecord(report) && typeof report["install_note"] === "string" ? report["install_note"] : null;
+}
+
+/** Mục chưa sẵn sàng (cần bấm Cài). */
+export function isMissing(row: IntegrationRow): boolean {
+  return row.tone !== "ok" && row.status !== "unsupported";
+}
+
 export function needsRepair(rows: readonly IntegrationRow[]): boolean {
   return rows.some((r) => r.tone === "warn");
 }

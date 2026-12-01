@@ -13,7 +13,7 @@ describe("integrationViewFromDoctor", () => {
       },
     });
     expect(view.rows.map((row) => row.status)).toEqual(["installed", "conflict", "installed"]);
-    expect(view.guidance).toContain("apt");
+    expect(view.guidance).toContain("Bấm Cài");
   });
 
   it("marks absent rows unknown and rejects malformed reports", () => {
@@ -35,8 +35,9 @@ describe("integrationViewFromDoctor", () => {
     expect(view.rows).toEqual([]);
     expect(view.guidance).toBeNull();
   });
-  it("repair guidance works for curl installs, not only apt", () => {
+  it("repair guidance points to the one-click install button, never a terminal command", () => {
     const view = integrationViewFromDoctor({ integration: { components: [] } });
-    expect(view.guidance).toContain("workbee install-integration");
+    expect(view.guidance).toContain("Bấm Cài");
+    expect(view.guidance).not.toContain("workbee install-integration");
   });
 });

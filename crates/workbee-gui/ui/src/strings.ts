@@ -24,7 +24,7 @@ export const S = {
   integrationError: "Không đọc được trạng thái tích hợp.",
   integrationReportMissing: "doctor không có danh sách trạng thái tích hợp",
   integrationComponentMissing: "Không có trạng thái thành phần trong báo cáo.",
-  integrationRepair: "Chạy `workbee install-integration` để cài lại menu; bản cài bằng gói .deb thì chạy `sudo apt install --reinstall workbee`.",
+  integrationRepair: "Bấm Cài để Workbee tự gắn menu chuột phải vào máy.",
   integrationStatusLabels: {
     installed: "Đã cài",
     already_installed: "Đã cài",

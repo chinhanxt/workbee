@@ -10,14 +10,14 @@ import { useEffect, useState } from "preact/hooks";
 import { signal } from "@preact/signals";
 import { listen } from "@tauri-apps/api/event";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
-import { integrationViewFromDoctor, type IntegrationView } from "../../integration";
+import { installNote, integrationRows, isMissing, type IntegrationRow } from "../lib/settings";
 import { composeSelectionView, type KhaySelection, type SelectionView } from "../../selection";
 import { S } from "../../strings";
 import { BrandMark } from "../components/brand";
 import { ActionGrid, RecentList, RunningJob } from "../components/convert";
 import { SnackbarHost } from "../components/feedback";
 import { FileIcon } from "../components/files";
-import { Button, EmptyState, Icon, IconButton, Notice, Skeleton } from "../components/ui";
+import { Button, EmptyState, Icon, IconButton, Notice, Skeleton, Spinner } from "../components/ui";
 import { activeJob, clearHistory, history, listenConversion, menuPayload, refreshHistory, runAction, splitActions, type WheelPayload } from "../lib/convert";
 import { call, errorText, pickFiles } from "../lib/ipc";
 import { applyTheme, theme, toast } from "../lib/store";
@@ -69,33 +69,46 @@ async function guarded(work: () => Promise<unknown>): Promise<void> {
 }
 
 function Integration(): JSX.Element | null {
-  const [state, setState] = useState<{ view: IntegrationView | null; error: string | null }>({ view: null, error: null });
+  const [rows, setRows] = useState<IntegrationRow[] | null>(null);
+  const [installing, setInstalling] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     call<unknown>("integration_status")
-      .then((report) => setState({ view: integrationViewFromDoctor(report), error: null }))
-      .catch((e: unknown) => setState({ view: null, error: errorText(e) }));
+      .then((report) => setRows(integrationRows(report)))
+      .catch(() => setRows(null));
   }, []);
-  if (state.error !== null) return <Notice tone="warning">{`${S.integrationError} ${state.error}`}</Notice>;
-  if (state.view === null || state.view.rows.length === 0) return null;
-  const broken: boolean = state.view.guidance !== null;
-  if (!broken) return null;
+  const missing: IntegrationRow[] = (rows ?? []).filter(isMissing);
+  if (missing.length === 0) return null;
+  const install = async (): Promise<void> => {
+    setInstalling(true);
+    setError(null);
+    try {
+      const report: unknown = await call<unknown>("integration_install");
+      setRows(integrationRows(report));
+      setError(installNote(report));
+    } catch (e: unknown) {
+      setError(errorText(e));
+    } finally {
+      setInstalling(false);
+    }
+  };
   return (
     <Notice tone="warning">
-      <strong>{S.integrationTitle}</strong>
+      <div class="row row--between" style={{ alignItems: "center" }}>
+        <strong>Workbee chưa gắn đủ vào máy</strong>
+        <Button variant="filled" small icon={installing ? undefined : "download"} disabled={installing} onClick={() => void install()}>
+          {installing ? <Spinner small /> : `Cài (${missing.length})`}
+        </Button>
+      </div>
       <ul class="integration-rows">
-        {state.view.rows.map((row) => (
+        {missing.map((row) => (
           <li key={row.id}>
             <span class="t-label">{row.label}</span>
-            <span class="chip" style={{ height: "22px", padding: "0 8px" }}>
-              {row.statusLabel}
-            </span>
-            <span class="t-body-sm">{row.message}</span>
+            {row.description && <span class="t-body-sm">{row.description}</span>}
           </li>
         ))}
       </ul>
-      <p class="t-body-sm" style={{ marginTop: "6px" }}>
-        {state.view.guidance}
-      </p>
+      {error && <p class="t-body-sm" style={{ marginTop: "6px" }}>{error}</p>}
     </Notice>
   );
 }
