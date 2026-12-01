@@ -300,7 +300,7 @@ pub fn quit(app: AppHandle) -> Result<(), String> {
 pub fn end_process() -> ! {
     #[cfg(windows)]
     {
-        use windows::Win32::System::Threading::{GetCurrentProcess, TerminateProcess};
+        use ::windows::Win32::System::Threading::{GetCurrentProcess, TerminateProcess};
         // SAFETY: GetCurrentProcess trả pseudo-handle luôn hợp lệ; TerminateProcess trên chính mình không quay lại khi thành công.
         if let Err(error) = unsafe { TerminateProcess(GetCurrentProcess(), 0) } {
             tracing::error!(%error, "TerminateProcess thất bại, dùng process::exit");
