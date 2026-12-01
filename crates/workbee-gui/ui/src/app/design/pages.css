@@ -1,0 +1,38 @@
+/* Bố cục riêng của từng trang. Mỗi trang một khối, đặt tên theo trang. */
+
+/* ---------------------------------------------------------------- Chữ tiếng Việt */
+.text-panes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.text-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.text-pane__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+}
+
+.text-pane__area {
+  min-height: 240px;
+  font-size: 15px;
+}
+
+.text-pane__area--out {
+  background: var(--surface-container);
+  border-color: transparent;
+}
+
+@media (max-width: 900px) {
+  .text-panes {
+    grid-template-columns: 1fr;
+  }
+}

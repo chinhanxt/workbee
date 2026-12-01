@@ -1,0 +1,162 @@
+/* Workbee design tokens — Google Workspace look (Material 3, Google blue). Một nguồn duy nhất cho màu,
+   chữ, hình khối và chuyển động; component chỉ dùng biến ở đây. */
+@import "@fontsource-variable/roboto-flex/index.css";
+@import "@fontsource/roboto/vietnamese-400.css";
+@import "@fontsource/roboto/vietnamese-500.css";
+@import "@fontsource/roboto/vietnamese-700.css";
+@import "@fontsource/roboto/latin-400.css";
+@import "@fontsource/roboto/latin-500.css";
+@import "@fontsource/roboto/latin-700.css";
+
+:root {
+  color-scheme: light;
+
+  /* Chữ: Roboto Flex cho tiêu đề (gần Google Sans), Roboto cho nội dung. */
+  --font-display: "Roboto Flex Variable", "Roboto", system-ui, sans-serif;
+  --font-body: "Roboto", "Roboto Flex Variable", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Roboto Mono", "SFMono-Regular", Consolas, monospace;
+
+  /* Nền và bề mặt (Drive/Gmail 2024). */
+  --bg: #f8fafd;
+  --surface: #ffffff;
+  --surface-dim: #f0f4f9;
+  --surface-container: #f0f4f9;
+  --surface-container-high: #e9eef6;
+  --surface-container-highest: #dde3ea;
+  --scrim: rgb(0 0 0 / 0.32);
+
+  /* Chữ. */
+  --on-surface: #1f1f1f;
+  --on-surface-variant: #444746;
+  --on-surface-muted: #5e5e5e;
+  --outline: #747775;
+  --outline-variant: #c4c7c5;
+  --divider: #e1e3e1;
+
+  /* Màu chủ đạo: xanh Google. */
+  --primary: #0b57d0;
+  --on-primary: #ffffff;
+  --primary-container: #d3e3fd;
+  --on-primary-container: #041e49;
+  --secondary-container: #c2e7ff;
+  --on-secondary-container: #001d35;
+
+  /* Trạng thái. */
+  --success: #146c2e;
+  --success-container: #c4eed0;
+  --warning: #8c4a00;
+  --warning-container: #ffdcbe;
+  --error: #b3261e;
+  --error-container: #f9dedc;
+  --on-error-container: #410e0b;
+
+  /* Màu loại tệp (theo Google Drive). */
+  --file-word: #4285f4;
+  --file-excel: #0f9d58;
+  --file-pdf: #ea4335;
+  --file-slides: #f4b400;
+  --file-image: #d93025;
+  --file-text: #5f6368;
+  --file-folder: #5f6368;
+
+  /* Lớp trạng thái (hover/press) và tiêu điểm. */
+  --state-hover: 0.08;
+  --state-press: 0.12;
+  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary);
+
+  /* Hình khối. */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+
+  /* Đổ bóng rất nhẹ, chỉ dùng cho lớp nổi (menu, snackbar, thẻ khi rê). */
+  --elev-1: 0 1px 2px rgb(60 64 67 / 0.3), 0 1px 3px 1px rgb(60 64 67 / 0.15);
+  --elev-2: 0 1px 2px rgb(60 64 67 / 0.3), 0 2px 6px 2px rgb(60 64 67 / 0.15);
+  --elev-3: 0 4px 8px 3px rgb(60 64 67 / 0.15), 0 1px 3px rgb(60 64 67 / 0.3);
+
+  /* Chuyển động Material 3. */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-emphasized-accel: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --dur-short: 150ms;
+  --dur-medium: 250ms;
+  --dur-long: 400ms;
+
+  /* Bố cục. */
+  --topbar-h: 64px;
+  --nav-w: 256px;
+  --rail-w: 88px;
+  --content-max: 1080px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1b1b1b;
+    --surface: #131314;
+    --surface-dim: #1e1f20;
+    --surface-container: #1e1f20;
+    --surface-container-high: #282a2c;
+    --surface-container-highest: #333537;
+    --on-surface: #e3e3e3;
+    --on-surface-variant: #c4c7c5;
+    --on-surface-muted: #a8abaa;
+    --outline: #8e918f;
+    --outline-variant: #444746;
+    --divider: #2f3133;
+    --primary: #a8c7fa;
+    --on-primary: #062e6f;
+    --primary-container: #0842a0;
+    --on-primary-container: #d3e3fd;
+    --secondary-container: #004a77;
+    --on-secondary-container: #c2e7ff;
+    --success: #6dd58c;
+    --success-container: #0f5223;
+    --warning: #ffb870;
+    --warning-container: #6b3a00;
+    --error: #f2b8b5;
+    --error-container: #8c1d18;
+    --on-error-container: #f9dedc;
+    --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1b1b1b;
+  --surface: #131314;
+  --surface-dim: #1e1f20;
+  --surface-container: #1e1f20;
+  --surface-container-high: #282a2c;
+  --surface-container-highest: #333537;
+  --on-surface: #e3e3e3;
+  --on-surface-variant: #c4c7c5;
+  --on-surface-muted: #a8abaa;
+  --outline: #8e918f;
+  --outline-variant: #444746;
+  --divider: #2f3133;
+  --primary: #a8c7fa;
+  --on-primary: #062e6f;
+  --primary-container: #0842a0;
+  --on-primary-container: #d3e3fd;
+  --secondary-container: #004a77;
+  --on-secondary-container: #c2e7ff;
+  --success: #6dd58c;
+  --success-container: #0f5223;
+  --warning: #ffb870;
+  --warning-container: #6b3a00;
+  --error: #f2b8b5;
+  --error-container: #8c1d18;
+  --on-error-container: #f9dedc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-short: 1ms;
+    --dur-medium: 1ms;
+    --dur-long: 1ms;
+  }
+}

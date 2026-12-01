@@ -276,7 +276,7 @@ fn office_window(app: &AppHandle) -> Result<WebviewWindow, String> {
     )
     .title("Workbee — Tiện ích văn phòng")
     .inner_size(1040.0, 720.0)
-    .min_inner_size(820.0, 560.0)
+    .min_inner_size(480.0, 520.0)
     .visible(false)
     .build()
     .map_err(|error| format!("Không tạo được cửa sổ Tiện ích văn phòng: {error}"))

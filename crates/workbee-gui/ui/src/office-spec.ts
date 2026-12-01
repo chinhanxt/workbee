@@ -114,9 +114,9 @@ const SECURITY_FIELDS = (lockLabel: string): readonly Field[] => [
     label: "Chế độ khoá",
     options: [
       ["keep", "Giữ nguyên"],
-      ["unlock", "🔓 Mở khoá hoàn toàn (cho phép sửa tự do)"],
+      ["unlock", "Mở khoá hoàn toàn (cho phép sửa tự do)"],
       ["header_footer_only", lockLabel],
-      ["read_only", "⛔ Khoá tuyệt đối (chỉ xem, không sửa)"],
+      ["read_only", "Khoá tuyệt đối (chỉ xem, không sửa)"],
     ],
     def: "keep",
   },
@@ -127,7 +127,7 @@ export const SECTIONS: readonly Section[] = [
   {
     id: "word",
     title: "Word",
-    icon: "📜",
+    icon: "",
     panels: [
       {
         id: "word-format",
@@ -164,7 +164,7 @@ export const SECTIONS: readonly Section[] = [
           { kind: "check", key: "applyToAllText", label: "Áp dụng cho toàn bộ nội dung (ghi đè định dạng riêng của từng đoạn)", def: true },
           { kind: "check", key: "hideSpellingErrors", label: "Tắt gạch chân chính tả / ngữ pháp", def: false },
         ],
-        actions: [{ label: "✔️ Áp dụng định dạng", task: "word_format", primary: true }],
+        actions: [{ label: "Áp dụng định dạng", task: "word_format", primary: true }],
       },
       {
         id: "word-page-numbers",
@@ -199,10 +199,10 @@ export const SECTIONS: readonly Section[] = [
           { kind: "check", key: "linkPrevious", label: "Liên kết với section trước (Link to Previous)", def: true },
         ],
         actions: [
-          { label: "🔢 Đánh số trang", task: "word_page_numbers", primary: true },
-          { label: "🗑 Xoá số trang", task: "word_remove_page_numbers", fields: [] },
-          { label: "✂ Xoá tất cả Section", task: "word_remove_sections", fields: [], danger: true },
-          { label: "📊 Đếm Section", task: "word_count_sections", fields: [], readOnly: true },
+          { label: "Đánh số trang", task: "word_page_numbers", primary: true },
+          { label: "Xoá số trang", task: "word_remove_page_numbers", fields: [] },
+          { label: "Xoá tất cả Section", task: "word_remove_sections", fields: [], danger: true },
+          { label: "Đếm Section", task: "word_count_sections", fields: [], readOnly: true },
         ],
         note: "Bỏ qua N trang: N trang đầu không đánh số, số bắt đầu từ trang N+1 (tự tạo Section Break).",
       },
@@ -218,13 +218,13 @@ export const SECTIONS: readonly Section[] = [
           { kind: "select", key: "rotateOrientation", label: "Xoay các trang đó thành", options: [ORIENTATIONS[1]!, ORIENTATIONS[0]!], def: "landscape" },
         ],
         actions: [
-          { label: "🔄 Đổi hướng toàn bộ", task: "word_orientation", primary: true, fields: ["orientation", "margins"] },
+          { label: "Đổi hướng toàn bộ", task: "word_orientation", primary: true, fields: ["orientation", "margins"] },
           {
-            label: "📐 Xoay trang đã chọn",
+            label: "Xoay trang đã chọn",
             task: "word_rotate_pages",
             build: (v) => ({ pages: v["pages"], orientation: v["rotateOrientation"], margins: v["margins"] }),
           },
-          { label: "↩ Về dọc + xoá Section", task: "word_reset_orientation", fields: [], danger: true },
+          { label: "Về dọc + xoá Section", task: "word_reset_orientation", fields: [], danger: true },
         ],
         note: "Xoay trang sẽ tạo Section Break; lề giữ nguyên ý nghĩa (Trái vẫn là Trái).",
       },
@@ -242,8 +242,8 @@ export const SECTIONS: readonly Section[] = [
           { kind: "check", key: "pageBreakAfter", label: "Ngắt trang sau mục lục", def: true },
         ],
         actions: [
-          { label: "📚 Áp dụng", task: "word_header_toc", primary: true },
-          { label: "🔄 Cập nhật mục lục", task: "word_update_toc", fields: [] },
+          { label: "Áp dụng", task: "word_header_toc", primary: true },
+          { label: "Cập nhật mục lục", task: "word_update_toc", fields: [] },
         ],
         note: "Số trang trong mục lục được Word/LibreOffice tính lại khi mở file.",
       },
@@ -253,7 +253,7 @@ export const SECTIONS: readonly Section[] = [
         description: "Chuẩn hoá 4 cấp Heading theo Nghị định 30/2020/NĐ-CP.",
         family: "word",
         fields: [],
-        actions: [{ label: "⚡ Cập nhật Style Heading", task: "word_nd30_headings", primary: true }],
+        actions: [{ label: "Cập nhật Style Heading", task: "word_nd30_headings", primary: true }],
         note: "Heading 1: IN HOA, ĐẬM, ĐỨNG (Phần/Chương) · Heading 2: Chữ thường, ĐẬM, ĐỨNG (Mục 1, 2...) · Heading 3: Chữ thường, ĐẬM, NGHIÊNG (a, b...) · Heading 4: Chữ thường, NGHIÊNG.",
       },
       {
@@ -270,15 +270,15 @@ export const SECTIONS: readonly Section[] = [
             key: "style",
             label: "Kiểu ngoặc kép",
             options: [
-              ["curly", "❝❞ Dấu móc “...” (VB Hành chính)"],
-              ["straight", "\" Dấu nháy \"...\" (VB Đảng)"],
+              ["curly", "Dấu móc “...” (VB Hành chính)"],
+              ["straight", "Dấu nháy \"...\" (VB Đảng)"],
             ],
             def: "curly",
           },
         ],
         actions: [
-          { label: "🧹 Sửa lỗi đã chọn", task: "word_fix", primary: true, fields: ["lineBreaks", "whitespace", "splitTables"] },
-          { label: "❝❞ Đổi ngoặc kép", task: "word_quotes", fields: ["style"] },
+          { label: "Sửa lỗi đã chọn", task: "word_fix", primary: true, fields: ["lineBreaks", "whitespace", "splitTables"] },
+          { label: "Đổi ngoặc kép", task: "word_quotes", fields: ["style"] },
         ],
       },
       {
@@ -286,15 +286,15 @@ export const SECTIONS: readonly Section[] = [
         title: "Bảo mật - Thông tin",
         description: "Tác giả, tiêu đề, xoá thông tin cá nhân, khoá chỉ xem.",
         family: "word",
-        fields: SECURITY_FIELDS("📝 Chỉ khoá Header/Footer (vẫn sửa nội dung chính)"),
-        actions: [{ label: "🔐 Áp dụng", task: "word_security", primary: true }],
+        fields: SECURITY_FIELDS("Chỉ khoá Header/Footer (vẫn sửa nội dung chính)"),
+        actions: [{ label: "Áp dụng", task: "word_security", primary: true }],
       },
     ],
   },
   {
     id: "excel",
     title: "Excel",
-    icon: "🧮",
+    icon: "",
     panels: [
       {
         id: "excel-page-numbers",
@@ -322,8 +322,8 @@ export const SECTIONS: readonly Section[] = [
           { kind: "check", key: "differentFirst", label: "Trang đầu khác biệt", def: false },
         ],
         actions: [
-          { label: "➕ Thêm số trang", task: "excel_page_numbers", primary: true, build: (v) => ({ ...v, remove: false }) },
-          { label: "🗑️ Xoá số trang", task: "excel_page_numbers", danger: true, build: (v) => ({ ...v, remove: true }) },
+          { label: "Thêm số trang", task: "excel_page_numbers", primary: true, build: (v) => ({ ...v, remove: false }) },
+          { label: "Xoá số trang", task: "excel_page_numbers", danger: true, build: (v) => ({ ...v, remove: true }) },
         ],
       },
       {
@@ -373,8 +373,8 @@ export const SECTIONS: readonly Section[] = [
           { kind: "check", key: "allSheets", label: "Áp dụng tất cả các Sheet", def: true },
         ],
         actions: [
-          { label: "✅ Áp dụng trang in", task: "excel_print_setup", primary: true },
-          { label: "🔄 Khôi phục mặc định in", task: "excel_reset_print", danger: true, build: (v) => ({ all_sheets: v["allSheets"] }) },
+          { label: "Áp dụng trang in", task: "excel_print_setup", primary: true },
+          { label: "Khôi phục mặc định in", task: "excel_reset_print", danger: true, build: (v) => ({ all_sheets: v["allSheets"] }) },
         ],
       },
       {
@@ -388,8 +388,8 @@ export const SECTIONS: readonly Section[] = [
           { kind: "check", key: "unusedStyles", label: "Xoá style thừa không dùng", def: true },
         ],
         actions: [
-          { label: "📅 Ngày tháng → dd/mm/yyyy", task: "excel_normalize_dates", fields: [] },
-          { label: "🧹 Dọn file", task: "excel_cleanup", primary: true },
+          { label: "Ngày tháng → dd/mm/yyyy", task: "excel_normalize_dates", fields: [] },
+          { label: "Dọn file", task: "excel_cleanup", primary: true },
         ],
       },
       {
@@ -397,15 +397,15 @@ export const SECTIONS: readonly Section[] = [
         title: "Bảo mật - Thông tin",
         description: "Tác giả, tiêu đề, xoá thông tin cá nhân, khoá sheet/workbook.",
         family: "excel",
-        fields: SECURITY_FIELDS("🧱 Chỉ khoá cấu trúc workbook (không thêm/xoá sheet)"),
-        actions: [{ label: "🔐 Áp dụng", task: "excel_security", primary: true }],
+        fields: SECURITY_FIELDS("Chỉ khoá cấu trúc workbook (không thêm/xoá sheet)"),
+        actions: [{ label: "Áp dụng", task: "excel_security", primary: true }],
       },
     ],
   },
   {
     id: "chung",
     title: "Đổi mã - Macro",
-    icon: "🔤",
+    icon: "",
     panels: [
       {
         id: "encoding",
@@ -418,7 +418,7 @@ export const SECTIONS: readonly Section[] = [
           { kind: "check", key: "changeFont", label: "Đổi font theo bảng mã (.VnTime → Times New Roman...)", def: true },
           { kind: "font", key: "unicodeFont", label: "Font Unicode", def: "Times New Roman" },
         ],
-        actions: [{ label: "🔁 Đổi bảng mã", task: "convert_encoding", primary: true }],
+        actions: [{ label: "Đổi bảng mã", task: "convert_encoding", primary: true }],
       },
       {
         id: "case",
@@ -426,7 +426,7 @@ export const SECTIONS: readonly Section[] = [
         description: "Đổi chữ hoa/thường cho toàn bộ chữ trong file (Unicode).",
         family: "any",
         fields: [{ kind: "select", key: "mode", label: "Kiểu", options: CASE_MODES, def: "sentence" }],
-        actions: [{ label: "Aa Đổi chữ", task: "change_case", primary: true }],
+        actions: [{ label: "Đổi chữ hoa/thường", task: "change_case", primary: true }],
       },
       {
         id: "macros",
@@ -434,7 +434,7 @@ export const SECTIONS: readonly Section[] = [
         description: "Gỡ toàn bộ macro VBA: .docm → .docx, .xlsm → .xlsx. Dùng khi file nhiễm virus macro.",
         family: "any",
         fields: [],
-        actions: [{ label: "🛡️ Gỡ macro", task: "remove_macros", primary: true }],
+        actions: [{ label: "Gỡ macro", task: "remove_macros", primary: true }],
         note: "Áp dụng cho cả file Word và Excel có macro.",
       },
     ],

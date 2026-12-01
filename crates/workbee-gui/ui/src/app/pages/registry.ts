@@ -1,0 +1,161 @@
+// Danh mục trang/công cụ: một nguồn cho thanh điều hướng, ô tìm kiếm và trang chủ.
+// Thêm trang: thêm một mục vào PAGES và component vào PAGE_COMPONENTS (src/app/pages/index.tsx).
+import type { IconName } from "../icons";
+
+export type Tone = "blue" | "green" | "red" | "yellow" | "purple" | "teal" | "gray";
+
+export interface PageMeta {
+  id: string;
+  title: string;
+  /** Mô tả ngắn hiện trên thẻ trang chủ và đầu trang. */
+  description: string;
+  icon: IconName;
+  tone: Tone;
+  group: string;
+  /** Từ khoá tìm kiếm thêm (không dấu cũng được). */
+  keywords: string;
+}
+
+export const GROUPS: readonly string[] = ["Văn bản", "Bảng tính", "PDF & ảnh", "Tiếng Việt", "Tệp", "Hệ thống"];
+
+export const PAGES: readonly PageMeta[] = [
+  {
+    id: "word",
+    title: "Định dạng Word",
+    description: "Font, lề, số trang, xoay trang, mục lục, Heading NĐ30, sửa lỗi, bảo mật.",
+    icon: "description",
+    tone: "blue",
+    group: "Văn bản",
+    keywords: "word docx font le kho giay so trang muc luc heading section xoay ngang bao mat khoa",
+  },
+  {
+    id: "nd30",
+    title: "Thể thức NĐ30",
+    description: "Soát thể thức văn bản hành chính theo Nghị định 30 và tự sửa lỗi.",
+    icon: "fact_check",
+    tone: "green",
+    group: "Văn bản",
+    keywords: "nghi dinh 30 the thuc kiem tra quoc hieu tieu ngu",
+  },
+  {
+    id: "templates",
+    title: "Mẫu văn bản",
+    description: "Quyết định, Công văn, Tờ trình, Báo cáo… đúng thể thức, điền sẵn thông tin.",
+    icon: "library_books",
+    tone: "purple",
+    group: "Văn bản",
+    keywords: "mau quyet dinh cong van to trinh bao cao ke hoach thong bao bien ban giay moi hop dong",
+  },
+  {
+    id: "mail-merge",
+    title: "Trộn thư",
+    description: "Danh sách Excel + mẫu Word → giấy mời, giấy khen, phiếu lương hàng loạt.",
+    icon: "mail",
+    tone: "yellow",
+    group: "Văn bản",
+    keywords: "tron thu mail merge giay moi giay khen hang loat",
+  },
+  {
+    id: "compare",
+    title: "So sánh văn bản",
+    description: "Tìm chỗ khác nhau giữa hai bản, xuất bản so sánh Track Changes, đếm từ.",
+    icon: "difference",
+    tone: "teal",
+    group: "Văn bản",
+    keywords: "so sanh khac nhau diff track changes dem tu",
+  },
+  {
+    id: "excel",
+    title: "Trang in Excel",
+    description: "Số trang, vừa khổ giấy, lặp tiêu đề, ngày dd/mm/yyyy, dọn file, khoá.",
+    icon: "table_chart",
+    tone: "green",
+    group: "Bảng tính",
+    keywords: "excel xlsx trang in so trang ngay thang khoa sheet",
+  },
+  {
+    id: "excel-tools",
+    title: "Excel nâng cao",
+    description: "Tách họ tên, chuẩn hoá SĐT, tô trùng, gộp/tách file và sheet, nén ảnh.",
+    icon: "dataset",
+    tone: "green",
+    group: "Bảng tính",
+    keywords: "tach ho ten ghep cot so dien thoai trung cccd tuoi gop tach sheet an nen anh",
+  },
+  {
+    id: "pdf",
+    title: "PDF",
+    description: "Sang PDF, gộp, tách, xoay, đánh số trang, nén, chữ chìm.",
+    icon: "picture_as_pdf",
+    tone: "red",
+    group: "PDF & ảnh",
+    keywords: "pdf gop tach nen chu chim watermark so trang xoay",
+  },
+  {
+    id: "ocr",
+    title: "Nhận dạng chữ (OCR)",
+    description: "Ảnh chụp, bản scan → Word, TXT hoặc PDF tìm kiếm được.",
+    icon: "document_scanner",
+    tone: "red",
+    group: "PDF & ảnh",
+    keywords: "ocr scan anh chu nhan dang tesseract",
+  },
+  {
+    id: "encoding",
+    title: "Đổi mã & macro",
+    description: "TCVN3, VNI ↔ Unicode cho cả file, chữ hoa/thường, gỡ macro virus.",
+    icon: "translate",
+    tone: "blue",
+    group: "Tiếng Việt",
+    keywords: "doi ma tcvn3 vni unicode font chu hoa thuong macro virus",
+  },
+  {
+    id: "text",
+    title: "Chữ tiếng Việt",
+    description: "Đổi bảng mã, đọc số thành chữ, tách họ tên, sắp xếp tên, bỏ dấu.",
+    icon: "text_fields",
+    tone: "blue",
+    group: "Tiếng Việt",
+    keywords: "doc so thanh chu bo dau sap xep ten ngay thang chu hoa",
+  },
+  {
+    id: "convert",
+    title: "Chuyển đổi tệp",
+    description: "Ảnh, âm thanh, video, văn bản, file nén: đổi định dạng, nén, đổi cỡ.",
+    icon: "swap_horiz",
+    tone: "teal",
+    group: "Tệp",
+    keywords: "chuyen doi anh video am thanh nen zip giai nen webp mp4 mp3",
+  },
+  {
+    id: "rename",
+    title: "Đổi tên hàng loạt",
+    description: "Đặt tên theo mẫu, số thứ tự, bỏ dấu, tìm/thay, hoàn tác được.",
+    icon: "drive_file_rename",
+    tone: "gray",
+    group: "Tệp",
+    keywords: "doi ten hang loat rename so thu tu",
+  },
+  {
+    id: "system",
+    title: "Office & hệ thống",
+    description: "Font Tiểu học, từ điển chính tả, add-in, Normal.dotm, bật macro, dọn virus.",
+    icon: "build_circle",
+    tone: "gray",
+    group: "Hệ thống",
+    keywords: "font tieu hoc tu dien chinh ta add-in normal macro protected view virus",
+  },
+  {
+    id: "settings",
+    title: "Cài đặt",
+    description: "Chất lượng, thư mục lưu, menu chuột phải, giao diện sáng/tối.",
+    icon: "settings",
+    tone: "gray",
+    group: "Hệ thống",
+    keywords: "cai dat chat luong thu muc menu chuot phai giao dien",
+  },
+];
+
+export function pageById(id: string): PageMeta | undefined {
+  return PAGES.find((p) => p.id === id);
+}

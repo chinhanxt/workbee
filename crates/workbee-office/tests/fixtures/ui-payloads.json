@@ -1,7 +1,7 @@
 [
  {
   "panel": "word-format",
-  "label": "✔️ Áp dụng định dạng",
+  "label": "Áp dụng định dạng",
   "task": {
    "kind": "word_format",
    "font": "Times New Roman",
@@ -24,7 +24,7 @@
  },
  {
   "panel": "word-page-numbers",
-  "label": "🔢 Đánh số trang",
+  "label": "Đánh số trang",
   "task": {
    "kind": "word_page_numbers",
    "position": "top_center",
@@ -41,28 +41,28 @@
  },
  {
   "panel": "word-page-numbers",
-  "label": "🗑 Xoá số trang",
+  "label": "Xoá số trang",
   "task": {
    "kind": "word_remove_page_numbers"
   }
  },
  {
   "panel": "word-page-numbers",
-  "label": "✂ Xoá tất cả Section",
+  "label": "Xoá tất cả Section",
   "task": {
    "kind": "word_remove_sections"
   }
  },
  {
   "panel": "word-page-numbers",
-  "label": "📊 Đếm Section",
+  "label": "Đếm Section",
   "task": {
    "kind": "word_count_sections"
   }
  },
  {
   "panel": "word-orientation",
-  "label": "🔄 Đổi hướng toàn bộ",
+  "label": "Đổi hướng toàn bộ",
   "task": {
    "kind": "word_orientation",
    "orientation": "portrait",
@@ -76,7 +76,7 @@
  },
  {
   "panel": "word-orientation",
-  "label": "📐 Xoay trang đã chọn",
+  "label": "Xoay trang đã chọn",
   "task": {
    "kind": "word_rotate_pages",
    "pages": "2",
@@ -91,14 +91,14 @@
  },
  {
   "panel": "word-orientation",
-  "label": "↩ Về dọc + xoá Section",
+  "label": "Về dọc + xoá Section",
   "task": {
    "kind": "word_reset_orientation"
   }
  },
  {
   "panel": "word-toc",
-  "label": "📚 Áp dụng",
+  "label": "Áp dụng",
   "task": {
    "kind": "word_header_toc",
    "header": "UBND TỈNH X",
@@ -111,21 +111,21 @@
  },
  {
   "panel": "word-toc",
-  "label": "🔄 Cập nhật mục lục",
+  "label": "Cập nhật mục lục",
   "task": {
    "kind": "word_update_toc"
   }
  },
  {
   "panel": "word-nd30",
-  "label": "⚡ Cập nhật Style Heading",
+  "label": "Cập nhật Style Heading",
   "task": {
    "kind": "word_nd30_headings"
   }
  },
  {
   "panel": "word-fix",
-  "label": "🧹 Sửa lỗi đã chọn",
+  "label": "Sửa lỗi đã chọn",
   "task": {
    "kind": "word_fix",
    "lineBreaks": true,
@@ -135,7 +135,7 @@
  },
  {
   "panel": "word-fix",
-  "label": "❝❞ Đổi ngoặc kép",
+  "label": "Đổi ngoặc kép",
   "task": {
    "kind": "word_quotes",
    "style": "curly"
@@ -143,7 +143,7 @@
  },
  {
   "panel": "word-security",
-  "label": "🔐 Áp dụng",
+  "label": "Áp dụng",
   "task": {
    "kind": "word_security",
    "author": "Phòng HC",
@@ -155,7 +155,7 @@
  },
  {
   "panel": "excel-page-numbers",
-  "label": "➕ Thêm số trang",
+  "label": "Thêm số trang",
   "task": {
    "kind": "excel_page_numbers",
    "position": "bottom_center",
@@ -170,7 +170,7 @@
  },
  {
   "panel": "excel-page-numbers",
-  "label": "🗑️ Xoá số trang",
+  "label": "Xoá số trang",
   "task": {
    "kind": "excel_page_numbers",
    "position": "bottom_center",
@@ -185,7 +185,7 @@
  },
  {
   "panel": "excel-print",
-  "label": "✅ Áp dụng trang in",
+  "label": "Áp dụng trang in",
   "task": {
    "kind": "excel_print_setup",
    "orientation": null,
@@ -207,7 +207,7 @@
  },
  {
   "panel": "excel-print",
-  "label": "🔄 Khôi phục mặc định in",
+  "label": "Khôi phục mặc định in",
   "task": {
    "kind": "excel_reset_print",
    "all_sheets": true
@@ -215,14 +215,14 @@
  },
  {
   "panel": "excel-dates",
-  "label": "📅 Ngày tháng → dd/mm/yyyy",
+  "label": "Ngày tháng → dd/mm/yyyy",
   "task": {
    "kind": "excel_normalize_dates"
   }
  },
  {
   "panel": "excel-dates",
-  "label": "🧹 Dọn file",
+  "label": "Dọn file",
   "task": {
    "kind": "excel_cleanup",
    "hiddenNames": true,
@@ -232,7 +232,7 @@
  },
  {
   "panel": "excel-security",
-  "label": "🔐 Áp dụng",
+  "label": "Áp dụng",
   "task": {
    "kind": "excel_security",
    "author": "Phòng HC",
@@ -244,7 +244,7 @@
  },
  {
   "panel": "encoding",
-  "label": "🔁 Đổi bảng mã",
+  "label": "Đổi bảng mã",
   "task": {
    "kind": "convert_encoding",
    "from": "tcvn3",
@@ -255,7 +255,7 @@
  },
  {
   "panel": "case",
-  "label": "Aa Đổi chữ",
+  "label": "Đổi chữ hoa/thường",
   "task": {
    "kind": "change_case",
    "mode": "sentence"
@@ -263,7 +263,7 @@
  },
  {
   "panel": "macros",
-  "label": "🛡️ Gỡ macro",
+  "label": "Gỡ macro",
   "task": {
    "kind": "remove_macros"
   }
