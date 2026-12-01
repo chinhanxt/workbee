@@ -3,7 +3,7 @@ import "../design/pages-admin.css";
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect } from "preact/hooks";
 import { signal } from "@preact/signals";
-import { DATA_EXTENSIONS, defaultPattern, dirName, extensionOf, FILTER_LABELS, joinPath, missingFields, WORD_EXTENSIONS, type FieldInfo } from "../../views/admin-logic";
+import { DATA_EXTENSIONS, defaultPattern, dirName, extensionOf, FILTER_LABELS, joinPath, missingFields, WORD_EXTENSIONS, type FieldInfo } from "../lib/admin-logic";
 import { ActionBar } from "../components/feedback";
 import { SingleFile, useDrop } from "../components/files";
 import { Button, Icon, IconButton, NumberInput, Notice, PageHead, Panel, Segmented, Select, Skeleton, TextInput } from "../components/ui";

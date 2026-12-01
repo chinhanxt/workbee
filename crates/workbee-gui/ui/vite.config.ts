@@ -1,11 +1,9 @@
 import { fileURLToPath } from "node:url";
-import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
 // Each Tauri window loads its own HTML entry; listing them explicitly keeps
 // the build from silently dropping a page that is not reachable by imports.
 export default defineConfig({
-  plugins: [tailwindcss()],
   build: {
     outDir: "dist",
     emptyOutDir: true,

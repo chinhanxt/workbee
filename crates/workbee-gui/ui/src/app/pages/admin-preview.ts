@@ -1,5 +1,5 @@
 // Logic thuần cho phần xem trước của Trộn thư và Mẫu văn bản (khớp cách lõi Rust dựng văn bản).
-import { fieldKey } from "../../views/admin-logic";
+import { fieldKey } from "../lib/admin-logic";
 
 /** Ký tự không được có trong tên tệp trên Windows. */
 const FORBIDDEN = /[<>:"/\\|?*\u0000-\u001f]/g;

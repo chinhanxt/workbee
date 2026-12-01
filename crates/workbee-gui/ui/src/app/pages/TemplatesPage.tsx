@@ -3,7 +3,7 @@ import "../design/pages-admin.css";
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { signal } from "@preact/signals";
-import { pickRemembered, QUYEN_HAN, TEMPLATE_FIELD_LABELS } from "../../views/admin-logic";
+import { pickRemembered, QUYEN_HAN, TEMPLATE_FIELD_LABELS } from "../lib/admin-logic";
 import { ActionBar } from "../components/feedback";
 import { Button, Notice, PageHead, Panel, Select, Skeleton, TextInput, ToolGlyph, ripple } from "../components/ui";
 import type { IconName } from "../icons";

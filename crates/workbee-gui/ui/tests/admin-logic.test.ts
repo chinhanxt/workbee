@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { defaultPattern, dirName, fieldKey, groupIssues, joinPath, missingFields, pickRemembered, type Issue } from "../src/views/admin-logic";
+import { defaultPattern, dirName, fieldKey, groupIssues, joinPath, missingFields, pickRemembered, type Issue } from "../src/app/lib/admin-logic";
 
 describe("fieldKey", () => {
   it("khớp tên trường MERGEFIELD với tên cột như lõi Rust", () => {

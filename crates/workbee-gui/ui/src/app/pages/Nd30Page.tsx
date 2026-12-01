@@ -3,7 +3,7 @@ import "../design/pages-admin.css";
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { signal } from "@preact/signals";
-import { extensionOf, groupIssues, WORD_EXTENSIONS, type Issue, type Level } from "../../views/admin-logic";
+import { extensionOf, groupIssues, WORD_EXTENSIONS, type Issue, type Level } from "../lib/admin-logic";
 import { ActionBar, JobResults } from "../components/feedback";
 import { FileIcon, filesOf, FilePicker, type PickedFile } from "../components/files";
 import { Button, Checkbox, Dialog, EmptyState, Icon, IconButton, Notice, PageHead, Panel, Segmented, Skeleton } from "../components/ui";
