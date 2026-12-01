@@ -27,6 +27,8 @@ pub fn reply<T: Serialize>(value: T) -> Result<serde_json::Value> {
 /// Chạy công cụ `name`. Thêm công cụ mới: thêm một nhánh `"tên" => module::run(args(name, value)?, ctx).and_then(reply)`.
 pub fn run_tool(name: &str, value: serde_json::Value, ctx: &mut ToolContext<'_>) -> Result<serde_json::Value> {
     let _ = (&value, &ctx);
+    // WHY allow: mỗi công cụ mới thêm một nhánh vào đây; khi còn ít nhánh clippy coi match là thừa.
+    #[allow(clippy::match_single_binding)]
     match name {
         _ => Err(OfficeError::Invalid(format!("Không có công cụ {name}."))),
     }
