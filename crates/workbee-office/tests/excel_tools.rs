@@ -13,6 +13,7 @@ fn tool(name: &str, args: Json) -> Result<Json, String> {
     let mut progress = |_: usize, _: usize| {};
     let cancelled = || false;
     let mut ctx = ToolContext {
+        log: None,
         item: None,
         progress: &mut progress,
         cancelled: &cancelled,

@@ -1,5 +1,6 @@
 // Office & hệ thống: font Tiểu học, add-in, macro, tuỳ chọn Office, Normal.dotm, từ điển, dọn virus macro.
 // Lõi: crates/workbee-office/src/system (SystemAction, capabilities) qua lệnh office_system / office_capabilities.
+import { AddonList } from "../components/addons";
 import "../design/pages-excel.css";
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
@@ -355,6 +356,12 @@ export function SystemPage({ meta }: { meta: PageMeta }): JSX.Element {
           </span>
         </div>
       )}
+      <section class="stack stack--sm">
+        <h2 class="section-title">Thành phần bổ sung</h2>
+        <p class="t-body-sm muted">Một số việc cần chương trình miễn phí bên ngoài. Bấm Cài đặt, Workbee tự tải và cài đúng cách cho máy này.</p>
+        <AddonList />
+      </section>
+
       <section class="stack stack--sm">
         <h2 class="section-title">Cài đặt cho máy</h2>
         <div class="set-list">

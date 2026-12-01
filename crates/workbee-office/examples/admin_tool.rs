@@ -16,6 +16,7 @@ fn main() {
     let mut progress = |_: usize, _: usize| {};
     let cancelled = || false;
     let mut ctx = workbee_office::tools::ToolContext {
+        log: None,
         item: None,
         progress: &mut progress,
         cancelled: &cancelled,

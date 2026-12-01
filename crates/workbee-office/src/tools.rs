@@ -13,9 +13,18 @@ pub struct ToolContext<'a> {
     pub cancelled: &'a dyn Fn() -> bool,
     /// Nhận kết quả từng file ngay khi xong (giao diện hiện dần, không chờ cả lô). `None`: không cần.
     pub item: Option<&'a mut dyn FnMut(&crate::task::FileReport)>,
+    /// Nhận từng dòng nhật ký của việc dài (cài thành phần...). `None`: không cần.
+    pub log: Option<&'a mut dyn FnMut(&str)>,
 }
 
 impl ToolContext<'_> {
+    /// Gửi một dòng nhật ký cho giao diện (nếu có người nghe).
+    pub fn log_line(&mut self, line: &str) {
+        if let Some(sink) = self.log.as_mut() {
+            sink(line);
+        }
+    }
+
     /// Báo kết quả một file cho giao diện (nếu có người nghe).
     pub fn emit(&mut self, report: &crate::task::FileReport) {
         if let Some(sink) = self.item.as_mut() {
@@ -83,6 +92,9 @@ pub fn run_tool(
         "rename_preview" => crate::rename::run_preview(args(name, value)?, ctx).and_then(reply),
         "rename_apply" => crate::rename::run_apply(args(name, value)?, ctx).and_then(reply),
         "rename_undo" => crate::rename::run_undo(value, ctx).and_then(reply),
+        // Thành phần bổ sung: dò và cài bằng một nút
+        "deps_status" => reply(crate::deps::status()),
+        "deps_install" => crate::deps::install(args(name, value)?, ctx).and_then(reply),
         _ => Err(OfficeError::Invalid(format!("Không có công cụ {name}."))),
     }
 }

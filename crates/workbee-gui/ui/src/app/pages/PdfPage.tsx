@@ -1,15 +1,16 @@
 // PDF: sang PDF, gộp, tách/xoay/xoá/trích trang, đánh số trang, nén, chữ chìm (Word + PDF).
 import "../design/pages-docs.css";
 import type { JSX } from "preact";
-import { useEffect, useState } from "preact/hooks";
+import { useEffect } from "preact/hooks";
 import { signal } from "@preact/signals";
+import { InstallButton } from "../components/addons";
 import { ActionBar, JobResults } from "../components/feedback";
 import { filesOf, FilePicker, type PickedFile } from "../components/files";
-import { Button, Icon, IconButton, NumberInput, PageHead, Panel, Segmented, Select, Switch, Tabs, TextInput, Notice, type TabItem } from "../components/ui";
+import { Button, Icon, NumberInput, PageHead, Panel, Segmented, Select, Switch, Tabs, TextInput, Notice, type TabItem } from "../components/ui";
+import { depsVersion } from "../lib/deps";
 import { errorText, tool, type FileReport } from "../lib/ipc";
 import { job, runTool } from "../lib/job";
-import { toast } from "../lib/store";
-import { extractCommands, firstUrl, hasExtension, humanSize, parseCompressMessage, sizeToBytes, watermarkPreviewSize, type CompressInfo } from "./docs-logic";
+import { hasExtension, humanSize, parseCompressMessage, sizeToBytes, watermarkPreviewSize, type CompressInfo } from "./docs-logic";
 import type { PageMeta } from "./registry";
 
 interface EngineStatus {
@@ -56,8 +57,8 @@ const numberOpts = signal({ position: "bottom_center", format: "trang_x_y", font
 const compressOpts = signal({ level: "medium", useGhostscript: true });
 const watermarkOpts = signal({ text: "BẢN NHÁP", opacity: "0.2", color: "#808080", fontSize: 0 });
 
-function loadEngines(): void {
-  if (enginesRequested) return;
+function loadEngines(force: boolean = false): void {
+  if (enginesRequested && !force) return;
   enginesRequested = true;
   void tool<EngineStatus>("pdf_engines", {})
     .then((status) => (engines.value = status))
@@ -92,40 +93,16 @@ async function runSplit(paths: readonly string[], ranges: string): Promise<void>
 
 // ------------------------------------------------------------------ Dải trạng thái bộ máy
 
-function EngineChip({ label, ok, hint }: { label: string; ok: boolean; hint?: string }): JSX.Element {
+function EngineChip({ label, ok }: { label: string; ok: boolean }): JSX.Element {
   return (
-    <span class={`chip ${ok ? "chip--status-ok" : "chip--status-missing"}`} title={ok ? `${label}: đã có` : hint}>
+    <span class={`chip ${ok ? "chip--status-ok" : "chip--status-missing"}`} title={ok ? `${label}: đã có` : `${label}: chưa cài`}>
       <Icon name={ok ? "check" : "remove"} />
       {label}
     </span>
   );
 }
 
-function InstallHint({ hint }: { hint: string }): JSX.Element {
-  const { segments, commands } = extractCommands(hint);
-  const url: string | null = firstUrl(hint);
-  return (
-    <div class="install-hint">
-      <p class="t-body-sm muted">
-        {segments.map((s, i) => (s.code ? <code key={i}>{s.text}</code> : <span key={i}>{s.text}</span>))}
-      </p>
-      {commands.map((c) => (
-        <div key={c} class="cmd-block">
-          <code>{c}</code>
-          <IconButton icon="content_copy" label="Sao chép lệnh" small onClick={() => void navigator.clipboard.writeText(c).then(() => toast("Đã sao chép lệnh"))} />
-        </div>
-      ))}
-      {commands.length === 0 && url !== null && (
-        <Button variant="text" small icon="content_copy" onClick={() => void navigator.clipboard.writeText(url).then(() => toast("Đã sao chép liên kết tải về"))}>
-          Sao chép liên kết tải về
-        </Button>
-      )}
-    </div>
-  );
-}
-
 function EngineStrip(): JSX.Element {
-  const [open, setOpen] = useState<boolean>(false);
   const e: EngineStatus | null = engines.value;
   if (engineError.value !== null) return <Notice tone="error">Không dò được bộ máy PDF: {engineError.value}</Notice>;
   if (e === null) {
@@ -138,35 +115,14 @@ function EngineStrip(): JSX.Element {
     );
   }
   const office: boolean = e.msOffice.word || e.msOffice.excel || e.msOffice.powerpoint;
-  const missing: boolean = e.libreoffice === null || e.ghostscript === null;
   return (
     <div class="stack stack--sm enter-fade">
       <div class="engine-strip">
-        <EngineChip label="LibreOffice" ok={e.libreoffice !== null} hint={e.libreofficeHint} />
-        <EngineChip label="Microsoft Office" ok={office} />
-        <EngineChip label="Ghostscript" ok={e.ghostscript !== null} hint={e.ghostscriptHint} />
-        {missing && (
-          <Button variant="text" small icon={open ? "close" : "info"} onClick={() => setOpen(!open)}>
-            {open ? "Ẩn hướng dẫn" : "Hướng dẫn cài"}
-          </Button>
-        )}
+        <EngineChip label="LibreOffice" ok={e.libreoffice !== null} />
+        {e.os === "windows" && <EngineChip label="Microsoft Office" ok={office} />}
+        <EngineChip label="Ghostscript" ok={e.ghostscript !== null} />
       </div>
-      {open && (
-        <div class="panel panel--soft stack stack--sm enter-fade">
-          {e.libreoffice === null && (
-            <div class="stack stack--sm">
-              <span class="t-label">LibreOffice — chuyển Word, Excel, PowerPoint sang PDF</span>
-              <InstallHint hint={e.libreofficeHint} />
-            </div>
-          )}
-          {e.ghostscript === null && (
-            <div class="stack stack--sm">
-              <span class="t-label">Ghostscript — nén PDF mạnh hơn</span>
-              <InstallHint hint={e.ghostscriptHint} />
-            </div>
-          )}
-        </div>
-      )}
+      {!e.canConvert && <InstallButton ids={["libreoffice"]} label="Cài LibreOffice để sang PDF" />}
     </div>
   );
 }
@@ -195,9 +151,7 @@ function ConvertOptions(): JSX.Element {
           <Switch label="Excel vừa chiều ngang trang" description="Thu mọi cột của mỗi sheet vừa một trang ngang trước khi chuyển (không sửa tệp gốc)." checked={o.excelFitWidth} onChange={(v) => (convertOpts.value = { ...o, excelFitWidth: v })} />
         </div>
         {e !== null && !e.canConvert && (
-          <Notice tone="warning">
-            Máy chưa có bộ máy chuyển PDF. <InstallHint hint={e.libreofficeHint} />
-          </Notice>
+          <Notice tone="warning">Máy chưa có bộ máy chuyển Word/Excel sang PDF. Bấm “Cài LibreOffice để sang PDF” ở đầu trang, Workbee tự cài.</Notice>
         )}
       </div>
     </Panel>
@@ -317,11 +271,12 @@ function CompressOptions(): JSX.Element {
         <div class="switch-list">
           <Switch
             label="Thử thêm Ghostscript"
-            description={hasGs ? "Lấy bản nhỏ hơn giữa Workbee và Ghostscript." : "Máy chưa có Ghostscript (xem Hướng dẫn cài ở đầu trang)."}
+            description={hasGs ? "Lấy bản nhỏ hơn giữa Workbee và Ghostscript." : "Ghostscript nén mạnh hơn nữa; cài một lần là dùng được."}
             checked={o.useGhostscript && hasGs}
             onChange={(v) => (compressOpts.value = { ...o, useGhostscript: v })}
           />
         </div>
+        {!hasGs && engines.value !== null && <InstallButton ids={["ghostscript"]} label="Cài Ghostscript" variant="tonal" small />}
       </div>
     </Panel>
   );
@@ -558,7 +513,11 @@ const PICKER_TITLE: Record<Tab, string> = {
 };
 
 export function PdfPage({ meta }: { meta: PageMeta }): JSX.Element {
-  useEffect(loadEngines, []);
+  useEffect(() => loadEngines(), []);
+  // Vừa cài thêm thành phần: dò lại bộ máy để chip và nút cập nhật ngay.
+  useEffect(() => {
+    if (depsVersion.value > 0) loadEngines(true);
+  }, [depsVersion.value]);
   const t: Tab = tab.value;
   const Options = OPTIONS[t];
   const exts: readonly string[] = extensionsFor(t);
