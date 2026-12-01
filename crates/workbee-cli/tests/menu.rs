@@ -306,6 +306,16 @@ fn list_and_action_conflict_and_exit_2() {
         .code(2);
 }
 
+/// Tên socket cho test: đường dẫn tuyệt đối ngắn trên Unix (macOS giới hạn 104 ký tự và không ổn với
+/// đường dẫn tương đối), tên namespace trên Windows — giống cách app thật đặt tên.
+fn ipc_name(tag: &str) -> String {
+    if cfg!(windows) {
+        format!("workbee-cli-{tag}-{}", std::process::id())
+    } else {
+        format!("/tmp/wb-{}-{tag}.sock", std::process::id())
+    }
+}
+
 fn serve_requests(
     name: &str,
 ) -> (
@@ -342,7 +352,7 @@ fn wait_for_request(
 #[test]
 fn action_request_carries_the_action_id_and_the_paths() {
     let data = tempfile::tempdir().unwrap();
-    let name = format!("workbee-cli-action-{}", std::process::id());
+    let name = ipc_name("action");
     let (server, received) = serve_requests(&name);
     // WHY đường dẫn tuyệt đối thật: `/tmp/...` không tuyệt đối trên Windows nên bị đổi khi CLI chuẩn hoá.
     let files = [data.path().join("Ảnh 1.png"), data.path().join("b'c.png")];
@@ -428,7 +438,7 @@ fn action_that_cannot_reach_the_gui_is_reported_with_a_desktop_notification() {
 #[test]
 fn quit_sends_the_quit_request_to_a_running_gui() {
     let data = tempfile::tempdir().unwrap();
-    let name = format!("workbee-cli-quit-{}", std::process::id());
+    let name = ipc_name("quit");
     let (server, received) = serve_requests(&name);
     cargo_bin_cmd!("workbee")
         .env("WORKBEE_IPC_NAME", &name)
