@@ -99,7 +99,8 @@ export function integrationRows(report: unknown): IntegrationRow[] {
         message: typeof c["message"] === "string" ? c["message"] : "",
       };
     })
-    .filter((row) => row.status !== "not_applicable" && !HIDDEN_COMPONENTS.has(row.id))
+    // WHY bỏ "unsupported": máy không có thành phần đó (vd. menu Linux trên macOS), hiện ra chỉ gây rối.
+    .filter((row) => row.status !== "not_applicable" && row.status !== "unsupported" && !HIDDEN_COMPONENTS.has(row.id))
     .reduce<IntegrationRow[]>((rows, row) => {
       // Hai thành phần cùng một việc với người dùng (vd. hai dạng menu dự phòng) gộp thành một dòng;
       // dòng gộp chỉ "đã sẵn sàng" khi cả hai đã sẵn sàng.

@@ -1189,6 +1189,7 @@
   position: fixed;
   z-index: 70;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 6px 0;
   border-radius: var(--radius-sm);
   background: var(--surface-container-high);
@@ -1293,6 +1294,7 @@
     top: 0;
     max-height: calc(100vh - 200px);
     overflow-y: auto;
+    overflow-x: hidden;
   }
 
   .work-grid__side .dropzone:not(.dropzone--compact) {

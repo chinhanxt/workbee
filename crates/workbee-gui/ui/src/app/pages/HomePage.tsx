@@ -3,6 +3,7 @@ import type { JSX } from "preact";
 import { Icon, ToolGlyph, ripple } from "../components/ui";
 import { navigate, recent } from "../lib/store";
 import { GROUPS, PAGES, pageById, type PageMeta } from "./registry";
+import { SEARCH_SHORTCUT } from "../lib/platform";
 
 function greeting(): string {
   const hour: number = new Date().getHours();
@@ -33,7 +34,7 @@ export function HomePage(): JSX.Element {
         <h1 class="t-display">{greeting()}</h1>
         <p class="t-body muted row">
           Bạn cần xử lý tài liệu gì hôm nay? Gõ
-          <span class="search__kbd">Ctrl K</span>
+          <span class="search__kbd">{SEARCH_SHORTCUT}</span>
           để tìm nhanh một công cụ.
         </p>
       </div>

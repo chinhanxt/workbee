@@ -114,10 +114,11 @@ pub fn pdf_pages_text(path: &Path) -> Result<Vec<String>> {
         })?;
         let text = text_layer.all();
         if text.trim().is_empty() {
-            return Err(WorkbeeError::Corrupt {
-                path: path.to_path_buf(),
-                reason: format!("trang {number} không có chữ có thể chọn (bản scan), hãy dùng Đọc chữ trong ảnh"),
-            });
+            // WHY không dùng Corrupt: bản scan là file lành, chỉ chưa có lớp chữ; báo "bị hỏng" làm người dùng hiểu sai.
+            // CLI và giao diện tự thêm tên file vào đầu thông báo InvalidInput.
+            return Err(WorkbeeError::InvalidInput(format!(
+                "trang {number} không có chữ có thể chọn (bản scan), hãy dùng Đọc chữ trong ảnh"
+            )));
         }
         pages.push(text);
     }

@@ -6,6 +6,7 @@ import { score } from "../lib/search";
 import { applyTheme, navigate, route, theme, type Theme } from "../lib/store";
 import { BrandMark } from "./brand";
 import { Icon, IconButton, ToolGlyph, ripple } from "./ui";
+import { SEARCH_SHORTCUT } from "../lib/platform";
 
 export { BrandMark };
 
@@ -75,7 +76,7 @@ function SearchBox({ onNavigate }: { onNavigate: () => void }): JSX.Element {
             }
           }}
         />
-        {query !== "" ? <IconButton icon="close" label="Xoá" small onClick={() => setQuery("")} /> : <span class="search__kbd">Ctrl K</span>}
+        {query !== "" ? <IconButton icon="close" label="Xoá" small onClick={() => setQuery("")} /> : <span class="search__kbd">{SEARCH_SHORTCUT}</span>}
       </div>
       {showMenu && (
         <div class="search__menu" role="listbox">

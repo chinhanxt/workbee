@@ -71,6 +71,14 @@ fn write_file(dir: &Path, name: &str, bytes: &[u8]) -> PathBuf {
     path
 }
 
+/// Trang không có lớp chữ (bản scan) là file lành: báo InvalidInput, không nói "bị hỏng".
+fn scan_reason(error: WorkbeeError) -> String {
+    match error {
+        WorkbeeError::InvalidInput(reason) => reason,
+        other => panic!("cần lỗi InvalidInput cho bản scan, nhận được {other:?}"),
+    }
+}
+
 fn corrupt_reason(error: WorkbeeError) -> String {
     match error {
         WorkbeeError::Corrupt { reason, .. } => reason,
@@ -98,7 +106,7 @@ fn single_empty_page_reports_page_one_and_writes_nothing() {
     let path = write_file(dir.path(), "scan.pdf", &build_pdf(&[None]));
 
     let mut out = Vec::new();
-    let reason = corrupt_reason(pdf_to_text(&path, &mut out).unwrap_err());
+    let reason = scan_reason(pdf_to_text(&path, &mut out).unwrap_err());
 
     assert!(
         reason.contains("trang 1 không có chữ có thể chọn (bản scan), hãy dùng Đọc chữ trong ảnh"),
@@ -115,7 +123,7 @@ fn empty_later_page_blocks_the_whole_output() {
     let path = write_file(dir.path(), "half.pdf", &two_page_pdf(None));
 
     let mut out = Vec::new();
-    let reason = corrupt_reason(pdf_to_text(&path, &mut out).unwrap_err());
+    let reason = scan_reason(pdf_to_text(&path, &mut out).unwrap_err());
 
     assert!(
         reason.contains("trang 2 không có chữ có thể chọn (bản scan), hãy dùng Đọc chữ trong ảnh"),
@@ -202,18 +210,15 @@ fn pdf_job_writes_txt_next_to_input_and_keeps_source() {
 }
 
 #[test]
-fn pdf_job_page_without_text_is_corrupt_with_real_path_and_no_output() {
+fn pdf_job_page_without_text_is_reported_as_scan_and_writes_no_output() {
     let dir = tempdir().unwrap();
     let input = write_file(dir.path(), "scan.pdf", &build_pdf(&[None]));
 
     let report = run_job(&pdf_job(&input), &CancelToken::new(), &|_| {});
 
     match report.items[0].result.as_ref().unwrap_err() {
-        WorkbeeError::Corrupt { path, reason } => {
-            assert_eq!(path, &input);
-            assert!(reason.contains("trang 1"), "lý do: {reason}");
-        }
-        other => panic!("cần Corrupt, nhận được {other:?}"),
+        WorkbeeError::InvalidInput(reason) => assert!(reason.contains("trang 1"), "lý do: {reason}"),
+        other => panic!("cần InvalidInput, nhận được {other:?}"),
     }
     // WHY: chỉ còn file gốc; file tạm của lần ghi phải bị xoá, không để file TXT cụt.
     assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 1);
@@ -259,7 +264,7 @@ fn pdf_to_markdown_with_empty_page_fails_like_txt_and_writes_nothing() {
     let path = write_file(dir.path(), "scan.pdf", &two_page_pdf(None));
 
     let mut out = Vec::new();
-    let reason = corrupt_reason(pdf_to_markdown(&path, &mut out).unwrap_err());
+    let reason = scan_reason(pdf_to_markdown(&path, &mut out).unwrap_err());
     assert!(reason.contains("trang 2"), "{reason}");
     assert!(out.is_empty());
 }

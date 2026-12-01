@@ -11,6 +11,7 @@ import { Button, IconButton, Notice, NumberInput, PageHead, Segmented, Skeleton,
 import { call, errorText, pickFolder } from "../lib/ipc";
 import { installNote, integrationRows, isMissing, QUALITY_OPTIONS, validPercent, type IntegrationRow, type QualityChoice, type Settings } from "../lib/settings";
 import { applyTheme, theme, toast, type Theme } from "../lib/store";
+import { IS_MAC } from "../lib/platform";
 import type { PageMeta } from "./registry";
 
 const settings = signal<Settings | null>(null);
@@ -181,7 +182,7 @@ export function SettingsPage({ meta }: { meta: PageMeta }): JSX.Element {
         ) : integrationError.value ? (
           <Notice tone="warning">Không đọc được trạng thái tích hợp: {integrationError.value}</Notice>
         ) : integration.value !== null && integration.value.length === 0 ? (
-          <p class="t-body muted">Menu chuột phải trên máy này do Workbee tự đăng ký, không có gì cần kiểm.</p>
+          <p class="t-body muted">{IS_MAC ? "Trên Mac, mở Workbee từ Launchpad hoặc thanh Dock rồi kéo thả tệp vào cửa sổ; không cần cài thêm gì." : "Menu chuột phải trên máy này do Workbee tự đăng ký, không có gì cần kiểm."}</p>
         ) : (
           integration.value !== null && (
             <div class="set-list">
