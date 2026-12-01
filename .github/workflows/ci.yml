@@ -44,6 +44,8 @@ jobs:
 
   # WHY job riêng cho Windows: bản exe và gói Store phát hành từ đây, nên clippy và test phải chạy ở đúng nền tảng đó.
   test-windows:
+    # WHY không chạy khi push: phút Windows (×2) và macOS (×10) tốn hạn mức Actions; release.yml và PR vẫn test đủ 3 nền tảng.
+    if: github.event_name != 'push'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -66,6 +68,8 @@ jobs:
 
   # WHY job riêng cho macOS: bản .dmg phát hành từ đây; macos-latest là Apple Silicon (arm64).
   test-macos:
+    # WHY không chạy khi push: phút Windows (×2) và macOS (×10) tốn hạn mức Actions; release.yml và PR vẫn test đủ 3 nền tảng.
+    if: github.event_name != 'push'
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
