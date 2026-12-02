@@ -7,6 +7,7 @@ pub mod engine;
 pub mod http;
 pub mod images;
 pub mod media;
+pub mod more_ai;
 pub mod office_ai;
 pub mod scan;
 pub mod slides;
@@ -54,6 +55,9 @@ pub fn run_tool(name: &str, value: serde_json::Value, ctx: &mut ToolContext<'_>,
         "ai_draft" => draft::run(args(name, value)?, ctx, token).and_then(reply),
         "ai_tasks" => office_ai::tasks(args(name, value)?, ctx, token).and_then(reply),
         "ai_slides" => slides::run(args(name, value)?, ctx, token).and_then(reply),
+        "ai_diff" => more_ai::explain_diff(args(name, value)?, ctx, token).and_then(reply),
+        "ai_library" => more_ai::library(args(name, value)?, ctx, token).and_then(reply),
+        "ai_classify" => more_ai::classify(args(name, value)?, ctx, token).and_then(reply),
         "ai_word" => word::run(args(name, value)?, ctx, token).and_then(reply),
         "ai_describe" => images::describe(args(name, value)?, ctx, token).and_then(reply),
         "ai_name_images" => images::suggest_names(args(name, value)?, ctx, token).and_then(reply),

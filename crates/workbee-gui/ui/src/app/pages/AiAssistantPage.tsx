@@ -31,7 +31,7 @@ const TASKS: readonly (readonly [Task, string, IconName])[] = [
 
 const HINT: Record<Task, string> = {
   summarize: "Ý chính, việc cần làm, hạn chót và số liệu quan trọng.",
-  ask: "Hỏi bất kỳ điều gì về tài liệu; trợ lý trả lời kèm câu gốc để đối chiếu.",
+  ask: "Hỏi bất kỳ điều gì về tài liệu, hoặc chọn cả thư mục tài liệu để hỏi trên cả kho; trả lời kèm câu gốc hoặc tên tệp nguồn.",
   reply: "Đọc công văn đến, viết dự thảo công văn trả lời đúng thể thức NĐ30.",
   draft: "Gõ vài ý chính, trợ lý viết thành tệp Word đúng thể thức NĐ30: quốc hiệu, trích yếu, nội dung, nơi nhận, chữ ký.",
   rewrite: "Viết lại cho trang trọng, ngắn gọn hoặc dễ hiểu hơn.",
@@ -89,6 +89,13 @@ export function AiAssistantPage({ meta }: { meta: PageMeta }): JSX.Element {
       return;
     }
     const label: string = TASKS.find(([id]) => id === t)?.[1] ?? "Trợ lý";
+    // Hỏi trên thư mục (hoặc nhiều tệp): tìm đoạn liên quan trong cả kho rồi trả lời kèm tên tệp nguồn.
+    if (t === "ask" && text.value.trim() === "" && (files.value.some((f) => f.isDir) || files.value.length > 3)) {
+      const reply = await runAi<{ text: string }>(OWNER, "Hỏi kho tài liệu", "ai_library", { paths: files.value.map((f) => f.path), question: question.value });
+      finalText.value = reply?.text ?? null;
+      rerender((n) => n + 1);
+      return;
+    }
     const result = await runAi<{ text: string }>(OWNER, label, "ai_text", {
       task: t,
       text: text.value,
@@ -147,7 +154,7 @@ export function AiAssistantPage({ meta }: { meta: PageMeta }): JSX.Element {
               <Panel title="Tài liệu" description="Dán chữ, hoặc chọn tệp Word, Excel, PDF, ảnh chụp.">
               <div class="stack">
                 <textarea class="textarea ai-source" placeholder="Dán chữ vào đây…" value={text.value} onInput={(e) => (text.value = e.currentTarget.value)} />
-                <FilePicker list={files} extensions={EXTENSIONS} folders={false} title="Hoặc kéo thả tệp vào đây" />
+                <FilePicker list={files} extensions={EXTENSIONS} folders={t === "ask"} title={t === "ask" ? "Hoặc kéo thả tệp, cả thư mục tài liệu vào đây" : "Hoặc kéo thả tệp vào đây"} />
               </div>
             </Panel>
             )}

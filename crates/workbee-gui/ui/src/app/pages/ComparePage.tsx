@@ -4,6 +4,9 @@ import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { signal } from "@preact/signals";
 import { ActionBar } from "../components/feedback";
+import { AiOutput, hasNeed, useAiStatus } from "../components/ai";
+import { installPack, suggestedAssistant } from "../lib/ai";
+import { job, runAi } from "../lib/job";
 import { filesOf, FilePicker, SingleFile, useDrop } from "../components/files";
 import { Button, EmptyState, IconButton, Notice, PageHead, Panel, Segmented, Skeleton, Switch, Tabs, TextInput } from "../components/ui";
 import { baseName, errorText, extensionOf, pickSave, reveal, tool } from "../lib/ipc";
@@ -302,6 +305,7 @@ function CompareTab(): JSX.Element {
           <Skeleton rows={5} />
         </Panel>
       )}
+      {result.value !== null && result.value.stats.added + result.value.stats.removed + result.value.stats.changedParagraphs > 0 && <ExplainPanel />}
       {result.value !== null && <CompareResult reply={result.value} />}
       <ActionBar owner="compare" note={fileA.value === null || fileB.value === null ? "Chọn đủ bản A và bản B — so sánh chạy ngay khi đủ." : null}>
         <Button variant="outlined" icon="track_changes" disabled={!ready} onClick={() => void exportDoc()}>
@@ -410,6 +414,33 @@ function CountTab(): JSX.Element {
         </Panel>
       )}
     </>
+  );
+}
+
+
+/** Giải thích ý nghĩa các thay đổi bằng trợ lý AI (số liệu, thời hạn, trách nhiệm đổi gì). */
+function ExplainPanel(): JSX.Element {
+  const status = useAiStatus();
+  const busy: boolean = job.value?.running === true;
+  const suggested = status ? suggestedAssistant(status) : undefined;
+  return (
+    <Panel
+      title="Ý nghĩa các thay đổi"
+      description="Trợ lý đọc các chỗ khác nhau, tóm lại số liệu, thời hạn, trách nhiệm nào đổi và cần chú ý gì."
+      actions={
+        hasNeed(status, "assistant") ? (
+          <Button variant="tonal" icon="wand_stars" disabled={busy} onClick={() => void runAi("compare-ai", "Giải thích thay đổi", "ai_diff", { a: fileA.value, b: fileB.value })}>
+            Giải thích bằng AI
+          </Button>
+        ) : suggested ? (
+          <Button variant="text" icon="download" disabled={busy} onClick={() => void installPack(suggested.id)}>
+            Tải {suggested.name} để dùng
+          </Button>
+        ) : undefined
+      }
+    >
+      {job.value?.owner === "compare-ai" && <AiOutput owner="compare-ai" empty="" saveName="giai-thich-thay-doi" />}
+    </Panel>
   );
 }
 

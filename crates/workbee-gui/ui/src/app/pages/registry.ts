@@ -57,12 +57,12 @@ export const PAGES: readonly PageMeta[] = [
   },
   {
     id: "ai-tasks",
-    title: "Bảng theo dõi việc",
-    description: "Công văn, kế hoạch, thông báo → bảng Excel việc cần làm, ai làm, hạn chót, xếp theo hạn.",
+    title: "Excel bằng AI",
+    description: "Văn bản → bảng theo dõi việc cần làm, hạn chót; phân loại một cột Excel theo nhóm chuẩn.",
     icon: "checklist",
     tone: "purple",
     group: "Trợ lý AI",
-    keywords: "ai viec can lam han chot bang theo doi cong viec excel cong van ke hoach",
+    keywords: "ai viec can lam han chot bang theo doi cong viec excel cong van ke hoach phan loai cot nhom chuan hoa don vi",
   },
   {
     id: "ai-slides",
