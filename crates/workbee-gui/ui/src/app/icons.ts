@@ -183,6 +183,25 @@ import icStylusNote from "@material-symbols/svg-400/rounded/stylus_note.svg?raw"
 import icSignature from "@material-symbols/svg-400/rounded/signature.svg?raw";
 import icApproval from "@material-symbols/svg-400/rounded/approval.svg?raw";
 import icHealing from "@material-symbols/svg-400/rounded/healing.svg?raw";
+import icWandStars from "@material-symbols/svg-400/rounded/wand_stars.svg?raw";
+import icStarShine from "@material-symbols/svg-400/rounded/star_shine.svg?raw";
+import icMic from "@material-symbols/svg-400/rounded/mic.svg?raw";
+import icGraphicEq from "@material-symbols/svg-400/rounded/graphic_eq.svg?raw";
+import icSummarize from "@material-symbols/svg-400/rounded/summarize.svg?raw";
+import icForum from "@material-symbols/svg-400/rounded/forum.svg?raw";
+import icContacts from "@material-symbols/svg-400/rounded/contacts.svg?raw";
+import icContactPage from "@material-symbols/svg-400/rounded/contact_page.svg?raw";
+import icRecordVoiceOver from "@material-symbols/svg-400/rounded/record_voice_over.svg?raw";
+import icSubtitles from "@material-symbols/svg-400/rounded/subtitles.svg?raw";
+import icSpeechToText from "@material-symbols/svg-400/rounded/speech_to_text.svg?raw";
+import icRateReview from "@material-symbols/svg-400/rounded/rate_review.svg?raw";
+import icQuickReferenceAll from "@material-symbols/svg-400/rounded/quick_reference_all.svg?raw";
+import icReply from "@material-symbols/svg-400/rounded/reply.svg?raw";
+import icChat from "@material-symbols/svg-400/rounded/chat.svg?raw";
+import icDocumentSearch from "@material-symbols/svg-400/rounded/document_search.svg?raw";
+import icMemory from "@material-symbols/svg-400/rounded/memory.svg?raw";
+import icHardDrive from "@material-symbols/svg-400/rounded/hard_drive.svg?raw";
+import icDeleteForever from "@material-symbols/svg-400/rounded/delete_forever.svg?raw";
 
 export const ICONS = {
   home: icHome,
@@ -368,6 +387,25 @@ export const ICONS = {
   signature: icSignature,
   approval: icApproval,
   healing: icHealing,
+  wand_stars: icWandStars,
+  star_shine: icStarShine,
+  mic: icMic,
+  graphic_eq: icGraphicEq,
+  summarize: icSummarize,
+  forum: icForum,
+  contacts: icContacts,
+  contact_page: icContactPage,
+  record_voice_over: icRecordVoiceOver,
+  subtitles: icSubtitles,
+  speech_to_text: icSpeechToText,
+  rate_review: icRateReview,
+  quick_reference_all: icQuickReferenceAll,
+  reply: icReply,
+  chat: icChat,
+  document_search: icDocumentSearch,
+  memory: icMemory,
+  hard_drive: icHardDrive,
+  delete_forever: icDeleteForever,
 } as const;
 
 export type IconName = keyof typeof ICONS;

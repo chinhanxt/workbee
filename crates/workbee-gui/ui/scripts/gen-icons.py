@@ -22,6 +22,8 @@ compare_arrows track_changes label drag_handle pause replay bolt notifications o
 format_color_text water_drop text_rotate_up stacks table grid_on account_tree subject short_text wrap_text
 format_align_center format_align_left format_bold format_italic article contract receipt_long assignment request_quote stylus_note
 signature approval healing
+wand_stars star_shine mic graphic_eq summarize forum contacts contact_page record_voice_over subtitles speech_to_text
+rate_review quick_reference_all reply chat document_search memory hard_drive delete_forever
 """.split()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

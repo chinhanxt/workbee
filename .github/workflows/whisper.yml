@@ -1,0 +1,113 @@
+name: whisper
+# Chạy tay. Dựng bộ nghe ghi âm (whisper.cpp) chạy bằng card đồ hoạ: Linux/Windows qua Vulkan (card NVIDIA, AMD,
+# Intel; không có card thì tự về CPU), macOS qua Metal. Bản chính thức của whisper.cpp chỉ có CPU cho Linux/Windows
+# nên quá chậm cho cuộc họp dài (máy 169: CPU ~6 phút, card rời 22 giây cho 4 phút ghi âm).
+# `publish` bật thì đính kết quả vào release `whisper-<tag>-workbee.<rev>` để catalog.rs ghim URL + SHA-256.
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Số bản dựng (tăng khi dựng lại cùng tag whisper.cpp)
+        default: "1"
+      publish:
+        description: Đính kết quả vào release
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  WHISPER_TAG: v1.9.6
+  # WHY tách backend thành thư viện nạp lúc chạy: máy không có driver Vulkan vẫn mở được bộ nghe (chạy CPU)
+  # thay vì báo thiếu libvulkan và thoát.
+  CMAKE_COMMON: -DCMAKE_BUILD_TYPE=Release -DGGML_BACKEND_DL=ON -DGGML_CPU_ALL_VARIANTS=ON -DGGML_NATIVE=OFF -DBUILD_SHARED_LIBS=ON -DWHISPER_BUILD_TESTS=OFF -DWHISPER_SDL2=OFF
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    # WHY Ubuntu 22.04: glibc 2.35, cùng mức tối thiểu với gói Linux của Workbee.
+    container: ubuntu:22.04
+    steps:
+      - run: apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates cmake build-essential libvulkan-dev glslc spirv-headers glslang-tools
+      - run: git clone --depth 1 --branch "$WHISPER_TAG" https://github.com/ggml-org/whisper.cpp src
+      - run: cmake -S src -B build $CMAKE_COMMON -DGGML_VULKAN=ON -DCMAKE_INSTALL_RPATH='$ORIGIN' -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON
+      - run: cmake --build build -j 4 --target whisper-cli
+      - run: |
+          mkdir -p out/whisper
+          cp build/bin/whisper-cli out/whisper/
+          find build -name '*.so*' -exec cp -P {} out/whisper/ \;
+          cp src/LICENSE out/whisper/LICENSE
+          ls -la out/whisper
+          tar -czf whisper-linux-x64-vulkan.tar.gz -C out whisper
+          sha256sum whisper-linux-x64-vulkan.tar.gz > whisper-linux-x64-vulkan.tar.gz.sha256
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: whisper-linux
+          path: whisper-linux-x64-vulkan.tar.gz*
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    env:
+      VULKAN_VERSION: 1.4.357.0
+    steps:
+      - name: Cài Vulkan SDK (chỉ để dựng; người dùng chỉ cần driver card đồ hoạ)
+        run: |
+          curl.exe -o $env:RUNNER_TEMP/VulkanSDK-Installer.exe -L "https://sdk.lunarg.com/sdk/download/${env:VULKAN_VERSION}/windows/vulkansdk-windows-X64-${env:VULKAN_VERSION}.exe"
+          & "$env:RUNNER_TEMP\VulkanSDK-Installer.exe" --accept-licenses --default-answer --confirm-command install
+          Add-Content $env:GITHUB_ENV "VULKAN_SDK=C:\VulkanSDK\${env:VULKAN_VERSION}"
+          Add-Content $env:GITHUB_PATH "C:\VulkanSDK\${env:VULKAN_VERSION}\bin"
+      - run: git clone --depth 1 --branch $env:WHISPER_TAG https://github.com/ggml-org/whisper.cpp src
+      - run: cmake -S src -B build $env:CMAKE_COMMON.Split(' ') -DGGML_VULKAN=ON
+      - run: cmake --build build --config Release -j 4 --target whisper-cli
+      - run: |
+          New-Item -ItemType Directory -Force out/whisper | Out-Null
+          Get-ChildItem build -Recurse -Include whisper-cli.exe,*.dll | Where-Object { $_.FullName -match '\\Release\\' } | Copy-Item -Destination out/whisper
+          Copy-Item src/LICENSE out/whisper/LICENSE
+          Get-ChildItem out/whisper
+          Compress-Archive -Path out/whisper -DestinationPath whisper-windows-x64-vulkan.zip
+          (Get-FileHash -Algorithm SHA256 whisper-windows-x64-vulkan.zip).Hash.ToLower() + "  whisper-windows-x64-vulkan.zip" | Out-File -Encoding ascii whisper-windows-x64-vulkan.zip.sha256
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: whisper-windows
+          path: whisper-windows-x64-vulkan.zip*
+          if-no-files-found: error
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - run: git clone --depth 1 --branch "$WHISPER_TAG" https://github.com/ggml-org/whisper.cpp src
+      # WHY không BACKEND_DL: máy Mac nào cũng có Metal; một tệp chạy liền khối dễ ký và dễ chép.
+      - run: cmake -S src -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_METAL=ON -DGGML_METAL_EMBED_LIBRARY=ON -DWHISPER_BUILD_TESTS=OFF -DWHISPER_SDL2=OFF -DCMAKE_OSX_ARCHITECTURES=arm64
+      - run: cmake --build build -j 4 --target whisper-cli
+      - run: |
+          mkdir -p out/whisper
+          cp build/bin/whisper-cli out/whisper/
+          cp src/LICENSE out/whisper/LICENSE
+          tar -czf whisper-macos-arm64-metal.tar.gz -C out whisper
+          shasum -a 256 whisper-macos-arm64-metal.tar.gz > whisper-macos-arm64-metal.tar.gz.sha256
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: whisper-macos
+          path: whisper-macos-arm64-metal.tar.gz*
+          if-no-files-found: error
+
+  publish:
+    if: inputs.publish
+    needs: [linux, windows, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          path: out
+          merge-multiple: true
+      - run: |
+          ls -la out
+          gh release create "whisper-${WHISPER_TAG#v}-workbee.${{ inputs.revision }}" out/* --repo "$GITHUB_REPOSITORY" --prerelease \
+            --title "Bộ nghe ghi âm ${WHISPER_TAG} (Workbee, bản ${{ inputs.revision }})" \
+            --notes "whisper.cpp ${WHISPER_TAG} dựng cho Workbee: Linux/Windows chạy card đồ hoạ qua Vulkan (tự về CPU khi không có), macOS qua Metal. Xem .github/workflows/whisper.yml."
+        env:
+          GH_TOKEN: ${{ github.token }}

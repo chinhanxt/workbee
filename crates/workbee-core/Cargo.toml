@@ -14,7 +14,7 @@ thiserror = "2.0.21"
 img-parts = "0.4.1"
 infer = "0.22.0"
 natord = "1.0.9"
-pdfium-render = { version = "0.9.4", default-features = false, features = ["thread_safe", "pdfium_latest"] }
+pdfium-render = { version = "0.9.4", default-features = false, features = ["thread_safe", "pdfium_latest", "image_025"] }
 pdf-writer = "0.15.0"
 tempfile = "3.27.0"
 tracing = "0.1.44"

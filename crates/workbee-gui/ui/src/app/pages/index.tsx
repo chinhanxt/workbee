@@ -16,6 +16,9 @@ import { TemplatesPage } from "./TemplatesPage";
 import { SystemPage } from "./SystemPage";
 import { TextPage } from "./TextPage";
 import { ConvertPage } from "./ConvertPage";
+import { AiAssistantPage } from "./AiAssistantPage";
+import { AiMeetingPage } from "./AiMeetingPage";
+import { AiScanPage } from "./AiScanPage";
 
 export type PageComponent = ComponentType<{ meta: PageMeta }>;
 
@@ -35,6 +38,9 @@ export const PAGE_COMPONENTS: Record<string, PageComponent> = {
   compare: ComparePage,
   rename: RenamePage,
   convert: ConvertPage,
+  "ai-assistant": AiAssistantPage,
+  "ai-scan": AiScanPage,
+  "ai-meeting": AiMeetingPage,
 };
 
 function Pending({ meta }: { meta: PageMeta }): JSX.Element {

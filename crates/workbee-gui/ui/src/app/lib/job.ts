@@ -17,6 +17,11 @@ export interface JobState {
 
 export const job = signal<JobState | null>(null);
 
+/** Chữ trợ lý AI đang viết cho việc hiện tại (đổ dần theo sự kiện `ai-token`). */
+export const aiText = signal<{ owner: string; text: string }>({ owner: "", text: "" });
+/** Dòng trạng thái mới nhất của việc dài ("Đang đọc trang 2/5…"). */
+export const jobLog = signal<string>("");
+
 let listening: boolean = false;
 
 function patch(update: Partial<JobState>): void {
@@ -30,6 +35,12 @@ export function listenJobEvents(): void {
   void listen<{ done: number; total: number }>("office-progress", (event) => {
     if (job.value?.running) patch({ done: event.payload.done, total: event.payload.total });
   });
+  void listen<string>("ai-token", (event) => {
+    if (job.value?.running && aiText.value.owner === job.value.owner) aiText.value = { owner: job.value.owner, text: aiText.value.text + event.payload };
+  });
+  void listen<string>("office-log", (event) => {
+    if (job.value?.running) jobLog.value = event.payload;
+  });
   void listen<FileReport>("office-item", (event) => {
     const current: JobState | null = job.value;
     if (current?.running) patch({ items: [...current.items, event.payload] });
@@ -37,6 +48,7 @@ export function listenJobEvents(): void {
 }
 
 function begin(owner: string, title: string): void {
+  jobLog.value = "";
   job.value = { owner, title, running: true, done: 0, total: 0, items: [], error: null, startedAt: Date.now() };
 }
 
@@ -71,6 +83,25 @@ export async function runTool<T>(owner: string, title: string, name: string, arg
 export function asReports(value: unknown): FileReport[] | null {
   if (!Array.isArray(value)) return null;
   return value.every((v) => typeof v === "object" && v !== null && "ok" in v && "input" in v) ? (value as FileReport[]) : null;
+}
+
+/** Chạy việc AI (`ai_tool`); chữ AI viết hiện dần trong `aiText`. Trả kết quả, `null` nếu lỗi. */
+export async function runAi<T>(owner: string, title: string, name: string, args: unknown): Promise<T | null> {
+  begin(owner, title);
+  aiText.value = { owner, text: "" };
+  try {
+    const result: T = await call<T>("ai_tool", { name, args });
+    const reports: FileReport[] | null = isRecord(result) && Array.isArray(result["reports"]) ? asReports(result["reports"]) : asReports(result);
+    patch({ running: false, ...(reports ? { items: reports, done: reports.length, total: reports.length } : {}) });
+    return result;
+  } catch (error: unknown) {
+    patch({ running: false, error: errorText(error) });
+    return null;
+  }
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 export function cancelJob(): void {

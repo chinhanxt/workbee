@@ -1,6 +1,7 @@
 // Cài đặt: chất lượng, thư mục lưu, tỉ lệ đổi cỡ (lưu tự động), giao diện sáng/tối, tích hợp desktop, giới thiệu.
 // Lõi: get_settings / save_settings (crates/workbee-gui/src/commands.rs), integration_status (integration.rs).
 import { AddonList } from "../components/addons";
+import { AiPackList } from "../components/ai-packs";
 import "../design/pages-excel.css";
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
@@ -215,6 +216,12 @@ export function SettingsPage({ meta }: { meta: PageMeta }): JSX.Element {
             </div>
           )
         )}
+      </section>
+
+      <section class="stack stack--sm" id="ai">
+        <h2 class="section-title">Gói AI</h2>
+        <p class="t-body-sm muted">Trợ lý AI chạy ngay trên máy, không gửi tệp ra ngoài, dùng không cần mạng. Chỉ tải gói bạn cần.</p>
+        <AiPackList />
       </section>
 
       <section class="stack stack--sm" id="addons">

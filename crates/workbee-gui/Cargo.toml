@@ -22,6 +22,7 @@ tauri-build = "2"
 [dependencies]
 workbee-core = { path = "../workbee-core" }
 workbee-office = { path = "../workbee-office" }
+workbee-ai = { path = "../workbee-ai" }
 tauri = { version = "2.12.4", features = ["tray-icon", "image-png"] }
 tauri-plugin-single-instance = "2.5.4"
 tauri-plugin-dialog = "2"

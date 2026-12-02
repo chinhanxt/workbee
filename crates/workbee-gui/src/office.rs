@@ -119,6 +119,54 @@ pub async fn office_tool(name: String, args: serde_json::Value, app: AppHandle) 
     .await
 }
 
+/// Chữ trợ lý AI viết ra, gửi từng mẩu để giao diện hiện ngay (luồng).
+pub const AI_TOKEN_EVENT: &str = "ai-token";
+
+/// Việc AI chạy trên máy (`workbee_ai::run_tool`): dùng chung cờ chạy/dừng, tiến trình, kết quả từng file
+/// với công cụ văn phòng, thêm sự kiện `ai-token` cho chữ đang viết.
+#[tauri::command]
+pub async fn ai_tool(name: String, args: serde_json::Value, app: AppHandle) -> Result<serde_json::Value, String> {
+    blocking(move || {
+        // WHY trạng thái không giữ cờ chạy: Cài đặt hỏi trạng thái gói AI cả khi đang có việc khác chạy.
+        let _guard = if name == "ai_status" { None } else { Some(RunningGuard::acquire()?) };
+        if _guard.is_some() {
+            CANCEL.store(false, Ordering::SeqCst);
+        }
+        let mut progress = |done: usize, total: usize| {
+            if let Err(error) = app.emit(OFFICE_PROGRESS_EVENT, OfficeProgress { done, total }) {
+                tracing::warn!(%error, "không gửi được tiến trình AI");
+            }
+        };
+        let cancelled = || CANCEL.load(Ordering::SeqCst);
+        let item_app = app.clone();
+        let mut item = move |report: &FileReport| {
+            if let Err(error) = item_app.emit(OFFICE_ITEM_EVENT, report) {
+                tracing::warn!(%error, "không gửi được kết quả từng file");
+            }
+        };
+        let log_app = app.clone();
+        let mut log = move |line: &str| {
+            if let Err(error) = log_app.emit(OFFICE_LOG_EVENT, line) {
+                tracing::warn!(%error, "không gửi được nhật ký");
+            }
+        };
+        let token_app = app.clone();
+        let mut token = move |piece: &str| {
+            if let Err(error) = token_app.emit(AI_TOKEN_EVENT, piece) {
+                tracing::warn!(%error, "không gửi được chữ AI");
+            }
+        };
+        let mut ctx = workbee_office::tools::ToolContext {
+            log: Some(&mut log),
+            item: Some(&mut item),
+            progress: &mut progress,
+            cancelled: &cancelled,
+        };
+        workbee_ai::run_tool(&name, args, &mut ctx, &mut token).map_err(|error| error.to_string())
+    })
+    .await
+}
+
 /// Dừng việc văn phòng đang chạy sau file hiện tại.
 #[tauri::command]
 pub fn office_cancel() {

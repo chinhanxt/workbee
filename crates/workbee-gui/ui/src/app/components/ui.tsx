@@ -271,7 +271,8 @@ export function Tabs<T extends string>(props: { value: T; tabs: readonly TabItem
     const el: HTMLDivElement | null = host.current;
     if (el === null || mode === "menu") return;
     const row: HTMLElement | null = el.querySelector<HTMLElement>(".tabs__row");
-    if (row !== null && row.scrollWidth > el.clientWidth + 1) {
+    // WHY so với chính hàng tab: thanh tab dính đầu trang có lề đệm hai bên, khung ngoài rộng hơn chỗ hiện tab.
+    if (row !== null && row.scrollWidth > row.clientWidth + 1) {
       setMode(mode === "full" && hasIcons ? "compact" : "menu");
       return;
     }

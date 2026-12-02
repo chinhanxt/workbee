@@ -2,7 +2,7 @@ use std::io::Write;
 use std::path::Path;
 use std::sync::OnceLock;
 
-use pdfium_render::prelude::{Pdfium, PdfiumError, PdfiumInternalError};
+use pdfium_render::prelude::{PdfRenderConfig, Pdfium, PdfiumError, PdfiumInternalError};
 
 use crate::error::{WorkbeeError, Result};
 use crate::ops::markdown::pages_to_markdown;
@@ -124,3 +124,36 @@ pub fn pdf_pages_text(path: &Path) -> Result<Vec<String>> {
     }
     Ok(pages)
 }
+
+/// Số trang của PDF (để báo tiến độ trước khi dựng ảnh).
+pub fn page_count(path: &Path) -> Result<usize> {
+    let document = pdfium()?
+        .load_pdf_from_file(path, None)
+        .map_err(|error| load_error(path, error))?;
+    Ok(document.pages().len() as usize)
+}
+
+/// Dựng trang `index` (từ 0) thành ảnh có cạnh dài nhất không quá `max_side` điểm ảnh, dùng cho bộ đọc
+/// giấy tờ bằng AI. WHY từng trang: PDF scan dày trăm trang mà dựng hết một lúc thì tốn hàng GB RAM.
+pub fn render_page(path: &Path, index: usize, max_side: u32) -> Result<image::DynamicImage> {
+    let document = pdfium()?
+        .load_pdf_from_file(path, None)
+        .map_err(|error| load_error(path, error))?;
+    let pages = document.pages();
+    let page = pages.get(std::os::raw::c_int::try_from(index).unwrap_or(std::os::raw::c_int::MAX)).map_err(|error| WorkbeeError::Corrupt {
+        path: path.to_path_buf(),
+        reason: format!("không mở được trang {}: {error:?}", index + 1),
+    })?;
+    let side = i32::try_from(max_side).unwrap_or(i32::MAX);
+    let config = PdfRenderConfig::new()
+        .set_target_width(side)
+        .set_maximum_width(side)
+        .set_maximum_height(side);
+    page.render_with_config(&config)
+        .and_then(|bitmap| bitmap.as_image())
+        .map_err(|error| WorkbeeError::Corrupt {
+            path: path.to_path_buf(),
+            reason: format!("không dựng được ảnh trang {}: {error:?}", index + 1),
+        })
+}
+

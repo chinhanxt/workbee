@@ -221,6 +221,8 @@ fn shutdown_services(app: &AppHandle) {
     if let Err(reason) = state.jobs.shutdown() {
         tracing::error!(%reason, "luồng việc bị panic khi thoát");
     }
+    // WHY trước khi dừng IPC: máy chủ AI là tiến trình riêng, tắt app cứng trên Windows sẽ bỏ rơi nó.
+    workbee_ai::shutdown();
     tracing::info!("đang thoát: dừng kênh IPC");
     // WHY take: `IpcServer::shutdown` nhận quyền sở hữu, và khoá không được giữ trong lúc join.
     let server = lock_ipc_server(&state).take();
@@ -374,6 +376,7 @@ pub fn run(startup: StartupRequest) -> Result<(), String> {
             integration::integration_install,
             office::office_run,
             office::office_tool,
+            office::ai_tool,
             office::office_cancel,
             office::office_text_tool,
             office::office_system,

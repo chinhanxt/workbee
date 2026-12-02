@@ -16,9 +16,36 @@ export interface PageMeta {
   keywords: string;
 }
 
-export const GROUPS: readonly string[] = ["Văn bản", "Bảng tính", "PDF & ảnh", "Tiếng Việt", "Tệp", "Hệ thống"];
+export const GROUPS: readonly string[] = ["Trợ lý AI", "Văn bản", "Bảng tính", "PDF & ảnh", "Tiếng Việt", "Tệp", "Hệ thống"];
 
 export const PAGES: readonly PageMeta[] = [
+  {
+    id: "ai-assistant",
+    title: "Trợ lý văn bản",
+    description: "Tóm tắt, hỏi đáp, trả lời công văn, soạn, viết lại, sửa lỗi, dịch — AI chạy ngay trên máy.",
+    icon: "wand_stars",
+    tone: "purple",
+    group: "Trợ lý AI",
+    keywords: "ai tri tue nhan tao tro ly tom tat hoi dap tra loi cong van soan van ban viet lai sua loi chinh ta dich giai thich",
+  },
+  {
+    id: "ai-scan",
+    title: "Đọc giấy tờ bằng AI",
+    description: "Ảnh chụp, bản scan → Word giữ bảng; bảng → Excel; hoá đơn → bảng kê; danh thiếp → danh bạ.",
+    icon: "document_search",
+    tone: "purple",
+    group: "Trợ lý AI",
+    keywords: "ai doc giay to anh chup scan word excel bang hoa don bang ke danh thiep danh ba ocr chu viet tay",
+  },
+  {
+    id: "ai-meeting",
+    title: "Ghi âm → biên bản",
+    description: "Ghi âm, video cuộc họp → bản chép lời tiếng Việt, phụ đề và biên bản họp theo NĐ30.",
+    icon: "speech_to_text",
+    tone: "purple",
+    group: "Trợ lý AI",
+    keywords: "ai ghi am chep loi bien ban hop cuoc hop video phu de srt giong noi",
+  },
   {
     id: "word",
     title: "Định dạng Word",
@@ -148,11 +175,11 @@ export const PAGES: readonly PageMeta[] = [
   {
     id: "settings",
     title: "Cài đặt",
-    description: "Chất lượng, thư mục lưu, menu chuột phải, giao diện sáng/tối.",
+    description: "Gói AI, chất lượng, thư mục lưu, menu chuột phải, giao diện sáng/tối.",
     icon: "settings",
     tone: "gray",
     group: "Hệ thống",
-    keywords: "cai dat chat luong thu muc menu chuot phai giao dien",
+    keywords: "cai dat goi ai tai chat luong thu muc menu chuot phai giao dien",
   },
 ];
 

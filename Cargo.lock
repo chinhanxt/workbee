@@ -3377,6 +3377,7 @@ dependencies = [
  "chrono",
  "console_error_panic_hook",
  "console_log",
+ "image",
  "itertools",
  "js-sys",
  "libloading",
@@ -6169,6 +6170,25 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
 
 [[package]]
+name = "workbee-ai"
+version = "0.1.7"
+dependencies = [
+ "base64 0.22.1",
+ "flate2",
+ "image",
+ "libc",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tar",
+ "tempfile",
+ "tracing",
+ "workbee-core",
+ "workbee-office",
+ "zip",
+]
+
+[[package]]
 name = "workbee-cli"
 version = "0.1.7"
 dependencies = [
@@ -6243,6 +6263,7 @@ dependencies = [
  "url",
  "webkit2gtk",
  "windows",
+ "workbee-ai",
  "workbee-core",
  "workbee-ipc",
  "workbee-office",
