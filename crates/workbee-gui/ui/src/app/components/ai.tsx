@@ -200,8 +200,34 @@ export function Markdown({ text }: { text: string }): JSX.Element {
 
 // ------------------------------------------------------------------ khung kết quả theo luồng
 
+/** Khung kết quả khi chưa chạy: cách dùng từng bước, nhắc chạy ngay trên máy. */
+function AiEmpty({ text, steps }: { text: string; steps?: readonly string[] }): JSX.Element {
+  return (
+    <div class="ai-empty enter-fade">
+      <span class="ai-empty__art" aria-hidden="true">
+        <Icon name="wand_stars" />
+      </span>
+      <p class="t-body">{text}</p>
+      {steps && steps.length > 0 && (
+        <ol class="ai-empty__steps t-body-sm">
+          {steps.map((step, i) => (
+            <li key={i}>
+              <span class="ai-empty__num">{i + 1}</span>
+              {step}
+            </li>
+          ))}
+        </ol>
+      )}
+      <p class="ai-empty__note t-body-sm">
+        <Icon name="lock" />
+        Chạy ngay trên máy, không gửi tệp ra ngoài
+      </p>
+    </div>
+  );
+}
+
 /** Chữ AI viết cho trang `owner`: hiện dần, tự cuộn theo, kèm sao chép / lưu Word. */
-export function AiOutput(props: { owner: string; empty: string; saveName: string; final?: string | null; actions?: ComponentChildren }): JSX.Element {
+export function AiOutput(props: { owner: string; empty: string; saveName: string; final?: string | null; actions?: ComponentChildren; steps?: readonly string[] }): JSX.Element {
   const state = job.value;
   const mine: boolean = state?.owner === props.owner;
   const running: boolean = mine && state!.running;
@@ -244,7 +270,13 @@ export function AiOutput(props: { owner: string; empty: string; saveName: string
           follow.current = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
         }}
       >
-        {text ? <Markdown text={text} /> : <p class="t-body muted">{running ? "Trợ lý đang đọc tài liệu…" : props.empty}</p>}
+        {text ? (
+          <Markdown text={text} />
+        ) : running ? (
+          <p class="t-body muted">Trợ lý đang đọc tài liệu…</p>
+        ) : (
+          <AiEmpty text={props.empty} steps={props.steps} />
+        )}
         {running && <span class="ai-caret" aria-hidden="true" />}
       </div>
       {mine && !running && state!.error && <Notice tone="error">{state!.error}</Notice>}

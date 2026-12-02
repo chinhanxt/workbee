@@ -105,7 +105,7 @@ export function AiImagesPage({ meta }: { meta: PageMeta }): JSX.Element {
               </Panel>
             )}
             {m === "describe" && (
-              <Panel>
+              <Panel title="Kiểu mô tả">
                 <Segmented
                   label="Kiểu mô tả"
                   value={style.value}
@@ -119,57 +119,67 @@ export function AiImagesPage({ meta }: { meta: PageMeta }): JSX.Element {
               </Panel>
             )}
             <Panel title="Ảnh" description={m === "describe" ? "Chọn một hoặc nhiều ảnh." : "Chọn ảnh hoặc cả thư mục ảnh."}>
-              <FilePicker list={files} extensions={EXTENSIONS} folders={m !== "describe"} title="Kéo thả ảnh hoặc thư mục ảnh vào đây" />
+              <FilePicker list={files} extensions={EXTENSIONS} folders={m !== "describe"} title={m === "describe" ? "Kéo thả ảnh vào đây" : "Kéo thả ảnh hoặc thư mục ảnh vào đây"} />
             </Panel>
-            {m === "name" && plan.value.length > 0 && !busy && (
-              <Panel title={`Tên mới cho ${plan.value.length} ảnh`} description="Kiểm tra rồi bấm Đổi tên. Bỏ dòng nào không muốn đổi.">
-                <ul class="file-list">
-                  {plan.value.map((it) => (
-                    <li key={it.from} class="file-row" title={it.from}>
-                      <FileIcon path={it.to} />
-                      <div style={{ minWidth: 0 }}>
-                        <div class="file-row__name">{baseName(it.to)}</div>
-                        <div class="file-row__meta">từ {baseName(it.from)}</div>
-                      </div>
-                      <IconButton icon="close" label="Không đổi ảnh này" small onClick={() => (plan.value = plan.value.filter((x) => x !== it))} />
-                    </li>
-                  ))}
-                </ul>
-                <div class="row" style={{ marginTop: "12px" }}>
-                  <Button variant="filled" icon="drive_file_rename" onClick={() => void apply(plan.value, false)}>
-                    Đổi tên {plan.value.length} ảnh
-                  </Button>
-                </div>
-              </Panel>
-            )}
-            {m === "name" && undo.value.length > 0 && (
-              <Notice tone="success" action={<Button variant="text" small icon="undo" onClick={() => void apply(undo.value, true)}>Hoàn tác</Button>}>
-                Đã đổi tên {undo.value.length} ảnh.
-              </Notice>
-            )}
-            {m === "find" && found.value !== null && !busy && (
-              <Panel title={found.value.length > 0 ? `Tìm thấy ${found.value.length} ảnh` : "Không thấy ảnh nào khớp"}>
-                <ul class="file-list">
-                  {found.value.map((f) => (
-                    <li key={f.path} class="file-row" title={f.path}>
-                      <FileIcon path={f.path} />
-                      <div style={{ minWidth: 0 }}>
-                        <div class="file-row__name">{baseName(f.path)}</div>
-                        <div class="file-row__meta">{f.caption}</div>
-                      </div>
-                      <IconButton icon="folder_open" label="Mở thư mục chứa ảnh" small onClick={() => void reveal(f.path)} />
-                    </li>
-                  ))}
-                </ul>
-              </Panel>
-            )}
           </div>
-          <AiOutput owner={OWNER} empty="Trợ lý viết ra ở đây khi xem ảnh." saveName="mo-ta-anh" />
+          <div class="stack ai-side">
+            {!(m === "name" && plan.value.length > 0 && !busy) && (
+              <AiOutput owner={OWNER} empty="Trợ lý viết ra ở đây khi xem ảnh." saveName="mo-ta-anh" steps={m === "find" ? ["Gõ thứ cần tìm", "Chọn thư mục ảnh", "Bấm Tìm ảnh bằng mô tả"] : ["Chọn ảnh", `Bấm ${MODES.find(([id]) => id === m)?.[1] ?? ""}`]} />
+            )}
+              {m === "name" && plan.value.length > 0 && !busy && (
+                <Panel title={`Tên mới cho ${plan.value.length} ảnh`} description="Kiểm tra rồi bấm Đổi tên. Bỏ dòng nào không muốn đổi.">
+                  <ul class="file-list">
+                    {plan.value.map((it) => (
+                      <li key={it.from} class="file-row" title={it.from}>
+                        <FileIcon path={it.to} />
+                        <div style={{ minWidth: 0 }}>
+                          <div class="file-row__name">{baseName(it.to)}</div>
+                          <div class="file-row__meta">từ {baseName(it.from)}</div>
+                        </div>
+                        <IconButton icon="close" label="Không đổi ảnh này" small onClick={() => (plan.value = plan.value.filter((x) => x !== it))} />
+                      </li>
+                    ))}
+                  </ul>
+                </Panel>
+              )}
+              {m === "name" && undo.value.length > 0 && (
+                <Notice tone="success" action={<Button variant="text" small icon="undo" onClick={() => void apply(undo.value, true)}>Hoàn tác</Button>}>
+                  Đã đổi tên {undo.value.length} ảnh.
+                </Notice>
+              )}
+              {m === "find" && found.value !== null && !busy && (
+                <Panel title={found.value.length > 0 ? `Tìm thấy ${found.value.length} ảnh` : "Không thấy ảnh nào khớp"}>
+                  <ul class="file-list">
+                    {found.value.map((f) => (
+                      <li key={f.path} class="file-row" title={f.path}>
+                        <FileIcon path={f.path} />
+                        <div style={{ minWidth: 0 }}>
+                          <div class="file-row__name">{baseName(f.path)}</div>
+                          <div class="file-row__meta">{f.caption}</div>
+                        </div>
+                        <IconButton icon="folder_open" label="Mở thư mục chứa ảnh" small onClick={() => void reveal(f.path)} />
+                      </li>
+                    ))}
+                  </ul>
+                </Panel>
+              )}
+          </div>
         </div>
-        <ActionBar owner={OWNER} note={paths.length === 0 ? "Chọn ảnh." : m === "find" && query.value.trim() === "" ? "Gõ thứ cần tìm." : `${paths.length} mục`}>
-          <Button variant="filled" icon="wand_stars" disabled={busy || !ready} onClick={() => void run()}>
-            {MODES.find(([id]) => id === m)?.[1]}
-          </Button>
+        <ActionBar owner={OWNER} note={m === "name" && plan.value.length > 0 && !busy ? "Xem tên mới bên phải, bỏ dòng không muốn đổi." : paths.length === 0 ? "Chọn ảnh." : m === "find" && query.value.trim() === "" ? "Gõ thứ cần tìm." : `${paths.length} mục`}>
+          {m === "name" && plan.value.length > 0 && !busy ? (
+            <>
+              <Button variant="outlined" icon="refresh" onClick={() => void run()}>
+                Gợi ý lại
+              </Button>
+              <Button variant="filled" icon="drive_file_rename" onClick={() => void apply(plan.value, false)}>
+                Đổi tên {plan.value.length} ảnh
+              </Button>
+            </>
+          ) : (
+            <Button variant="filled" icon="wand_stars" disabled={busy || !ready} onClick={() => void run()}>
+              {MODES.find(([id]) => id === m)?.[1]}
+            </Button>
+          )}
         </ActionBar>
       </AiGate>
     </div>

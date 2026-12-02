@@ -69,9 +69,11 @@ export function AiWordPage({ meta }: { meta: PageMeta }): JSX.Element {
             <Panel title="Tệp Word" description="Tệp gốc giữ nguyên; kết quả lưu thành tệp mới cạnh tệp gốc.">
               <FilePicker list={files} extensions={EXTENSIONS} folders={false} title="Kéo thả tệp Word vào đây" />
             </Panel>
+          </div>
+          <div class="stack ai-side">
+            <AiOutput owner={OWNER} empty="Các đoạn được sửa hiện ở đây khi trợ lý làm xong từng phần." saveName="doan-da-sua" steps={["Chọn việc cần làm", "Chọn tệp Word", `Bấm ${label}`]} />
             <JobResults owner={OWNER} />
           </div>
-          <AiOutput owner={OWNER} empty="Các đoạn được sửa hiện ở đây khi trợ lý làm xong từng phần." saveName="doan-da-sua" />
         </div>
         <ActionBar owner={OWNER} note={paths.length === 0 ? "Chọn tệp Word." : `${paths.length} tệp`}>
           <Button variant="filled" icon={task.value === "translate" ? "translate" : "spellcheck"} disabled={busy || paths.length === 0} onClick={() => void runAi(OWNER, label, "ai_word", { files: paths, task: task.value, language: language.value })}>

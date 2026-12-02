@@ -266,8 +266,14 @@ pub fn run(args: WordArgs, ctx: &mut ToolContext<'_>, token: &mut dyn FnMut(&str
         })();
         match result {
             Ok(outputs) => {
-                for out in outputs {
-                    let report = FileReport { input: file.clone(), output: Some(out), ok: true, message: "Đã xử lý bằng AI".into() };
+                for (i, out) in outputs.into_iter().enumerate() {
+                    let message = match (args.task, i) {
+                        (WordTask::Proofread, 0) => "Bản đã sửa xong, dùng được ngay",
+                        (WordTask::Proofread, _) => "Bản có theo dõi thay đổi: mở bằng Word để chấp nhận hoặc bỏ từng chỗ sửa",
+                        (WordTask::Formal, _) => "Bản viết lại trang trọng",
+                        (WordTask::Translate, _) => "Bản dịch, giữ nguyên định dạng",
+                    };
+                    let report = FileReport { input: file.clone(), output: Some(out), ok: true, message: message.into() };
                     ctx.emit(&report);
                     reports.push(report);
                 }

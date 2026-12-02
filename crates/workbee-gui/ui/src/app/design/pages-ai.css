@@ -247,3 +247,90 @@
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------------- khung kết quả trống */
+.ai-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 360px;
+  margin: 28px auto 8px;
+  text-align: center;
+  color: var(--on-surface-variant);
+}
+
+.ai-empty__art {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+}
+
+.ai-empty__art svg {
+  width: 26px;
+  height: 26px;
+}
+
+.ai-empty__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.ai-empty__steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ai-empty__num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface-container-high, var(--surface-container));
+  color: var(--on-surface);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ai-empty__note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--on-surface-variant);
+  opacity: 0.8;
+}
+
+.ai-empty__note svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Ô tick chọn kết quả: lưới đều cột, không xuống dòng lộn xộn. */
+.ai-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 4px 16px;
+}
+
+/* Cột phải: bản nháp + tệp kết quả dính cùng nhau khi cuộn, mắt không phải tìm kết quả ở cột trái. */
+.ai-side {
+  position: sticky;
+  top: 12px;
+}
+
+.ai-side .ai-out {
+  position: static;
+}

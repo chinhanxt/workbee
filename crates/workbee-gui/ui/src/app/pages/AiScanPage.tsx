@@ -69,7 +69,6 @@ export function AiScanPage({ meta }: { meta: PageMeta }): JSX.Element {
             <Panel title="Ảnh hoặc PDF scan" description="Chụp thẳng, đủ sáng; điện thoại chụp là đủ.">
               <FilePicker list={files} extensions={EXTENSIONS} folders={false} title="Kéo thả ảnh hoặc PDF vào đây" />
             </Panel>
-            <JobResults owner={OWNER} />
             {out && job.value?.owner === OWNER && !job.value.running && (
               <Notice tone="success" action={<Button variant="text" small icon="folder_open" onClick={() => void reveal(out.path)}>Mở thư mục</Button>}>
                 {baseName(out.path)}: {out.rows} dòng.
@@ -77,7 +76,10 @@ export function AiScanPage({ meta }: { meta: PageMeta }): JSX.Element {
               </Notice>
             )}
           </div>
-          <AiOutput owner={OWNER} empty="Chữ AI đọc được hiện ở đây ngay khi bắt đầu." saveName="giay-to" />
+          <div class="stack ai-side">
+            <AiOutput owner={OWNER} empty="Chữ AI đọc được hiện ở đây ngay khi bắt đầu." saveName="giay-to" steps={["Chọn ảnh chụp hoặc PDF scan", `Bấm ${MODES.find(([id]) => id === m)?.[1] ?? ""}`, "Mở tệp kết quả cạnh tệp gốc"]} />
+            <JobResults owner={OWNER} />
+          </div>
         </div>
         <ActionBar owner={OWNER} note={paths.length === 0 ? "Chọn ảnh hoặc PDF." : `${paths.length} tệp`}>
           <Button variant="filled" icon="document_scanner" disabled={busy || paths.length === 0} onClick={() => void run()}>

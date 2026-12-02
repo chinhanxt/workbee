@@ -121,7 +121,7 @@ export function AiAssistantPage({ meta }: { meta: PageMeta }): JSX.Element {
         </p>
         <div class="ai-split">
           <div class="stack">
-            {(t === "ask" || t === "draft" || t === "reply" || t === "summarize" || t === "explain") && (
+            {(t === "ask" || t === "draft") && (
               <Panel>
                 {t === "draft" ? (
                   <Field label="Ý chính cần soạn">
@@ -135,21 +135,31 @@ export function AiAssistantPage({ meta }: { meta: PageMeta }): JSX.Element {
                   </Field>
                 ) : (
                   <TextInput
-                    label={t === "ask" ? "Câu hỏi" : t === "reply" ? "Ý trả lời (không bắt buộc)" : "Lưu ý thêm (không bắt buộc)"}
+                    label="Câu hỏi"
                     value={question.value}
-                    placeholder={t === "ask" ? "Hạn nộp báo cáo là ngày nào?" : t === "reply" ? "Đồng ý, sẽ gửi danh sách trước 15/12" : "Chú ý phần kinh phí"}
+                    placeholder="Hạn nộp báo cáo là ngày nào?"
                     onInput={(v) => (question.value = v)}
                   />
                 )}
               </Panel>
             )}
             {t !== "draft" && (
-            <Panel title="Tài liệu" description="Dán chữ, hoặc chọn tệp Word, Excel, PDF, ảnh chụp.">
+              <Panel title="Tài liệu" description="Dán chữ, hoặc chọn tệp Word, Excel, PDF, ảnh chụp.">
               <div class="stack">
                 <textarea class="textarea ai-source" placeholder="Dán chữ vào đây…" value={text.value} onInput={(e) => (text.value = e.currentTarget.value)} />
                 <FilePicker list={files} extensions={EXTENSIONS} folders={false} title="Hoặc kéo thả tệp vào đây" />
               </div>
             </Panel>
+            )}
+            {(t === "reply" || t === "summarize" || t === "explain") && (
+              <Panel>
+                <TextInput
+                  label={t === "reply" ? "Ý trả lời (không bắt buộc)" : "Lưu ý thêm (không bắt buộc)"}
+                  value={question.value}
+                  placeholder={t === "reply" ? "Đồng ý, sẽ gửi danh sách trước 15/12" : "Chú ý phần kinh phí"}
+                  onInput={(v) => (question.value = v)}
+                />
+              </Panel>
             )}
             {t === "draft" && (
               <Panel title="Khung văn bản" description="Khung đúng thể thức NĐ30 do Workbee dựng; chỗ để trống sẽ là dấu chấm để điền sau.">
@@ -194,7 +204,7 @@ export function AiAssistantPage({ meta }: { meta: PageMeta }): JSX.Element {
               </Panel>
             )}
           </div>
-          <AiOutput owner={OWNER} empty="Kết quả hiện ở đây ngay khi trợ lý bắt đầu viết." saveName={TASKS.find(([id]) => id === t)?.[1] ?? "ket-qua"} final={finalText.value} />
+          <AiOutput owner={OWNER} empty="Kết quả hiện ở đây ngay khi trợ lý bắt đầu viết." steps={t === "draft" ? ["Gõ các ý chính", "Chọn loại văn bản, điền cơ quan nếu muốn", "Bấm Soạn văn bản, chọn nơi lưu"] : t === "ask" ? ["Gõ câu hỏi", "Dán chữ hoặc chọn tệp", "Bấm Hỏi đáp"] : ["Dán chữ hoặc chọn tệp Word, PDF, ảnh", `Bấm ${TASKS.find(([id]) => id === t)?.[1] ?? ""}`]} saveName={TASKS.find(([id]) => id === t)?.[1] ?? "ket-qua"} final={finalText.value} />
         </div>
         <ActionBar owner={OWNER} note={ready ? null : needsQuestion && question.value.trim() === "" ? (t === "ask" ? "Gõ câu hỏi." : "Gõ các ý chính.") : "Dán chữ hoặc chọn tệp."}>
           <Button variant="filled" icon="wand_stars" disabled={busy || !ready} onClick={() => void run()}>

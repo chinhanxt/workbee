@@ -38,9 +38,9 @@ export function AiMeetingPage({ meta }: { meta: PageMeta }): JSX.Element {
             <Panel title="Ghi âm hoặc video" description="Ghi âm điện thoại, máy ghi âm, video họp trực tuyến đều được.">
               <FilePicker list={files} extensions={EXTENSIONS} folders={false} title="Kéo thả tệp ghi âm, video vào đây" hint="Ghi âm hoặc video, các định dạng phổ biến đều được" />
             </Panel>
-            <Panel title="Kết quả">
+            <Panel title="Muốn nhận" description="Tệp kết quả lưu cạnh tệp ghi âm.">
               <div class="stack">
-                <div class="row">
+                <div class="ai-checks">
                   <Checkbox label="Bản chép lời Word" checked={word.value} onChange={(v) => (word.value = v)} />
                   <Checkbox label="Phụ đề (.srt)" checked={srt.value} onChange={(v) => (srt.value = v)} />
                   <Checkbox label="Chữ thuần (.txt)" checked={txt.value} onChange={(v) => (txt.value = v)} />
@@ -65,9 +65,11 @@ export function AiMeetingPage({ meta }: { meta: PageMeta }): JSX.Element {
                 )}
               </div>
             </Panel>
+          </div>
+          <div class="stack ai-side">
+            <AiOutput owner={OWNER} empty="Lời nói được chép ra hiện ở đây." saveName="chep-loi" steps={["Chọn tệp ghi âm hoặc video", "Chọn thứ muốn nhận", "Bấm Chép lời"]} />
             <JobResults owner={OWNER} />
           </div>
-          <AiOutput owner={OWNER} empty="Lời nói được chép ra hiện ở đây." saveName="chep-loi" />
         </div>
         <ActionBar owner={OWNER} note={paths.length === 0 ? "Chọn tệp ghi âm hoặc video." : "Cuộc họp 1 giờ mất khoảng 10–60 phút tuỳ máy."}>
           <Button
