@@ -40,15 +40,16 @@ fn marker(path: &Path) -> PathBuf {
     path.with_file_name(name)
 }
 
-/// Tệp/thư mục đã tải xong và đã kiểm (có dấu `.ok` ghi sau khi khớp SHA-256).
-fn ready(path: &Path) -> bool {
-    path.exists() && marker(path).exists()
+/// Tệp/thư mục đã tải xong và đúng bản trong danh mục: dấu `.ok` ghi SHA-256 của bản đã cài.
+/// WHY so nội dung dấu: danh mục đổi bản (vd. bộ nghe CPU → bản card đồ hoạ) thì máy cũ tự tải lại phần đổi.
+fn ready(path: &Path, asset: &Asset) -> bool {
+    path.exists() && std::fs::read_to_string(marker(path)).is_ok_and(|m| m.trim().eq_ignore_ascii_case(asset.sha256))
 }
 
 /// Tệp chạy của bộ máy nếu đã cài. Tìm trong cây thư mục giải nén vì mỗi bản đóng gói đặt khác nhau.
 pub fn engine_program(engine: Engine) -> Option<PathBuf> {
     let dir = engines_dir().join(engine.dir_name());
-    if !ready(&dir) {
+    if !engine.asset().is_some_and(|asset| ready(&dir, &asset)) {
         return None;
     }
     find_file(&dir, engine.program(), 4)
@@ -71,7 +72,7 @@ fn find_file(dir: &Path, name: &str, depth: usize) -> Option<PathBuf> {
 
 pub fn pack_installed(id: PackId) -> bool {
     let pack = Pack::get(id);
-    engine_program(pack.engine).is_some() && pack.models.iter().all(|m| ready(&model_path(m)))
+    engine_program(pack.engine).is_some() && pack.models.iter().all(|m| ready(&model_path(m), m))
 }
 
 // ------------------------------------------------------------------ trạng thái
@@ -94,6 +95,8 @@ pub struct PackStatus {
     pub recommended: bool,
     /// Lý do chưa dùng được (nếu có).
     pub note: Option<String>,
+    /// Có tệp tải dở (bấm Tải sẽ tải tiếp từ chỗ dở).
+    pub partial: bool,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -117,7 +120,7 @@ pub fn status() -> AiStatus {
             let missing: u64 = pack
                 .models
                 .iter()
-                .filter(|m| !ready(&model_path(m)))
+                .filter(|m| !ready(&model_path(m), m))
                 .map(|m| m.size)
                 .sum::<u64>()
                 + if engine_program(pack.engine).is_some() { 0 } else { engine.map_or(0, |a| a.size) };
@@ -137,6 +140,7 @@ pub fn status() -> AiStatus {
                 min_ram_gb: pack.min_ram_gb,
                 recommended,
                 note: engine.is_none().then(|| "Gói này chưa có bản cho máy này.".to_string()),
+                partial: pack.models.iter().any(|m| model_path(m).with_extension("part").exists()),
             }
         })
         .collect();
@@ -206,7 +210,7 @@ pub fn install(id: PackId, ctx: &mut ToolContext<'_>) -> Result<InstallReply> {
     }
     for model in &pack.models {
         let path = model_path(model);
-        if !ready(&path) {
+        if !ready(&path, model) {
             todo.push((*model, path));
         }
     }

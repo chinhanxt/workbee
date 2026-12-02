@@ -11,7 +11,7 @@ import { Button, Dialog, Icon, Notice, Skeleton } from "./ui";
 function PackRow({ pack, index }: { pack: PackStatus; index: number }): JSX.Element {
   const [confirm, setConfirm] = useState<boolean>(false);
   const busy: boolean = job.value?.running === true;
-  const installingThis: boolean = job.value?.owner === PACK_OWNER && job.value.running && job.value.title.includes(pack.name);
+  const installingThis: boolean = job.value?.owner === PACK_OWNER && job.value.running && job.value.title === `Tải ${pack.name}`;
   return (
     <div class="set-item ai-pack" style={{ animationDelay: `${index * 40}ms` }}>
       <span class={`ai-pack__icon ${pack.installed ? "ai-pack__icon--on" : ""}`}>
@@ -34,7 +34,7 @@ function PackRow({ pack, index }: { pack: PackStatus; index: number }): JSX.Elem
         </Button>
       ) : (
         <Button variant={pack.recommended ? "filled" : "tonal"} small icon="download" disabled={busy || !pack.available} onClick={() => void installPack(pack.id)}>
-          {pack.downloadBytes < pack.diskBytes ? "Tải tiếp" : "Tải"}
+          {pack.partial ? "Tải tiếp" : "Tải"}
         </Button>
       )}
       <Dialog

@@ -23,6 +23,7 @@ hoá đơn GTGT (5 trường), 4 việc văn bản (tóm tắt, soạn, sửa l�
 | PaddleOCR-VL 1.6 (Apache 2.0) | 1,8 GB | 0,2% | 0,6% | 25/25 | — | ~1 s/trang | ~17 s/trang |
 | PaddleOCR-VL 1.6 bản tinh chỉnh tiếng Việt (Apache 2.0) | 1,8 GB | 0,4% | 0,8% | 24/25 | — | ~1 s/trang | — |
 | **Qwen3.5-4B Q4 + mắt nhìn (Apache 2.0)** | 3,4 GB | **0%** | **0%** | 25/25 | **5/5** | ~3 s/trang, 100 token/s | ~36 s/trang, 6 token/s |
+| Qwen3.5-2B Q4 + mắt nhìn (Apache 2.0), Gói trợ lý nhẹ | 1,9 GB | 1% | 0,8% | 25/25 | 5/5 | ~1,5 s/trang, 185 token/s | — |
 | Qwen3.5-9B Q4 + mắt nhìn (Apache 2.0) | 6,6 GB | 0% | 0% | 25/25 | 5/5 | 64 token/s | — |
 
 Kết luận:
@@ -31,8 +32,12 @@ Kết luận:
 - **Gói đọc giấy tờ = PaddleOCR-VL 1.6 bản gốc**: nhanh nhất trên CPU, trả bảng có cấu trúc (OTSL
   `<fcel>…<nl>`) đổ thẳng ra Excel/Word. Bản tinh chỉnh tiếng Việt kém hơn ở bộ thử (mất xuống dòng).
 - Lỗi còn lại của PaddleOCR là dấu trên ảnh mờ ("để nghị", "hổ sơ") → bước soát bằng Gói trợ lý (nếu có).
-- **Gói nghe**: Whisper large-v3-turbo q5 (MIT, 0,55 GB) WER ~10% trên giọng đọc (phần lớn do viết số
-  "3" thay "Ba"); CPU 6 luồng chậm hơn thời gian thực một chút. PhoWhisper: đang đo.
+- **Gói nghe = PhoWhisper medium (VinAI, BSD-3, 1,5 GB)**: sai 5,2% số từ trên 4 phút giọng đọc, Whisper
+  large-v3-turbo sai 10,3%. Phải chạy `-nt` (tắt dấu thời gian): bật thì còn 816/930 từ, sai 16,8%.
+  Card rời (Vulkan) 22 s cho 4 phút ghi âm; card tích hợp Intel 307 s, CPU ~6 phút → tự chọn card rời
+  (cờ `uma: 0`). Bản CPU chính thức quá chậm nên tự dựng bản Vulkan/Metal (`.github/workflows/whisper.yml`).
+- **Thêm dấu câu**: AI chỉ được thêm dấu; đoạn lệch quá 8% số từ giữ lời gốc. Lần đầu (không kiểm) AI tóm
+  gọn, mất 26% số từ. Cả luồng 4 phút ghi âm: 38 s, 927/930 từ.
 
 ## Tính năng
 

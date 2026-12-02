@@ -115,13 +115,15 @@ fn llama_asset() -> Option<Asset> {
     None
 }
 
+// Bộ nghe tự dựng có card đồ hoạ (.github/workflows/whisper.yml, release whisper-1.9.6-workbee.1):
+// bản CPU chính thức chép 4 phút ghi âm mất ~6 phút, bản Vulkan trên card rời 22 giây.
 #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 fn whisper_asset() -> Option<Asset> {
     Some(Asset {
         name: "whisper",
-        url: "https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-ubuntu-x64.tar.gz",
-        sha256: "a6199027fe5b4239c84171d2bca4c0ff44ec86a515494d5a39b237b212d429bd",
-        size: 10_413_708,
+        url: "https://github.com/chinhanxt/workbee/releases/download/whisper-1.9.6-workbee.1/whisper-linux-x64-vulkan.tar.gz",
+        sha256: "d62ec75fa7112f631a38a61a30e5d0737f2f93f6e2ad2883c3466037736a2e43",
+        size: 20_554_501,
         unpack: Unpack::TarGz,
     })
 }
@@ -130,14 +132,29 @@ fn whisper_asset() -> Option<Asset> {
 fn whisper_asset() -> Option<Asset> {
     Some(Asset {
         name: "whisper",
-        url: "https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-x64.zip",
-        sha256: "ecca07b277d943e9b9f4712856a144b857271a6b333104e511e1988e80db582b",
-        size: 9_168_428,
+        url: "https://github.com/chinhanxt/workbee/releases/download/whisper-1.9.6-workbee.1/whisper-windows-x64-vulkan.zip",
+        sha256: "35c267728cd12da21614d9a58c7b532d71e762b2e4fe7ad42e492c42eaec3632",
+        size: 16_996_776,
         unpack: Unpack::Zip,
     })
 }
 
-#[cfg(not(any(all(target_os = "linux", target_arch = "x86_64"), all(windows, target_arch = "x86_64"))))]
+#[cfg(all(target_os = "macos", target_arch = "aarch64"))]
+fn whisper_asset() -> Option<Asset> {
+    Some(Asset {
+        name: "whisper",
+        url: "https://github.com/chinhanxt/workbee/releases/download/whisper-1.9.6-workbee.1/whisper-macos-arm64-metal.tar.gz",
+        sha256: "57e795c04819fda433c3ba81ec4a9f8845f860e3e3f4547ecb6bf546d17a9c5f",
+        size: 2_129_530,
+        unpack: Unpack::TarGz,
+    })
+}
+
+#[cfg(not(any(
+    all(target_os = "linux", target_arch = "x86_64"),
+    all(windows, target_arch = "x86_64"),
+    all(target_os = "macos", target_arch = "aarch64")
+)))]
 fn whisper_asset() -> Option<Asset> {
     None
 }

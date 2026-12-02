@@ -16,6 +16,7 @@ export interface PackStatus {
   minRamGb: number;
   recommended: boolean;
   note: string | null;
+  partial: boolean;
 }
 
 export interface AiStatus {
