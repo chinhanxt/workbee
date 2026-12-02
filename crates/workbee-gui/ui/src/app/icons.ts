@@ -11,6 +11,7 @@ import icFactCheck from "@material-symbols/svg-400/rounded/fact_check.svg?raw";
 import icLibraryBooks from "@material-symbols/svg-400/rounded/library_books.svg?raw";
 import icPictureAsPdf from "@material-symbols/svg-400/rounded/picture_as_pdf.svg?raw";
 import icDocumentScanner from "@material-symbols/svg-400/rounded/document_scanner.svg?raw";
+import icScanner from "@material-symbols/svg-400/rounded/scanner.svg?raw";
 import icDifference from "@material-symbols/svg-400/rounded/difference.svg?raw";
 import icDriveFileRename from "@material-symbols/svg-400/rounded/drive_file_rename.svg?raw";
 import icBuildCircle from "@material-symbols/svg-400/rounded/build_circle.svg?raw";
@@ -217,6 +218,7 @@ export const ICONS = {
   library_books: icLibraryBooks,
   picture_as_pdf: icPictureAsPdf,
   document_scanner: icDocumentScanner,
+  scanner: icScanner,
   difference: icDifference,
   drive_file_rename: icDriveFileRename,
   build_circle: icBuildCircle,

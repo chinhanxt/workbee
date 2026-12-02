@@ -164,6 +164,15 @@ export const PAGES: readonly PageMeta[] = [
     keywords: "ocr doc chu trong anh scan anh chu nhan dang tesseract",
   },
   {
+    id: "doc-clean",
+    title: "Làm sạch ảnh chụp",
+    description: "Ảnh chụp giấy tờ bằng điện thoại → bản như scan: tự cắt tờ giấy, nắn thẳng, khử bóng, xuất PDF.",
+    icon: "scanner",
+    tone: "red",
+    group: "PDF & ảnh",
+    keywords: "lam sach anh chup giay to scan camscanner cat net thang khu bong den trang pdf dien thoai",
+  },
+  {
     id: "encoding",
     title: "Đổi mã & dọn tệp",
     description: "TCVN3, VNI ↔ Unicode cho cả file, chữ hoa/thường, gỡ mã lệnh tự động chứa virus.",

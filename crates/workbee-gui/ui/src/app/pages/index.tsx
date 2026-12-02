@@ -10,6 +10,7 @@ import { ExcelToolsPage } from "./ExcelToolsPage";
 import { SettingsPage } from "./SettingsPage";
 import { OcrPage } from "./OcrPage";
 import { PdfPage } from "./PdfPage";
+import { DocCleanPage } from "./DocCleanPage";
 import { RenamePage } from "./RenamePage";
 import { SpecPage } from "./SpecPage";
 import { TemplatesPage } from "./TemplatesPage";
@@ -38,6 +39,7 @@ export const PAGE_COMPONENTS: Record<string, PageComponent> = {
   system: SystemPage,
   settings: SettingsPage,
   pdf: PdfPage,
+  "doc-clean": DocCleanPage,
   ocr: OcrPage,
   compare: ComparePage,
   rename: RenamePage,

@@ -69,7 +69,7 @@ Trạng thái (02/12/2026): ✅ đã làm và chạy thử thật trên máy 169
 21. Tìm ảnh trong thư mục bằng mô tả ("ảnh hội nghị có băng rôn") — 🧩 mô tả lưu đệm, lần sau tìm tức thì.
 22. Mô tả ảnh / biểu đồ thành đoạn văn để chèn báo cáo — 🧩 đoạn văn, chú thích, số liệu biểu đồ.
 23. Ảnh thẻ: xoá nền, đổi nền xanh/trắng, cắt 3×4, 4×6 (model tách nền giấy phép MIT).
-24. Làm phẳng, khử bóng ảnh chụp tài liệu trước khi in/lưu.
+24. Làm phẳng, khử bóng ảnh chụp tài liệu trước khi in/lưu — ✅ trang PDF & ảnh › Làm sạch ảnh chụp, không cần AI/gói tải: dò mép (Canny) → vùng kín lớn nhất không chạm mép ảnh là tờ giấy → khớp 4 cạnh bằng đường thẳng, giao nhau ra góc → nắn phối cảnh → chia cho nền ước lượng để khử bóng; màu/xám/đen trắng; một PDF hoặc từng JPG. Thử thật: giấy nghiêng 6° trên bàn gỗ, giấy chụp xiên (hình thang) trên bàn màu be có bóng, ảnh đã sát mép (không cắt nhầm), CCCD; góc lệch < 10 px trên ảnh 2000 px; ~0,4 s/ảnh, ảnh 12 MP 1,1 s, 130 MB RAM. Mép giấy lẫn vào nền thì chỉ khử bóng, không cắt.
 25. Tài liệu → bài trình chiếu PowerPoint — ✅ tự dựng .pptx (bìa + trang nội dung, số trang), LibreOffice mở và xuất PDF đúng.
 26. Giải thích chỗ khác nhau giữa hai bản — ✅ nút Giải thích bằng AI trong So sánh văn bản: bắt đủ 5/5 thay đổi nội dung (ngày, đơn vị, hạn, kinh phí, thành phần), ghi cũ → mới.
 27. Trợ lý ra lệnh bằng lời: "gộp các PDF trong thư mục này rồi đánh số trang" → chạy công cụ sẵn có.

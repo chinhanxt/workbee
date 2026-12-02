@@ -334,3 +334,25 @@
 .ai-side .ai-out {
   position: static;
 }
+
+/* ---------------------------------------------------------------- xem trước bản scan: trang giấy nổi trên nền */
+.scan-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 16px;
+  border-radius: var(--radius-lg, 12px);
+  background: var(--surface-container, #eef0f3);
+}
+
+.scan-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 12%), 0 6px 18px rgb(0 0 0 / 10%);
+}
