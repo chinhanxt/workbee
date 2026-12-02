@@ -110,12 +110,13 @@ export function AiGate(props: { need: Need; children: ComponentChildren }): JSX.
 // ------------------------------------------------------------------ Markdown gọn
 
 function inline(text: string): (string | JSX.Element)[] {
+  // **đậm** trước, rồi *nghiêng* (không nhầm dấu * đứng lẻ như "a * b").
   const out: (string | JSX.Element)[] = [];
-  const re = /\*\*([^*]+)\*\*/g;
+  const re = /\*\*([^*]+)\*\*|\*([^*\s][^*]*[^*\s]|[^*\s])\*/g;
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text)) !== null) {
-    out.push(text.slice(last, m.index), <strong key={m.index}>{m[1]}</strong>);
+    out.push(text.slice(last, m.index), m[1] !== undefined ? <strong key={m.index}>{m[1]}</strong> : <em key={m.index}>{m[2]}</em>);
     last = m.index + m[0].length;
   }
   out.push(text.slice(last));

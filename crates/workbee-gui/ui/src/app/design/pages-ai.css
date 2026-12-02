@@ -207,7 +207,15 @@
   vertical-align: top;
 }
 
+/* WHY: .md cho phép ngắt giữa từ (anywhere); trong bảng thì cột hẹp bị bẻ từng chữ cái ("T h ờ i"). */
+.md-table th,
+.md-table td {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
 .md-table th {
+  white-space: nowrap;
   background: var(--surface-container);
   font-weight: 600;
 }

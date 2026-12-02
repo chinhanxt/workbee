@@ -169,7 +169,9 @@ fn listen(wav: &Path, out_base: &Path, ctx: &mut ToolContext<'_>, file_index: us
     command
         .arg("-m")
         .arg(&model)
-        .args(["-l", "vi", "-t", &threads.to_string(), "-oj", "-pp", "-np", "-f"])
+        // WHY -nt: bộ nghe tiếng Việt (tinh chỉnh không kèm dấu thời gian) giải mã kém khi bật dấu thời gian —
+        // máy 169 đo 816/930 từ, sai 16,8%; tắt đi thì 926/930 từ, sai 5,2%. Mốc thời gian còn theo khúc 30 giây.
+        .args(["-l", "vi", "-t", &threads.to_string(), "-nt", "-oj", "-pp", "-np", "-f"])
         .arg(wav)
         .arg("-of")
         .arg(out_base)
@@ -214,7 +216,8 @@ pub fn parse_segments(json: &str) -> Result<Vec<Segment>> {
         .map(|list| {
             list.iter()
                 .filter_map(|s| {
-                    let text = s["text"].as_str()?.trim().to_string();
+                    // Bộ nghe đôi khi mở đoạn bằng dấu câu của đoạn trước (".ba ngày mưa").
+                    let text = s["text"].as_str()?.trim().trim_start_matches(['.', ',', ';', ' ']).trim().to_string();
                     (!text.is_empty()).then(|| Segment {
                         start_ms: s["offsets"]["from"].as_u64().unwrap_or(0),
                         end_ms: s["offsets"]["to"].as_u64().unwrap_or(0),
@@ -228,39 +231,107 @@ pub fn parse_segments(json: &str) -> Result<Vec<Segment>> {
 
 /// Thêm dấu câu/viết hoa cho từng lô đoạn; lô nào AI trả sai số dòng thì giữ nguyên bản gốc.
 fn punctuate(segments: &mut [Segment], lease: &Lease, ctx: &mut ToolContext<'_>) -> Result<()> {
-    const BATCH: usize = 40;
-    let batches = segments.len().div_ceil(BATCH);
-    for (b, chunk) in segments.chunks_mut(BATCH).enumerate() {
+    // WHY lô theo số chữ, nhỏ: bộ nghe tiếng Việt trả đoạn dài ~30 giây; lô lớn thì JSON bị cắt cụt, và AI có xu
+    // hướng tóm gọn đoạn dài (QA 02/12: mất 26% số từ). Lô ~600 ký tự giữ AI bám sát từng từ.
+    let ranges = batch_ranges(segments, 600);
+    let batches = ranges.len();
+    let mut rejected = 0usize;
+    for (b, range) in ranges.into_iter().enumerate() {
+        let chunk = &mut segments[range];
         if (ctx.cancelled)() {
             return Err(invalid("Đã dừng."));
         }
         ctx.log_line(&format!("Đang thêm dấu câu ({}/{batches})…", b + 1));
-        let numbered: Vec<String> = chunk.iter().enumerate().map(|(i, s)| format!("{}. {}", i + 1, s.text)).collect();
+        let lines_in: Vec<String> = chunk.iter().map(|s| s.text.clone()).collect();
         let prompt = format!(
-            "Các dòng sau là lời nói tiếng Việt được chép tự động, chưa có dấu câu và viết hoa. Với từng dòng: thêm dấu câu, viết hoa đầu câu và tên riêng, \
-viết số bằng chữ số khi là ngày tháng, số tiền, số hiệu; sửa từ nghe nhầm rõ ràng. Không gộp, không tách, không thêm ý. \
-Trả về JSON {{\"lines\": [..]}} đúng {} phần tử theo thứ tự.\n\n{}",
+            "Mỗi phần tử trong mảng JSON sau là lời nói tiếng Việt chép tự động, chưa có dấu câu và viết hoa. \
+Với từng phần tử: chỉ thêm dấu câu (. , ? ! :) và viết hoa đầu câu, tên riêng. GIỮ NGUYÊN TỪNG TỪ: không bỏ, không thêm, \
+không đổi, không sửa chính tả, không đổi chữ thành số, không tóm tắt. \
+Trả về JSON {{\"lines\": [..]}} có đúng {} phần tử, cùng thứ tự.\n\n{}",
             chunk.len(),
-            numbered.join("\n")
+            serde_json::to_string(&lines_in).unwrap_or_default()
         );
-        let ask = Ask { system: None, prompt: &prompt, images: &[], max_tokens: 4096, json: true };
-        let Ok(reply) = engine::ask(lease, &ask, ctx.cancelled, &mut |_| {}) else { continue };
-        let lines: Vec<String> = serde_json::from_str::<Json>(&reply)
+        let chars: usize = lines_in.iter().map(|t| t.chars().count()).sum();
+        let ask = Ask { system: None, prompt: &prompt, images: &[], max_tokens: (chars as u32).saturating_mul(2).clamp(512, 4000), json: true };
+        let lines: Vec<String> = engine::ask(lease, &ask, ctx.cancelled, &mut |_| {})
             .ok()
+            .and_then(|reply| serde_json::from_str::<Json>(&reply).ok())
             .and_then(|v| v["lines"].as_array().map(|a| a.iter().filter_map(|x| x.as_str().map(str::to_string)).collect()))
             .unwrap_or_default();
-        if lines.len() == chunk.len() {
-            for (segment, line) in chunk.iter_mut().zip(lines) {
-                let line = line.trim().trim_start_matches(|c: char| c.is_ascii_digit() || c == '.' || c == ' ').trim().to_string();
-                if !line.is_empty() {
-                    segment.text = line;
+        let complete: bool = lines.len() == lines_in.len();
+        for (i, segment) in chunk.iter_mut().enumerate() {
+            match lines.get(i).filter(|_| complete) {
+                Some(line) if same_words(&segment.text, line) => segment.text = line.trim().to_string(),
+                _ => {
+                    rejected += 1;
+                    segment.text = plain_sentence(&segment.text);
                 }
             }
-        } else {
-            tracing::warn!(want = chunk.len(), got = lines.len(), "thêm dấu câu trả sai số dòng, giữ bản gốc");
         }
     }
+    if rejected > 0 {
+        tracing::warn!(rejected, total = segments.len(), "AI đổi từ khi thêm dấu câu, giữ lời gốc cho các đoạn đó");
+    }
     Ok(())
+}
+
+/// Các từ (bỏ dấu câu, chữ thường) của một đoạn.
+fn bare_words(text: &str) -> Vec<String> {
+    text.split(|c: char| !(c.is_alphanumeric() || c == '/' || c == '-'))
+        .filter(|w| !w.is_empty())
+        .map(str::to_lowercase)
+        .collect()
+}
+
+/// Bản có dấu câu giữ đúng lời gốc: lệch không quá 8% số từ (cho phép AI tách/gộp vài từ ghép).
+/// WHY: bản chép lời là bằng chứng cuộc họp; AI "viết lại cho hay" là sai, thà để chữ thường còn hơn sai lời.
+pub fn same_words(original: &str, punctuated: &str) -> bool {
+    let a = bare_words(original);
+    let b = bare_words(punctuated);
+    if a.is_empty() {
+        return b.is_empty();
+    }
+    let mut prev: Vec<usize> = (0..=b.len()).collect();
+    for (i, x) in a.iter().enumerate() {
+        let mut cur = vec![i + 1];
+        for (j, y) in b.iter().enumerate() {
+            cur.push((prev[j + 1] + 1).min(cur[j] + 1).min(prev[j] + usize::from(x != y)));
+        }
+        prev = cur;
+    }
+    prev[b.len()] as f64 / a.len() as f64 <= 0.08
+}
+
+/// Lời gốc giữ nguyên, chỉ viết hoa chữ đầu và thêm dấu chấm cuối.
+fn plain_sentence(text: &str) -> String {
+    let t = text.trim();
+    let mut chars = t.chars();
+    let Some(first) = chars.next() else { return String::new() };
+    let mut out: String = first.to_uppercase().chain(chars).collect();
+    if !out.ends_with(['.', '?', '!', '…']) {
+        out.push('.');
+    }
+    out
+}
+
+/// Chia các đoạn thành lô liền nhau, mỗi lô tối đa `limit` ký tự (đoạn dài hơn giới hạn thì đứng riêng một lô).
+pub fn batch_ranges(segments: &[Segment], limit: usize) -> Vec<std::ops::Range<usize>> {
+    let mut ranges = Vec::new();
+    let mut start = 0;
+    let mut size = 0;
+    for (i, s) in segments.iter().enumerate() {
+        let len = s.text.chars().count();
+        if i > start && size + len > limit {
+            ranges.push(start..i);
+            start = i;
+            size = 0;
+        }
+        size += len;
+    }
+    if start < segments.len() {
+        ranges.push(start..segments.len());
+    }
+    ranges
 }
 
 fn clock(ms: u64, srt: bool) -> String {
@@ -275,12 +346,48 @@ fn clock(ms: u64, srt: bool) -> String {
 }
 
 pub fn to_srt(segments: &[Segment]) -> String {
-    segments
+    subtitle_cues(segments, 84)
         .iter()
         .enumerate()
         .map(|(i, s)| format!("{}\n{} --> {}\n{}\n", i + 1, clock(s.start_ms, true), clock(s.end_ms, true), s.text))
         .collect::<Vec<_>>()
         .join("\n")
+}
+
+/// Chia mỗi khúc (tới 30 giây) thành dòng phụ đề ngắn không quá `max_chars`, ưu tiên ngắt ở cuối câu,
+/// thời gian rải theo độ dài chữ (bộ nghe không trả mốc từng từ khi chạy chế độ chính xác).
+pub fn subtitle_cues(segments: &[Segment], max_chars: usize) -> Vec<Segment> {
+    let mut cues = Vec::new();
+    for seg in segments {
+        let mut pieces: Vec<String> = Vec::new();
+        let mut current = String::new();
+        for word in seg.text.split_whitespace() {
+            if !current.is_empty() && current.chars().count() + 1 + word.chars().count() > max_chars {
+                pieces.push(std::mem::take(&mut current));
+            }
+            if !current.is_empty() {
+                current.push(' ');
+            }
+            current.push_str(word);
+            if word.ends_with(['.', '?', '!']) && current.chars().count() > max_chars / 3 {
+                pieces.push(std::mem::take(&mut current));
+            }
+        }
+        if !current.is_empty() {
+            pieces.push(current);
+        }
+        let total: usize = pieces.iter().map(|p| p.chars().count()).sum::<usize>().max(1);
+        let span = seg.end_ms.saturating_sub(seg.start_ms);
+        let mut at = seg.start_ms;
+        let mut used = 0usize;
+        for piece in pieces {
+            used += piece.chars().count();
+            let end = seg.start_ms + span * used as u64 / total as u64;
+            cues.push(Segment { start_ms: at, end_ms: end, text: piece });
+            at = end;
+        }
+    }
+    cues
 }
 
 /// Đoạn văn liền mạch: gộp các câu, xuống đoạn khi lặng trên 2 giây; mỗi đoạn có mốc thời gian.
@@ -443,9 +550,36 @@ mod tests {
     }
 
     #[test]
+    fn punctuation_must_keep_every_word() {
+        assert!(same_words("ba ngày mưa một lần ngộ độc", "Ba ngày mưa, một lần ngộ độc."));
+        // AI tóm gọn / đổi từ: bỏ.
+        assert!(!same_words("ngày thứ ba mưa mỗi đứa ôm một cái điện thoại nhưng hôm cuối thì đẹp", "Ngày thứ ba, điều này rất đẹp."));
+        assert!(!same_words("ba ngày mưa", "3 ngày mưa và nắng"));
+        assert_eq!(plain_sentence("ba ngày mưa"), "Ba ngày mưa.");
+        assert_eq!(plain_sentence("xong chưa?"), "Xong chưa?");
+    }
+
+    #[test]
+    fn batches_follow_text_length() {
+        let segs: Vec<Segment> = [500, 500, 500, 2000, 10].iter().map(|n| seg(0, 0, &"a".repeat(*n))).collect();
+        assert_eq!(batch_ranges(&segs, 1200), vec![0..2, 2..3, 3..4, 4..5]);
+        assert!(batch_ranges(&[], 1200).is_empty());
+    }
+
+    #[test]
     fn reads_listener_json() {
         let json = r#"{"transcription":[{"offsets":{"from":0,"to":2500},"text":" ba ngày mưa"},{"offsets":{"from":2500,"to":3000},"text":"  "}]}"#;
         assert_eq!(parse_segments(json).unwrap(), vec![seg(0, 2500, "ba ngày mưa")]);
+    }
+
+    #[test]
+    fn long_chunk_becomes_short_timed_cues() {
+        let cues = subtitle_cues(&[seg(0, 30_000, "Ba ngày mưa. Một lần ngộ độc, hai lần cãi nhau vì bản đồ. Một tháng sau bạn kể chuyến đi vui nhất năm.")], 40);
+        assert!(cues.len() >= 3, "{cues:?}");
+        assert!(cues.iter().all(|c| c.text.chars().count() <= 40));
+        assert_eq!(cues.first().unwrap().start_ms, 0);
+        assert_eq!(cues.last().unwrap().end_ms, 30_000);
+        assert!(cues.windows(2).all(|w| w[0].end_ms == w[1].start_ms));
     }
 
     #[test]
