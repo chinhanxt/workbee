@@ -23,7 +23,7 @@ format_color_text water_drop text_rotate_up stacks table grid_on account_tree su
 format_align_center format_align_left format_bold format_italic article contract receipt_long assignment request_quote stylus_note
 signature approval healing
 wand_stars star_shine mic graphic_eq summarize forum contacts contact_page record_voice_over subtitles speech_to_text
-rate_review quick_reference_all reply chat document_search memory hard_drive delete_forever manage_search
+rate_review quick_reference_all reply chat document_search memory hard_drive delete_forever manage_search slideshow
 """.split()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

@@ -20,6 +20,8 @@ import { AiAssistantPage } from "./AiAssistantPage";
 import { AiMeetingPage } from "./AiMeetingPage";
 import { AiScanPage } from "./AiScanPage";
 import { AiImagesPage } from "./AiImagesPage";
+import { AiTasksPage } from "./AiTasksPage";
+import { AiSlidesPage } from "./AiSlidesPage";
 import { AiWordPage } from "./AiWordPage";
 
 export type PageComponent = ComponentType<{ meta: PageMeta }>;
@@ -45,6 +47,8 @@ export const PAGE_COMPONENTS: Record<string, PageComponent> = {
   "ai-meeting": AiMeetingPage,
   "ai-word": AiWordPage,
   "ai-images": AiImagesPage,
+  "ai-tasks": AiTasksPage,
+  "ai-slides": AiSlidesPage,
 };
 
 function Pending({ meta }: { meta: PageMeta }): JSX.Element {

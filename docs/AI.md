@@ -62,17 +62,30 @@ Trạng thái (02/12/2026): ✅ đã làm và chạy thử thật trên máy 169
 
 Đợt 2:
 16. Hỏi đáp trên cả thư mục tài liệu (tìm theo nghĩa, model nhúng tiếng Việt Apache 2.0).
-17. Trích việc cần làm + hạn chót từ nhiều văn bản → bảng theo dõi Excel.
-18. Excel: mô tả bằng lời → công thức, kèm giải thích; hỏi đáp trên bảng số liệu.
+17. Trích việc cần làm + hạn chót từ nhiều văn bản → bảng theo dõi Excel — ✅ trang Bảng theo dõi việc, xếp theo hạn, bỏ việc chung chung/trùng.
+18. Excel: mô tả bằng lời → công thức — ❌ đã làm, đo và gỡ khỏi app: 8 câu có đáp án, tính bằng LibreOffice trên bảng thật: Qwen3.5-4B đúng 1–3/8, 9B đúng 4–5/8, kể cả khi cho AI tự soát hoặc sửa theo lỗi Excel báo. Công thức sai lọt vào báo cáo nguy hiểm hơn không có. Phòng thử: máy 169 `~/ai-lab/formula_eval.py`. Hỏi đáp trên số liệu: không làm (AI tính nhẩm không tin được).
 19. Excel: phân loại / chuẩn hoá cột theo mô tả (vd. gom tên đơn vị viết khác nhau).
 20. Đổi tên ảnh hàng loạt theo nội dung ảnh — 🧩 trang Ảnh bằng AI, có hoàn tác.
 21. Tìm ảnh trong thư mục bằng mô tả ("ảnh hội nghị có băng rôn") — 🧩 mô tả lưu đệm, lần sau tìm tức thì.
 22. Mô tả ảnh / biểu đồ thành đoạn văn để chèn báo cáo — 🧩 đoạn văn, chú thích, số liệu biểu đồ.
 23. Ảnh thẻ: xoá nền, đổi nền xanh/trắng, cắt 3×4, 4×6 (model tách nền giấy phép MIT).
 24. Làm phẳng, khử bóng ảnh chụp tài liệu trước khi in/lưu.
-25. Tài liệu → dàn ý trình chiếu PowerPoint.
+25. Tài liệu → bài trình chiếu PowerPoint — ✅ tự dựng .pptx (bìa + trang nội dung, số trang), LibreOffice mở và xuất PDF đúng.
 26. Giải thích chỗ khác nhau giữa hai bản văn bản (bổ sung cho So sánh văn bản).
 27. Trợ lý ra lệnh bằng lời: "gộp các PDF trong thư mục này rồi đánh số trang" → chạy công cụ sẵn có.
+
+## Chữ viết tay (30 dòng thật, HenryBui/vietnamese_handwriting_line_ocr phần test)
+
+| Model | Đúng ký tự |
+|---|---|
+| Qwen3.5-4B (Gói trợ lý) | 77% |
+| Qwen3.5-2B (Gói nhẹ) | 70% |
+| PaddleOCR-VL 1.6 | 61% |
+| MiniCPM-V 4.7 1B (Apache 2.0) | 61% |
+| MiniCPM-V 4.6 (Apache 2.0) | 54% |
+
+MiniCPM-V trên bộ thử chính: lỗi ký tự 4,4% (4.7) / 11% (4.6) trên công văn in, bảng 18/25 và 14/25, hoá đơn 4/5 —
+kém Qwen ở mọi bài nên không dùng. Chữ viết tay vẫn phải soát lại (tốt nhất mới đúng ~77% ký tự).
 
 ## Chưa kiểm
 
