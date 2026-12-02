@@ -26,10 +26,18 @@ env:
 jobs:
   linux:
     runs-on: ubuntu-latest
+    env:
+      VULKAN_VERSION: 1.4.357.0
     # WHY Ubuntu 22.04: glibc 2.35, cùng mức tối thiểu với gói Linux của Workbee.
     container: ubuntu:22.04
     steps:
-      - run: apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates cmake build-essential libvulkan-dev glslc spirv-headers glslang-tools
+      - run: apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates cmake build-essential curl xz-utils libvulkan-dev
+      # WHY Vulkan SDK của LunarG: Ubuntu 22.04 không có gói glslc (trình dịch shader cần lúc dựng).
+      - run: |
+          curl -fsSL -o /tmp/vk.tar.xz "https://sdk.lunarg.com/sdk/download/${VULKAN_VERSION}/linux/vulkansdk-linux-x86_64-${VULKAN_VERSION}.tar.xz"
+          mkdir -p /opt/vulkan && tar -xJf /tmp/vk.tar.xz -C /opt/vulkan --strip-components=1
+          echo "VULKAN_SDK=/opt/vulkan/x86_64" >> "$GITHUB_ENV"
+          echo "/opt/vulkan/x86_64/bin" >> "$GITHUB_PATH"
       - run: git clone --depth 1 --branch "$WHISPER_TAG" https://github.com/ggml-org/whisper.cpp src
       - run: cmake -S src -B build $CMAKE_COMMON -DGGML_VULKAN=ON -DCMAKE_INSTALL_RPATH='$ORIGIN' -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON
       - run: cmake --build build -j 4 --target whisper-cli
