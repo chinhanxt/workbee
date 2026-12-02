@@ -202,6 +202,7 @@ import icDocumentSearch from "@material-symbols/svg-400/rounded/document_search.
 import icMemory from "@material-symbols/svg-400/rounded/memory.svg?raw";
 import icHardDrive from "@material-symbols/svg-400/rounded/hard_drive.svg?raw";
 import icDeleteForever from "@material-symbols/svg-400/rounded/delete_forever.svg?raw";
+import icManageSearch from "@material-symbols/svg-400/rounded/manage_search.svg?raw";
 
 export const ICONS = {
   home: icHome,
@@ -406,6 +407,7 @@ export const ICONS = {
   memory: icMemory,
   hard_drive: icHardDrive,
   delete_forever: icDeleteForever,
+  manage_search: icManageSearch,
 } as const;
 
 export type IconName = keyof typeof ICONS;

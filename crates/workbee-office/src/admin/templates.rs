@@ -43,6 +43,8 @@ pub struct TemplateValues {
     pub chuc_vu: String,
     /// "TM." | "KT." | "Q." | "TL." | "TUQ." | "".
     pub quyen_han: String,
+    /// Các đoạn nội dung (trợ lý AI soạn). Rỗng thì để dòng chấm chấm cho người dùng tự điền.
+    pub noi_dung: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Deserialize)]
@@ -328,6 +330,30 @@ fn dual_signature(left_title: &str, right_title: &str, left_name: &str, right_na
     table(&[half, TEXT_WIDTH - half], vec![side(left_title, left_name), side(right_title, right_name)])
 }
 
+/// Đoạn đề mục La Mã ("I. KẾT QUẢ...") in đậm như khung mẫu; đoạn khác là đoạn thường.
+fn section_or_body(text: &str) -> Element {
+    let t = text.trim();
+    let roman = t.split_once(". ").is_some_and(|(head, _)| !head.is_empty() && head.chars().all(|c| matches!(c, 'I' | 'V' | 'X' | 'L')));
+    if roman {
+        para_text_run(t, ParaStyle::align(Align::Both).spacing(6.0, 6.0).first_line(1.27), RunStyle::size(BODY).bold())
+    } else {
+        body(t)
+    }
+}
+
+/// "Điều 1. Nội dung" → chữ "Điều 1." in đậm như khung mẫu Quyết định.
+fn article_or_body(text: &str) -> Element {
+    let t = text.trim();
+    if let Some(rest) = t.strip_prefix("Điều ") {
+        if let Some((num, content)) = rest.split_once(". ") {
+            if !num.is_empty() && num.chars().all(|c| c.is_ascii_digit()) {
+                return body_lead(&format!("Điều {num}. "), content);
+            }
+        }
+    }
+    body(t)
+}
+
 /// Nội dung riêng của từng loại văn bản.
 fn content(info: &TemplateInfo, v: &TemplateValues) -> Vec<Element> {
     let trich_yeu = dots(&v.trich_yeu, "trích yếu nội dung");
@@ -345,8 +371,12 @@ fn content(info: &TemplateInfo, v: &TemplateValues) -> Vec<Element> {
             out.push(italic_body("Căn cứ ..........................................................................................;"));
             out.push(italic_body("Theo đề nghị của ..............................................................................."));
             out.push(para_text_run("QUYẾT ĐỊNH:", center().spacing(12.0, 12.0), RunStyle::size(BODY).bold()));
-            out.push(body_lead("Điều 1. ", "........................................................................................................."));
-            out.push(body_lead("Điều 2. ", "........................................................................................................."));
+            if v.noi_dung.is_empty() {
+                out.push(body_lead("Điều 1. ", "........................................................................................................."));
+                out.push(body_lead("Điều 2. ", "........................................................................................................."));
+            } else {
+                out.extend(v.noi_dung.iter().map(|p| article_or_body(p)));
+            }
             out.push(body_lead(
                 "Điều 3. ",
                 "Chánh Văn phòng, Thủ trưởng các đơn vị và cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.",
@@ -355,18 +385,26 @@ fn content(info: &TemplateInfo, v: &TemplateValues) -> Vec<Element> {
         }
         "cong-van" => {
             out.push(kinh_gui(v));
-            out.push(body("Nội dung công văn ......................................................................................................................"));
-            out.push(body("..................................................................................................................................................................."));
-            out.push(body(&format!("{agency} trân trọng đề nghị Quý cơ quan quan tâm, phối hợp./.")));
+            if v.noi_dung.is_empty() {
+                out.push(body("Nội dung công văn ......................................................................................................................"));
+                out.push(body("..................................................................................................................................................................."));
+                out.push(body(&format!("{agency} trân trọng đề nghị Quý cơ quan quan tâm, phối hợp./.")));
+            } else {
+                out.extend(v.noi_dung.iter().map(|p| body(p)));
+            }
             out.push(signature_block(v, &["- Như trên;", "- ...............;", "- Lưu: VT, ....."]));
         }
         "to-trinh" => {
             out.extend(title_block("Tờ trình", Some(format!("Về việc {trich_yeu}"))));
             out.push(kinh_gui(v));
-            out.push(body("Căn cứ ............................................................................................................."));
-            out.push(body("1. Sự cần thiết: ........................................................................................................."));
-            out.push(body("2. Nội dung đề xuất: ................................................................................................"));
-            out.push(body(&format!("{agency} kính trình ............................ xem xét, quyết định./.")));
+            if v.noi_dung.is_empty() {
+                out.push(body("Căn cứ ............................................................................................................."));
+                out.push(body("1. Sự cần thiết: ........................................................................................................."));
+                out.push(body("2. Nội dung đề xuất: ................................................................................................"));
+                out.push(body(&format!("{agency} kính trình ............................ xem xét, quyết định./.")));
+            } else {
+                out.extend(v.noi_dung.iter().map(|p| body(p)));
+            }
             out.push(signature_block(v, &["- Như trên;", "- ...............;", "- Lưu: VT, ....."]));
         }
         "bao-cao" | "ke-hoach" | "thong-bao" => {
@@ -376,6 +414,11 @@ fn content(info: &TemplateInfo, v: &TemplateValues) -> Vec<Element> {
                 _ => ("Thông báo", &[]),
             };
             out.extend(title_block(name, Some(trich_yeu.clone())));
+            if !v.noi_dung.is_empty() {
+                out.extend(v.noi_dung.iter().map(|p| section_or_body(p)));
+                out.push(signature_block(v, &["- ...............;", "- ...............;", "- Lưu: VT, ....."]));
+                return out;
+            }
             out.push(body("Căn cứ ............................................................................................................."));
             for part in parts {
                 out.push(para_text_run(part, ParaStyle::align(Align::Both).spacing(6.0, 6.0).first_line(1.27), RunStyle::size(BODY).bold()));
@@ -393,7 +436,11 @@ fn content(info: &TemplateInfo, v: &TemplateValues) -> Vec<Element> {
             out.push(body("Thành phần tham dự: .........................................................................................."));
             out.push(body("Chủ trì: ................................................ Thư ký (người ghi biên bản): .........................."));
             out.push(para_text_run("Nội dung (theo diễn biến cuộc họp/hội nghị/hội thảo):", body_style(), RunStyle::size(BODY).bold()));
-            out.push(body("..................................................................................................................................................................."));
+            if v.noi_dung.is_empty() {
+                out.push(body("..................................................................................................................................................................."));
+            } else {
+                out.extend(v.noi_dung.iter().map(|p| body(p)));
+            }
             out.push(body("Cuộc họp kết thúc vào ........ giờ ........, ngày ........ tháng ........ năm ......../."));
             out.push(dual_signature("THƯ KÝ", "CHỦ TRÌ", "Họ và tên", &dots(&v.nguoi_ky, "Họ và tên")));
         }
@@ -625,7 +672,23 @@ mod tests {
             nguoi_ky: "Nguyễn Văn An".into(),
             chuc_vu: "Giám đốc".into(),
             quyen_han: "KT.".into(),
+            noi_dung: Vec::new(),
         }
+    }
+
+    #[test]
+    fn ai_content_replaces_dotted_placeholders() {
+        let mut v = sample();
+        v.noi_dung = vec!["Phòng Tài chính đề nghị các phòng nộp dự toán năm 2027.".into(), "Hạn nộp trước ngày 10/12/2026.".into()];
+        let pkg = build("cong-van", &v).unwrap();
+        let xml = String::from_utf8(pkg.get("word/document.xml").unwrap().to_vec()).unwrap();
+        assert!(xml.contains("nộp dự toán năm 2027") && xml.contains("Hạn nộp trước ngày 10/12/2026."));
+        assert!(!xml.contains("Nội dung công văn ....."));
+        let mut q = sample();
+        q.noi_dung = vec!["Điều 1. Ban hành Quy chế chi tiêu nội bộ.".into()];
+        let pkg = build("quyet-dinh", &q).unwrap();
+        let xml = String::from_utf8(pkg.get("word/document.xml").unwrap().to_vec()).unwrap();
+        assert!(xml.contains("Ban hành Quy chế chi tiêu nội bộ."));
     }
 
     #[test]

@@ -197,6 +197,7 @@ fn sheet(name: &str, rows: Vec<Vec<String>>) -> NewSheet {
 pub enum ExtractKind {
     Invoice,
     Contact,
+    IdCard,
     Table,
 }
 
@@ -241,6 +242,17 @@ fn fields(kind: ExtractKind) -> &'static [(&'static str, &'static str)] {
             ("dia_chi", "Địa chỉ"),
             ("website", "Website"),
         ],
+        ExtractKind::IdCard => &[
+            ("so", "Số định danh"),
+            ("ho_ten", "Họ và tên"),
+            ("ngay_sinh", "Ngày sinh"),
+            ("gioi_tinh", "Giới tính"),
+            ("quoc_tich", "Quốc tịch"),
+            ("que_quan", "Quê quán / Nơi đăng ký khai sinh"),
+            ("noi_thuong_tru", "Nơi thường trú / Nơi cư trú"),
+            ("ngay_cap", "Ngày cấp"),
+            ("co_gia_tri_den", "Có giá trị đến"),
+        ],
         ExtractKind::Table => &[],
     }
 }
@@ -250,13 +262,20 @@ fn extract_prompt(kind: ExtractKind) -> String {
     let what = match kind {
         ExtractKind::Invoice => "hoá đơn/chứng từ",
         ExtractKind::Contact => "danh thiếp/thông tin liên hệ",
+        ExtractKind::IdCard => "căn cước công dân / thẻ căn cước Việt Nam (mặt trước hoặc mặt sau)",
         ExtractKind::Table => "",
     };
     format!(
         "Đọc {what} trong ảnh và trả về đúng một đối tượng JSON với các khoá: {{{}}}. \
 Ngày viết dd/mm/yyyy. Tiền chỉ ghi chữ số, không dấu chấm phân cách. Hàng hoá nhiều dòng thì nối bằng \"; \". \
-Thông tin không có trong ảnh thì để chuỗi rỗng. Không bịa.",
-        keys.join(", ")
+Thông tin không có trong ảnh thì để chuỗi rỗng. Không bịa.{}",
+        keys.join(", "),
+        if kind == ExtractKind::IdCard {
+            " Chép đúng từng chữ và dấu thanh như in trên thẻ (tên riêng, địa danh không sửa). Mặt trước thẻ thường không có \
+ngày cấp: chỉ ghi ngày cấp khi nhìn thấy dòng ngày cấp trên ảnh, không suy ra từ ngày khác."
+        } else {
+            ""
+        }
     )
 }
 
@@ -331,10 +350,15 @@ pub fn extract(args: ExtractArgs, ctx: &mut ToolContext<'_>, token: &mut dyn FnM
     }
     let title = match args.kind {
         ExtractKind::Invoice => "bang-ke-hoa-don",
+        ExtractKind::IdCard => "danh-sach-can-cuoc",
         _ => "danh-ba",
     };
     let count = rows.len() - 1;
-    let sheet_name = if args.kind == ExtractKind::Invoice { "Hoá đơn" } else { "Danh bạ" };
+    let sheet_name = match args.kind {
+        ExtractKind::Invoice => "Hoá đơn",
+        ExtractKind::IdCard => "Căn cước",
+        _ => "Danh bạ",
+    };
     let out = unique_path(dir, title, "xlsx");
     atomic_write(&out, &build_workbook(&[sheet(sheet_name, rows)])?)?;
     Ok(ExtractReply { output: out, rows: count, failed })

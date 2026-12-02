@@ -9,6 +9,8 @@ import { Button, Field, PageHead, Panel, Segmented, Tabs, TextInput } from "../c
 import { Select } from "../components/menu";
 import type { IconName } from "../icons";
 import { aiText, job, runAi } from "../lib/job";
+import { pickSave, reveal } from "../lib/ipc";
+import { toast } from "../lib/store";
 import type { PageMeta } from "./registry";
 
 type Task = "summarize" | "ask" | "reply" | "draft" | "rewrite" | "proofread" | "translate" | "explain";
@@ -31,7 +33,7 @@ const HINT: Record<Task, string> = {
   summarize: "Ý chính, việc cần làm, hạn chót và số liệu quan trọng.",
   ask: "Hỏi bất kỳ điều gì về tài liệu; trợ lý trả lời kèm câu gốc để đối chiếu.",
   reply: "Đọc công văn đến, viết dự thảo công văn trả lời đúng thể thức NĐ30.",
-  draft: "Gõ vài ý chính, trợ lý viết thành văn bản hành chính hoàn chỉnh.",
+  draft: "Gõ vài ý chính, trợ lý viết thành tệp Word đúng thể thức NĐ30: quốc hiệu, trích yếu, nội dung, nơi nhận, chữ ký.",
   rewrite: "Viết lại cho trang trọng, ngắn gọn hoặc dễ hiểu hơn.",
   proofread: "Sửa chính tả, dấu thanh, dấu câu, ngữ pháp; giữ nguyên ý.",
   translate: "Dịch sang ngôn ngữ khác, giữ số hiệu, tên riêng, xuống dòng.",
@@ -44,6 +46,20 @@ const question = signal<string>("");
 const style = signal<string>("formal");
 const language = signal<string>("en");
 const finalText = signal<string | null>(null);
+const docKind = signal<string>("cong-van");
+const agency = signal<string>("");
+const signer = signal<string>("");
+const position = signal<string>("");
+
+const DOC_KINDS: readonly (readonly [string, string])[] = [
+  ["cong-van", "Công văn"],
+  ["to-trinh", "Tờ trình"],
+  ["bao-cao", "Báo cáo"],
+  ["ke-hoach", "Kế hoạch"],
+  ["thong-bao", "Thông báo"],
+  ["quyet-dinh", "Quyết định"],
+  ["bien-ban", "Biên bản"],
+];
 
 function sourceNeeded(t: Task): boolean {
   return t !== "draft";
@@ -59,6 +75,19 @@ export function AiAssistantPage({ meta }: { meta: PageMeta }): JSX.Element {
   const ready: boolean = (!sourceNeeded(t) || hasSource) && (!needsQuestion || question.value.trim() !== "");
   const run = async (): Promise<void> => {
     finalText.value = null;
+    if (t === "draft") {
+      const kindName: string = DOC_KINDS.find(([id]) => id === docKind.value)?.[1] ?? "Văn bản";
+      const outPath: string | null = await pickSave(`${kindName}.docx`, ["docx"], "Word");
+      if (outPath === null) return;
+      const result = await runAi<{ output: string; paragraphs: number }>(OWNER, `Soạn ${kindName.toLowerCase()}`, "ai_draft", {
+        kind: docKind.value,
+        points: question.value,
+        values: { coQuanBanHanh: agency.value, nguoiKy: signer.value, chucVu: position.value },
+        outPath,
+      });
+      if (result) toast(`Đã tạo ${kindName.toLowerCase()} đúng thể thức`, { label: "Mở thư mục", run: () => void reveal(result.output) });
+      return;
+    }
     const label: string = TASKS.find(([id]) => id === t)?.[1] ?? "Trợ lý";
     const result = await runAi<{ text: string }>(OWNER, label, "ai_text", {
       task: t,
@@ -114,12 +143,24 @@ export function AiAssistantPage({ meta }: { meta: PageMeta }): JSX.Element {
                 )}
               </Panel>
             )}
-            <Panel title={t === "draft" ? "Tài liệu tham khảo (không bắt buộc)" : "Tài liệu"} description="Dán chữ, hoặc chọn tệp Word, Excel, PDF, ảnh chụp.">
+            {t !== "draft" && (
+            <Panel title="Tài liệu" description="Dán chữ, hoặc chọn tệp Word, Excel, PDF, ảnh chụp.">
               <div class="stack">
                 <textarea class="textarea ai-source" placeholder="Dán chữ vào đây…" value={text.value} onInput={(e) => (text.value = e.currentTarget.value)} />
                 <FilePicker list={files} extensions={EXTENSIONS} folders={false} title="Hoặc kéo thả tệp vào đây" />
               </div>
             </Panel>
+            )}
+            {t === "draft" && (
+              <Panel title="Khung văn bản" description="Khung đúng thể thức NĐ30 do Workbee dựng; chỗ để trống sẽ là dấu chấm để điền sau.">
+                <div class="form-grid">
+                  <Select label="Loại văn bản" value={docKind.value} options={DOC_KINDS} onChange={(v) => (docKind.value = v)} />
+                  <TextInput label="Cơ quan ban hành" value={agency.value} placeholder="Phòng Tài chính - Kế hoạch" onInput={(v) => (agency.value = v)} />
+                  <TextInput label="Người ký" value={signer.value} placeholder="Nguyễn Văn An" onInput={(v) => (signer.value = v)} />
+                  <TextInput label="Chức vụ" value={position.value} placeholder="Trưởng phòng" onInput={(v) => (position.value = v)} />
+                </div>
+              </Panel>
+            )}
             {t === "rewrite" && (
               <Panel>
                 <Segmented

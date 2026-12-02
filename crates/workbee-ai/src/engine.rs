@@ -256,7 +256,17 @@ fn best_device(program: &Path) -> Option<String> {
     choice
 }
 
+/// Card tích hợp dùng chung RAM (máy văn phòng phổ biến). Chip Apple cũng dùng chung bộ nhớ nhưng nhanh, không tính.
+pub fn integrated_gpu(name: &str) -> bool {
+    let n = name.to_lowercase();
+    ["intel(r) graphics", "intel(r) uhd", "intel(r) hd", "iris", "radeon(tm) graphics", "radeon graphics", "radeon vega", "llvmpipe", "lavapipe"]
+        .iter()
+        .any(|k| n.contains(k))
+}
+
 /// Chọn từ danh sách dạng `  Vulkan0: NVIDIA GeForce RTX 5060 Ti (16311 MiB, 15060 MiB free)`.
+/// Có card rời → card rời. Chỉ có card tích hợp → `none` (chạy CPU). WHY: máy 169 đo trợ lý trên card Intel
+/// tích hợp chạy quá 30 phút chưa xong bộ thử mà CPU xong trong ~5 phút; bộ nghe card tích hợp cũng chậm hơn CPU.
 fn pick_device(list: &str) -> Option<String> {
     let devices: Vec<(String, String, u64)> = list
         .lines()
@@ -273,15 +283,19 @@ fn pick_device(list: &str) -> Option<String> {
             Some((id.to_string(), rest.to_lowercase(), mib))
         })
         .collect();
-    if devices.len() < 2 {
+    if devices.is_empty() {
         return None;
     }
-    let discrete = |name: &str| ["nvidia", "geforce", "rtx", "radeon rx", "amd radeon pro", "arc a", "arc b"].iter().any(|k| name.contains(k));
+    if devices.iter().all(|(_, name, _)| integrated_gpu(name)) {
+        return Some("none".into());
+    }
+    if devices.len() == 1 {
+        return None;
+    }
     devices
         .iter()
-        .filter(|(_, name, _)| discrete(name))
+        .filter(|(_, name, _)| !integrated_gpu(name))
         .max_by_key(|(_, _, mib)| *mib)
-        .or_else(|| devices.iter().max_by_key(|(_, _, mib)| *mib))
         .map(|(id, _, _)| id.clone())
 }
 
@@ -398,12 +412,19 @@ mod tests {
     }
 
     #[test]
-    fn single_device_needs_no_choice() {
-        assert_eq!(pick_device("Available devices:\n  Vulkan0: Intel(R) UHD (8000 MiB, 7000 MiB free)\n"), None);
+    fn integrated_only_runs_on_cpu() {
+        assert_eq!(pick_device("Available devices:\n  Vulkan0: Intel(R) UHD Graphics 620 (8000 MiB, 7000 MiB free)\n").as_deref(), Some("none"));
+        assert_eq!(pick_device("  Vulkan0: AMD Radeon(TM) Graphics (4000 MiB, 3000 MiB free)\n").as_deref(), Some("none"));
     }
 
     #[test]
-    fn falls_back_to_largest_memory() {
+    fn single_discrete_or_apple_needs_no_choice() {
+        assert_eq!(pick_device("  Vulkan0: NVIDIA GeForce GTX 1650 (4096 MiB, 3000 MiB free)\n"), None);
+        assert_eq!(pick_device("  MTL0: Apple M2 (16384 MiB, 12000 MiB free)\n"), None);
+    }
+
+    #[test]
+    fn unknown_card_beats_integrated() {
         let list = "  Vulkan0: Intel(R) UHD (4000 MiB, 3000 MiB free)\n  Vulkan1: Some GPU (8000 MiB, 7000 MiB free)\n";
         assert_eq!(pick_device(list).as_deref(), Some("Vulkan1"));
     }

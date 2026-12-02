@@ -12,7 +12,7 @@ import { job, runAi } from "../lib/job";
 import { toast } from "../lib/store";
 import type { PageMeta } from "./registry";
 
-type Mode = "word" | "excel" | "invoice" | "contact";
+type Mode = "word" | "excel" | "invoice" | "contact" | "id_card";
 
 const OWNER = "ai-scan";
 const EXTENSIONS: readonly string[] = ["png", "jpg", "jpeg", "webp", "tif", "tiff", "bmp", "pdf"];
@@ -22,6 +22,7 @@ const MODES: readonly (readonly [Mode, string, IconName])[] = [
   ["excel", "Bảng thành Excel", "table_chart"],
   ["invoice", "Hoá đơn → bảng kê", "receipt_long"],
   ["contact", "Danh thiếp → danh bạ", "contacts"],
+  ["id_card", "CCCD → danh sách", "badge"],
 ];
 
 const HINT: Record<Mode, string> = {
@@ -29,6 +30,7 @@ const HINT: Record<Mode, string> = {
   excel: "Ảnh bảng giấy hoặc ảnh chụp màn hình bảng → Excel đúng hàng, đúng cột; số tiền thành số để cộng được.",
   invoice: "Chọn nhiều ảnh hoá đơn, chứng từ → một bảng kê Excel: ký hiệu, số, ngày, MST, tiền hàng, thuế, tổng.",
   contact: "Chọn ảnh danh thiếp → một bảng danh bạ Excel: họ tên, chức vụ, đơn vị, điện thoại, email, địa chỉ.",
+  id_card: "Chọn ảnh căn cước công dân → một danh sách Excel: số định danh, họ tên, ngày sinh, giới tính, quê quán, nơi thường trú. Ảnh đọc ngay trên máy, không gửi đi đâu.",
 };
 
 const mode = signal<Mode>("word");

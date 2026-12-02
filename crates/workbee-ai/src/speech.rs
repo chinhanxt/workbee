@@ -94,7 +94,14 @@ fn to_wav(input: &Path, wav: &Path) -> Result<()> {
 
 /// Chọn card cho bộ nghe từ dòng `ggml_vulkan: N = TÊN … | uma: X |` (uma 1 = card tích hợp dùng chung RAM).
 /// WHY: máy 169 đo được card rời chép 243 giây ghi âm trong 22 giây, card tích hợp mất 307 giây (chậm hơn CPU).
-pub fn pick_listener_device(log: &str) -> Option<usize> {
+/// Thiết bị cho bộ nghe.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ListenerDevice {
+    Gpu(usize),
+    Cpu,
+}
+
+pub fn pick_listener_device(log: &str) -> Option<ListenerDevice> {
     let devices: Vec<(usize, bool)> = log
         .lines()
         .filter_map(|line| {
@@ -104,20 +111,28 @@ pub fn pick_listener_device(log: &str) -> Option<usize> {
             Some((index, info.contains("uma: 1")))
         })
         .collect();
-    if devices.len() < 2 {
+    if devices.is_empty() {
         return None;
     }
-    devices.iter().find(|(_, shared)| !shared).map(|(i, _)| *i)
+    // Chỉ có card tích hợp (dùng chung RAM): CPU nhanh hơn (máy 169: card Intel 307 s, CPU ~6 phút khi
+    // đang bị chương trình khác chiếm 5 nhân; máy rảnh CPU còn nhanh hơn).
+    if devices.iter().all(|(_, shared)| *shared) {
+        return Some(ListenerDevice::Cpu);
+    }
+    if devices.len() == 1 {
+        return None;
+    }
+    devices.iter().find(|(_, shared)| !shared).map(|(i, _)| ListenerDevice::Gpu(*i))
 }
 
 /// Dò card một lần mỗi phiên: chạy bộ nghe trên 0,5 giây im lặng và đọc danh sách card nó in ra.
-fn listener_device(program: &Path, model: &Path) -> Option<usize> {
-    static DEVICE: std::sync::Mutex<Option<Option<usize>>> = std::sync::Mutex::new(None);
+fn listener_device(program: &Path, model: &Path) -> Option<ListenerDevice> {
+    static DEVICE: std::sync::Mutex<Option<Option<ListenerDevice>>> = std::sync::Mutex::new(None);
     let mut cached = DEVICE.lock().unwrap_or_else(|p| p.into_inner());
     if let Some(device) = *cached {
         return device;
     }
-    let probe = (|| -> Option<usize> {
+    let probe = (|| -> Option<ListenerDevice> {
         let dir = tempfile::tempdir().ok()?;
         let wav = dir.path().join("im-lang.wav");
         std::fs::write(&wav, silent_wav(8000)).ok()?;
@@ -163,8 +178,14 @@ fn listen(wav: &Path, out_base: &Path, ctx: &mut ToolContext<'_>, file_index: us
     let threads = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(4).clamp(2, 8);
     let device = listener_device(&program, &model);
     let mut command = hidden_command(&program);
-    if let Some(device) = device {
-        command.args(["-dev", &device.to_string()]);
+    match device {
+        Some(ListenerDevice::Gpu(index)) => {
+            command.args(["-dev", &index.to_string()]);
+        }
+        Some(ListenerDevice::Cpu) => {
+            command.arg("-ng");
+        }
+        None => {}
     }
     command
         .arg("-m")
@@ -538,8 +559,10 @@ mod tests {
     #[test]
     fn listener_prefers_discrete_card() {
         let log = "ggml_vulkan: Found 2 Vulkan devices:\nggml_vulkan: 0 = Intel(R) UHD (Intel Mesa) | uma: 1 | fp16: 1\nggml_vulkan: 1 = NVIDIA GeForce RTX 3050 (NVIDIA) | uma: 0 | fp16: 1\n";
-        assert_eq!(pick_listener_device(log), Some(1));
-        assert_eq!(pick_listener_device("ggml_vulkan: 0 = Intel(R) UHD | uma: 1 |"), None);
+        assert_eq!(pick_listener_device(log), Some(ListenerDevice::Gpu(1)));
+        assert_eq!(pick_listener_device("ggml_vulkan: 0 = Intel(R) UHD | uma: 1 |"), Some(ListenerDevice::Cpu));
+        assert_eq!(pick_listener_device("ggml_vulkan: 0 = NVIDIA GTX 1650 | uma: 0 |"), None);
+        assert_eq!(pick_listener_device("whisper_init: Metal"), None);
     }
 
     #[test]

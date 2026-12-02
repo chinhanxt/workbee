@@ -2,13 +2,16 @@
 //! giống công cụ văn phòng; chữ model viết ra đổ dần qua `token` để giao diện hiện ngay.
 
 pub mod catalog;
+pub mod draft;
 pub mod engine;
 pub mod http;
+pub mod images;
 pub mod media;
 pub mod scan;
 pub mod speech;
 pub mod store;
 pub mod text;
+pub mod word;
 
 use workbee_office::error::{OfficeError, Result};
 use workbee_office::tools::{args, reply, ToolContext};
@@ -46,6 +49,12 @@ pub fn run_tool(name: &str, value: serde_json::Value, ctx: &mut ToolContext<'_>,
         "ai_read" => scan::read(args(name, value)?, ctx, token).and_then(reply),
         "ai_extract" => scan::extract(args(name, value)?, ctx, token).and_then(reply),
         "ai_save" => save(args(name, value)?).and_then(reply),
+        "ai_draft" => draft::run(args(name, value)?, ctx, token).and_then(reply),
+        "ai_word" => word::run(args(name, value)?, ctx, token).and_then(reply),
+        "ai_describe" => images::describe(args(name, value)?, ctx, token).and_then(reply),
+        "ai_name_images" => images::suggest_names(args(name, value)?, ctx, token).and_then(reply),
+        "ai_rename_apply" => images::apply_names(args(name, value)?).and_then(reply),
+        "ai_find_images" => images::find(args(name, value)?, ctx, token).and_then(reply),
         "ai_transcribe" => speech::transcribe(args(name, value)?, ctx, token).and_then(reply),
         _ => Err(OfficeError::Invalid(format!("Không có việc AI {name}."))),
     }
