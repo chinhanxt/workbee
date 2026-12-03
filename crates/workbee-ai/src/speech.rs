@@ -533,6 +533,10 @@ pub fn transcribe(args: TranscribeArgs, ctx: &mut ToolContext<'_>, token: &mut d
             if let (true, Some(lease)) = (args.punctuate, lease.as_ref()) {
                 punctuate(&mut segments, lease, ctx)?;
             }
+            // Số đọc thành chữ → chữ số ("một nghìn chín trăm bảy tám" → 1978), bằng luật, sau bước dấu câu.
+            for segment in segments.iter_mut() {
+                segment.text = crate::vi_number::digits_in(&segment.text);
+            }
             let mut written = Vec::new();
             let plain: String = to_paragraphs(&segments).into_iter().map(|(start, p)| format!("[{}] {p}", clock(start, false))).collect::<Vec<_>>().join("\n\n");
             token(&plain);

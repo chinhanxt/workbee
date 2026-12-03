@@ -17,6 +17,7 @@ pub mod slides;
 pub mod speech;
 pub mod store;
 pub mod text;
+pub mod vi_number;
 pub mod word;
 
 use workbee_office::error::{OfficeError, Result};

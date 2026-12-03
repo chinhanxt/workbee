@@ -44,6 +44,11 @@ Kết luận:
   yếu: số đọc thành chữ ("1978" → "một nghìn chín trăm bảy tám", "21 - 20" → "hai mươi mốt, hai mươi") và tên riêng
   nước ngoài phiên âm ("Mozambique" → "Mô Gia Bi"). Phòng thử: `~/ai-lab/asr_real.py`. WAV đã đúng 16 kHz mono 16-bit
   chép thẳng, không cần ffmpeg.
+- **Số đọc thành chữ → chữ số** (`vi_number.rs`, bằng luật, sau bước dấu câu): "một nghìn chín trăm bảy tám" → 1978,
+  "một triệu hai" → 1.200.000, "ba phẩy năm phần trăm" → 3,5%, "ngày hai mươi tháng mười hai" → ngày 20 tháng 12.
+  Số nhỏ đứng một mình giữ chữ ("một số nước", "hai năm", "mỗi ngày một số", "hàng tháng một lần"). FLEURS: sai
+  10,6% → 8,5%. VIVOS: 5/5 câu toàn số đổi đúng ("chín mươi chín mươi mốt" → "90 91"); WER VIVOS lên 11,9% chỉ vì lời
+  gốc của bộ này ghi số bằng chữ. Soát tay mọi chỗ đổi trong 80 câu: không đổi nhầm.
 
 ## Tính năng
 
