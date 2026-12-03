@@ -2,6 +2,7 @@
 //! giống công cụ văn phòng; chữ model viết ra đổ dần qua `token` để giao diện hiện ngay.
 
 pub mod catalog;
+pub mod command;
 pub mod docscan;
 pub mod draft;
 pub mod engine;
@@ -65,6 +66,8 @@ pub fn run_tool(name: &str, value: serde_json::Value, ctx: &mut ToolContext<'_>,
         "ai_name_images" => images::suggest_names(args(name, value)?, ctx, token).and_then(reply),
         "ai_rename_apply" => images::apply_names(args(name, value)?).and_then(reply),
         "ai_find_images" => images::find(args(name, value)?, ctx, token).and_then(reply),
+        "ai_command_plan" => command::plan(args(name, value)?, ctx).and_then(reply),
+        "ai_command_run" => command::run(args(name, value)?, ctx).and_then(reply),
         "id_photo" => idphoto::make(args(name, value)?, ctx).and_then(reply),
         "scan_clean" => docscan::clean(args(name, value)?, ctx).and_then(reply),
         "ai_transcribe" => speech::transcribe(args(name, value)?, ctx, token).and_then(reply),

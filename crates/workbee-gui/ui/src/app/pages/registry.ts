@@ -83,6 +83,15 @@ export const PAGES: readonly PageMeta[] = [
     keywords: "ai ghi am chep loi bien ban hop cuoc hop video phu de srt giong noi",
   },
   {
+    id: "ai-command",
+    title: "Ra lệnh bằng lời",
+    description: "Gõ việc như dặn đồng nghiệp: “chuyển Word sang PDF, gộp, đánh số trang” — xem các bước rồi bấm chạy.",
+    icon: "keyboard_command_key",
+    tone: "purple",
+    group: "Trợ lý AI",
+    keywords: "ra lenh bang loi tro ly lenh tu dong nhieu buoc gop chuyen pdf danh so trang nen chu chim tach xoay xoa trang",
+  },
+  {
     id: "word",
     title: "Định dạng Word",
     description: "Font, lề, số trang, xoay trang, mục lục, đề mục NĐ30, sửa lỗi, bảo mật.",

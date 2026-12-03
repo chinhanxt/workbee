@@ -399,3 +399,92 @@
 .id-preview img {
   max-height: 380px;
 }
+
+/* ---------------------------------------------------------------- ra lệnh bằng lời: các bước nối nhau */
+.cmd-input {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.cmd-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cmd-examples .chip {
+  cursor: pointer;
+  white-space: normal;
+  height: auto;
+  min-height: 30px;
+  padding: 4px 12px;
+  text-align: left;
+}
+
+.cmd-steps {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cmd-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px 36px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+/* đường nối giữa các bước */
+.cmd-step + .cmd-step::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 12px;
+  width: 2px;
+  height: 20px;
+  background: var(--outline-variant);
+}
+
+.cmd-step__num {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cmd-step__icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+}
+
+.cmd-step__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.cmd-files {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.cmd-files svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}

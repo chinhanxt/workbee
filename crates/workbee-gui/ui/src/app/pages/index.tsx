@@ -12,6 +12,7 @@ import { OcrPage } from "./OcrPage";
 import { PdfPage } from "./PdfPage";
 import { DocCleanPage } from "./DocCleanPage";
 import { IdPhotoPage } from "./IdPhotoPage";
+import { AiCommandPage } from "./AiCommandPage";
 import { RenamePage } from "./RenamePage";
 import { SpecPage } from "./SpecPage";
 import { TemplatesPage } from "./TemplatesPage";
@@ -42,6 +43,7 @@ export const PAGE_COMPONENTS: Record<string, PageComponent> = {
   pdf: PdfPage,
   "doc-clean": DocCleanPage,
   "id-photo": IdPhotoPage,
+  "ai-command": AiCommandPage,
   ocr: OcrPage,
   compare: ComparePage,
   rename: RenamePage,
