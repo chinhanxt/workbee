@@ -6,6 +6,7 @@ pub mod docscan;
 pub mod draft;
 pub mod engine;
 pub mod http;
+pub mod idphoto;
 pub mod images;
 pub mod media;
 pub mod more_ai;
@@ -64,6 +65,7 @@ pub fn run_tool(name: &str, value: serde_json::Value, ctx: &mut ToolContext<'_>,
         "ai_name_images" => images::suggest_names(args(name, value)?, ctx, token).and_then(reply),
         "ai_rename_apply" => images::apply_names(args(name, value)?).and_then(reply),
         "ai_find_images" => images::find(args(name, value)?, ctx, token).and_then(reply),
+        "id_photo" => idphoto::make(args(name, value)?, ctx).and_then(reply),
         "scan_clean" => docscan::clean(args(name, value)?, ctx).and_then(reply),
         "ai_transcribe" => speech::transcribe(args(name, value)?, ctx, token).and_then(reply),
         _ => Err(OfficeError::Invalid(format!("Không có việc AI {name}."))),

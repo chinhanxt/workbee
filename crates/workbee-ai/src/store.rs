@@ -72,7 +72,7 @@ fn find_file(dir: &Path, name: &str, depth: usize) -> Option<PathBuf> {
 
 pub fn pack_installed(id: PackId) -> bool {
     let pack = Pack::get(id);
-    engine_program(pack.engine).is_some() && pack.models.iter().all(|m| ready(&model_path(m), m))
+    pack.engine.is_none_or(|e| engine_program(e).is_some()) && pack.models.iter().all(|m| ready(&model_path(m), m))
 }
 
 // ------------------------------------------------------------------ trạng thái
@@ -107,6 +107,7 @@ pub struct AiStatus {
     /// Gói trợ lý đang dùng (bản đầy đủ nếu có, không thì bản nhẹ).
     pub assistant: Option<PackId>,
     pub listener: bool,
+    pub photo: bool,
 }
 
 pub fn status() -> AiStatus {
@@ -115,7 +116,8 @@ pub fn status() -> AiStatus {
         .iter()
         .map(|&id| {
             let pack = Pack::get(id);
-            let engine = pack.engine.asset();
+            // Gói không có bộ máy ngoài (model chạy trong app) thì máy nào cũng dùng được.
+            let available = pack.engine.is_none_or(|e| e.asset().is_some());
             let installed = pack_installed(id);
             let missing: u64 = pack
                 .models
@@ -123,23 +125,26 @@ pub fn status() -> AiStatus {
                 .filter(|m| !ready(&model_path(m), m))
                 .map(|m| m.size)
                 .sum::<u64>()
-                + if engine_program(pack.engine).is_some() { 0 } else { engine.map_or(0, |a| a.size) };
+                + match pack.engine {
+                    Some(e) if engine_program(e).is_none() => e.asset().map_or(0, |a| a.size),
+                    _ => 0,
+                };
             let recommended = match id {
                 PackId::Assistant => ram.is_none_or(|r| r >= 12),
                 PackId::AssistantLite => ram.is_some_and(|r| r < 12),
-                PackId::Listener => true,
+                PackId::Listener | PackId::Photo => true,
             };
             PackStatus {
                 id,
                 name: pack.name,
                 purpose: pack.purpose,
                 installed,
-                available: engine.is_some(),
+                available,
                 download_bytes: missing,
                 disk_bytes: pack.download_size(),
                 min_ram_gb: pack.min_ram_gb,
                 recommended,
-                note: engine.is_none().then(|| "Gói này chưa có bản cho máy này.".to_string()),
+                note: (!available).then(|| "Gói này chưa có bản cho máy này.".to_string()),
                 partial: pack.models.iter().any(|m| model_path(m).with_extension("part").exists()),
             }
         })
@@ -149,6 +154,7 @@ pub fn status() -> AiStatus {
         packs,
         assistant: assistant_pack(),
         listener: pack_installed(PackId::Listener),
+        photo: pack_installed(PackId::Photo),
     }
 }
 
@@ -200,13 +206,12 @@ pub struct InstallReply {
 /// Tải đủ bộ máy + model của gói. Tiến độ báo theo MB qua `ctx.progress`.
 pub fn install(id: PackId, ctx: &mut ToolContext<'_>) -> Result<InstallReply> {
     let pack = Pack::get(id);
-    let engine = pack
-        .engine
-        .asset()
-        .ok_or_else(|| OfficeError::Invalid(format!("{} chưa có bản cho máy này.", pack.name)))?;
     let mut todo: Vec<(Asset, PathBuf)> = Vec::new();
-    if engine_program(pack.engine).is_none() {
-        todo.push((engine, engines_dir().join(pack.engine.dir_name())));
+    if let Some(engine) = pack.engine {
+        let asset = engine.asset().ok_or_else(|| OfficeError::Invalid(format!("{} chưa có bản cho máy này.", pack.name)))?;
+        if engine_program(engine).is_none() {
+            todo.push((asset, engines_dir().join(engine.dir_name())));
+        }
     }
     for model in &pack.models {
         let path = model_path(model);
@@ -243,11 +248,14 @@ pub fn remove(id: PackId) -> Result<AiStatus> {
             }
         }
     }
+    let Some(engine) = pack.engine else {
+        return Ok(status());
+    };
     let still_used = PackId::ALL
         .iter()
-        .any(|&other| other != id && Pack::get(other).engine == pack.engine && pack_installed(other));
+        .any(|&other| other != id && Pack::get(other).engine == Some(engine) && pack_installed(other));
     if !still_used {
-        let dir = engines_dir().join(pack.engine.dir_name());
+        let dir = engines_dir().join(engine.dir_name());
         let _ = std::fs::remove_file(marker(&dir));
         if dir.exists() {
             std::fs::remove_dir_all(&dir).map_err(|e| OfficeError::io(&dir, e))?;

@@ -68,6 +68,7 @@ import icBrandingWatermark from "@material-symbols/svg-400/rounded/branding_wate
 import icTextSnippet from "@material-symbols/svg-400/rounded/text_snippet.svg?raw";
 import icNumbers from "@material-symbols/svg-400/rounded/numbers.svg?raw";
 import icPerson from "@material-symbols/svg-400/rounded/person.svg?raw";
+import icAccountBox from "@material-symbols/svg-400/rounded/account_box.svg?raw";
 import icSortByAlpha from "@material-symbols/svg-400/rounded/sort_by_alpha.svg?raw";
 import icCall from "@material-symbols/svg-400/rounded/call.svg?raw";
 import icCake from "@material-symbols/svg-400/rounded/cake.svg?raw";
@@ -275,6 +276,7 @@ export const ICONS = {
   text_snippet: icTextSnippet,
   numbers: icNumbers,
   person: icPerson,
+  account_box: icAccountBox,
   sort_by_alpha: icSortByAlpha,
   call: icCall,
   cake: icCake,

@@ -173,6 +173,15 @@ export const PAGES: readonly PageMeta[] = [
     keywords: "lam sach anh chup giay to scan camscanner cat net thang khu bong den trang pdf dien thoai",
   },
   {
+    id: "id-photo",
+    title: "Ảnh thẻ",
+    description: "Ảnh chân dung → ảnh thẻ 3×4, 4×6 nền trắng hoặc xanh, đúng 300 DPI, kèm tờ in 10×15 cm.",
+    icon: "account_box",
+    tone: "red",
+    group: "PDF & ảnh",
+    keywords: "anh the 3x4 4x6 2x3 xoa nen tach nen doi nen xanh trang chan dung ho so in anh",
+  },
+  {
     id: "encoding",
     title: "Đổi mã & dọn tệp",
     description: "TCVN3, VNI ↔ Unicode cho cả file, chữ hoa/thường, gỡ mã lệnh tự động chứa virus.",

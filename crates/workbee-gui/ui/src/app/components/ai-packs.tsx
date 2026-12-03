@@ -1,7 +1,7 @@
 // Danh sách gói AI trong Cài đặt: tải / xoá từng gói, tiến độ tải, gói khuyên dùng cho máy này.
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
-import { aiStatus, installPack, PACK_OWNER, removePack, size, type PackStatus } from "../lib/ai";
+import { aiStatus, installPack, PACK_OWNER, packIcon, removePack, size, type PackStatus } from "../lib/ai";
 import { errorText } from "../lib/ipc";
 import { job } from "../lib/job";
 import { toast } from "../lib/store";
@@ -15,7 +15,7 @@ function PackRow({ pack, index }: { pack: PackStatus; index: number }): JSX.Elem
   return (
     <div class="set-item ai-pack" style={{ animationDelay: `${index * 40}ms` }}>
       <span class={`ai-pack__icon ${pack.installed ? "ai-pack__icon--on" : ""}`}>
-        <Icon name={pack.id === "listener" ? "graphic_eq" : "wand_stars"} />
+        <Icon name={packIcon(pack.id)} />
       </span>
       <div class="set-item__text">
         <span class="row t-label">

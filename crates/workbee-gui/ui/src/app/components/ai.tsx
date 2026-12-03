@@ -3,13 +3,13 @@
 import "../design/pages-ai.css";
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useLayoutEffect, useRef } from "preact/hooks";
-import { aiStatus, aiStatusError, installPack, PACK_OWNER, refreshAi, size, suggestedAssistant, type AiStatus, type PackStatus } from "../lib/ai";
+import { aiStatus, aiStatusError, installPack, isAssistantPack, PACK_OWNER, packIcon, refreshAi, size, suggestedAssistant, type AiStatus, type PackStatus } from "../lib/ai";
 import { call, errorText, pickSave, reveal } from "../lib/ipc";
 import { aiText, cancelJob, job, jobLog } from "../lib/job";
 import { toast } from "../lib/store";
 import { Button, Icon, IconButton, Notice, ProgressBar, Skeleton, Spinner } from "./ui";
 
-export type Need = "assistant" | "listener";
+export type Need = "assistant" | "listener" | "photo";
 
 export function useAiStatus(): AiStatus | null {
   useEffect(() => {
@@ -19,7 +19,14 @@ export function useAiStatus(): AiStatus | null {
 }
 
 export function hasNeed(status: AiStatus | null, need: Need): boolean {
-  return status !== null && (need === "assistant" ? status.assistant !== null : status.listener);
+  return status !== null && (need === "assistant" ? status.assistant !== null : need === "photo" ? status.photo : status.listener);
+}
+
+/** "1,2 / 3,4 GB" cho gói lớn, "12 / 24 MB" cho gói nhỏ (tiến độ tải tính theo MB). */
+function amount(doneMb: number, totalMb: number): string {
+  if (totalMb < 1024) return `${doneMb} / ${totalMb} MB`;
+  const gb = (mb: number): string => (mb / 1024).toFixed(1).replace(".", ",");
+  return `${gb(doneMb)} / ${gb(totalMb)} GB`;
 }
 
 /** Tiến độ tải gói (dùng chung cho cổng và Cài đặt). */
@@ -33,7 +40,7 @@ export function PackProgress(): JSX.Element | null {
       <div class="row row--between t-body-sm muted">
         <span class="row">
           <Spinner small />
-          {state.total > 0 ? `${(state.done / 1024).toFixed(1).replace(".", ",")} / ${(state.total / 1024).toFixed(1).replace(".", ",")} GB` : jobLog.value || "Đang chuẩn bị…"}
+          {state.total > 0 ? amount(state.done, state.total) : jobLog.value || "Đang chuẩn bị…"}
         </span>
         <Button variant="text" small icon="stop" onClick={cancelJob}>
           Dừng
@@ -49,7 +56,7 @@ function InstallCard({ pack, alt }: { pack: PackStatus; alt?: PackStatus }): JSX
   return (
     <section class="ai-gate enter-rise">
       <div class="ai-gate__art" aria-hidden="true">
-        <Icon name={pack.id === "listener" ? "graphic_eq" : "wand_stars"} />
+        <Icon name={packIcon(pack.id)} />
       </div>
       <div class="stack stack--sm" style={{ minWidth: 0 }}>
         <h2 class="t-title">Tải {pack.name} một lần để dùng</h2>
@@ -98,12 +105,12 @@ export function AiGate(props: { need: Need; children: ComponentChildren }): JSX.
   }
   if (status === null) return <Skeleton rows={3} />;
   if (hasNeed(status, props.need)) return <>{props.children}</>;
-  if (props.need === "listener") {
-    const pack: PackStatus | undefined = status.packs.find((p) => p.id === "listener");
-    return pack ? <InstallCard pack={pack} /> : <Notice tone="info">Gói nghe ghi âm chưa có cho máy này.</Notice>;
+  if (props.need !== "assistant") {
+    const pack: PackStatus | undefined = status.packs.find((p) => p.id === props.need);
+    return pack ? <InstallCard pack={pack} /> : <Notice tone="info">Gói này chưa có cho máy này.</Notice>;
   }
   const main: PackStatus | undefined = suggestedAssistant(status);
-  const other: PackStatus | undefined = status.packs.find((p) => p.id !== "listener" && p.id !== main?.id);
+  const other: PackStatus | undefined = status.packs.find((p) => isAssistantPack(p.id) && p.id !== main?.id);
   return main ? <InstallCard pack={main} alt={main.id === "assistant" ? other : undefined} /> : <Notice tone="info">Gói trợ lý chưa có cho máy này.</Notice>;
 }
 

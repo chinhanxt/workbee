@@ -11,6 +11,7 @@ import { SettingsPage } from "./SettingsPage";
 import { OcrPage } from "./OcrPage";
 import { PdfPage } from "./PdfPage";
 import { DocCleanPage } from "./DocCleanPage";
+import { IdPhotoPage } from "./IdPhotoPage";
 import { RenamePage } from "./RenamePage";
 import { SpecPage } from "./SpecPage";
 import { TemplatesPage } from "./TemplatesPage";
@@ -40,6 +41,7 @@ export const PAGE_COMPONENTS: Record<string, PageComponent> = {
   settings: SettingsPage,
   pdf: PdfPage,
   "doc-clean": DocCleanPage,
+  "id-photo": IdPhotoPage,
   ocr: OcrPage,
   compare: ComparePage,
   rename: RenamePage,

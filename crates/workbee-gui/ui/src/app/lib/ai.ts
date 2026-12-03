@@ -3,7 +3,15 @@ import { signal } from "@preact/signals";
 import { call, errorText } from "./ipc";
 import { runAi } from "./job";
 
-export type PackId = "assistant" | "assistant_lite" | "listener";
+export type PackId = "assistant" | "assistant_lite" | "listener" | "photo";
+
+/** Hai gói trợ lý chữ/ảnh (bản đầy đủ, bản nhẹ). */
+export const isAssistantPack = (id: PackId): boolean => id === "assistant" || id === "assistant_lite";
+
+/** Biểu tượng theo việc của gói. */
+export function packIcon(id: PackId): "graphic_eq" | "account_box" | "wand_stars" {
+  return id === "listener" ? "graphic_eq" : id === "photo" ? "account_box" : "wand_stars";
+}
 
 export interface PackStatus {
   id: PackId;
@@ -24,6 +32,7 @@ export interface AiStatus {
   packs: PackStatus[];
   assistant: PackId | null;
   listener: boolean;
+  photo: boolean;
 }
 
 export const aiStatus = signal<AiStatus | null>(null);
@@ -59,5 +68,5 @@ export async function removePack(id: PackId): Promise<void> {
 
 /** Gói trợ lý nên đề xuất tải cho máy này. */
 export function suggestedAssistant(status: AiStatus): PackStatus | undefined {
-  return status.packs.find((p) => p.id !== "listener" && p.recommended) ?? status.packs.find((p) => p.id === "assistant");
+  return status.packs.find((p) => isAssistantPack(p.id) && p.recommended) ?? status.packs.find((p) => p.id === "assistant");
 }

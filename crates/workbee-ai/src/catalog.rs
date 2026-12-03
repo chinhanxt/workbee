@@ -13,10 +13,12 @@ pub enum PackId {
     AssistantLite,
     /// Nghe ghi âm tiếng Việt → chữ.
     Listener,
+    /// Ảnh thẻ: tách người khỏi nền + dò khuôn mặt (model nhỏ, chạy ngay trong app).
+    Photo,
 }
 
 impl PackId {
-    pub const ALL: [PackId; 3] = [PackId::Assistant, PackId::AssistantLite, PackId::Listener];
+    pub const ALL: [PackId; 4] = [PackId::Assistant, PackId::AssistantLite, PackId::Listener, PackId::Photo];
 }
 
 /// Cách xử lý tệp sau khi tải.
@@ -195,13 +197,31 @@ const PHOWHISPER: Asset = Asset {
     unpack: Unpack::None,
 };
 
+// Ảnh thẻ: chạy bằng tract (Rust thuần) ngay trong app, không cần bộ máy ngoài.
+// MODNet bản fp32 (bản uint8 nhỏ hơn nhưng tách hỏng mảng lớn khi đo trên ảnh chân dung thật).
+const MODNET: Asset = Asset {
+    name: "tach-nen.onnx",
+    url: "https://huggingface.co/Xenova/modnet/resolve/fa2fa546052fba4c08921230a26cc69a333fca12/onnx/model.onnx",
+    sha256: "07c308cf0fc7e6e8b2065a12ed7fc07e1de8febb7dc7839d7b7f15dd66584df9",
+    size: 25_888_640,
+    unpack: Unpack::None,
+};
+const YUNET: Asset = Asset {
+    name: "tim-mat.onnx",
+    url: "https://huggingface.co/opencv/face_detection_yunet/resolve/3cc26e7f1014a5ee5d74a42acee58bafc9d0a310/face_detection_yunet_2023mar.onnx",
+    sha256: "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+    size: 232_589,
+    unpack: Unpack::None,
+};
+
 /// Một gói: bộ máy + các tệp model.
 #[derive(Debug, Clone)]
 pub struct Pack {
     pub id: PackId,
     pub name: &'static str,
     pub purpose: &'static str,
-    pub engine: Engine,
+    /// Bộ máy ngoài phải tải; `None` = model chạy ngay trong app.
+    pub engine: Option<Engine>,
     pub models: Vec<Asset>,
     /// RAM tối thiểu nên có (GB) để chạy mượt.
     pub min_ram_gb: u32,
@@ -214,7 +234,7 @@ impl Pack {
                 id,
                 name: "Gói trợ lý",
                 purpose: "Đọc ảnh chụp, bản scan, hoá đơn; tóm tắt, hỏi đáp, soạn, sửa và dịch văn bản. Chính xác nhất.",
-                engine: Engine::Llama,
+                engine: Some(Engine::Llama),
                 models: vec![QWEN4B, QWEN4B_EYES],
                 min_ram_gb: 12,
             },
@@ -222,7 +242,7 @@ impl Pack {
                 id,
                 name: "Gói trợ lý nhẹ",
                 purpose: "Cùng các việc như Gói trợ lý, nhẹ hơn một nửa cho máy 8 GB RAM; chữ khó đọc có thể sai nhiều hơn.",
-                engine: Engine::Llama,
+                engine: Some(Engine::Llama),
                 models: vec![QWEN2B, QWEN2B_EYES],
                 min_ram_gb: 6,
             },
@@ -230,16 +250,24 @@ impl Pack {
                 id,
                 name: "Gói nghe ghi âm",
                 purpose: "Chép lời ghi âm, video cuộc họp tiếng Việt thành chữ, làm biên bản và phụ đề.",
-                engine: Engine::Whisper,
+                engine: Some(Engine::Whisper),
                 models: vec![PHOWHISPER],
                 min_ram_gb: 6,
+            },
+            PackId::Photo => Pack {
+                id,
+                name: "Gói ảnh thẻ",
+                purpose: "Xoá nền ảnh chân dung, đổi nền trắng hoặc xanh, cắt đúng cỡ 3×4, 4×6 và xếp tờ in 10×15.",
+                engine: None,
+                models: vec![MODNET, YUNET],
+                min_ram_gb: 4,
             },
         }
     }
 
     /// Tổng dung lượng tải (kể cả bộ máy).
     pub fn download_size(&self) -> u64 {
-        self.models.iter().map(|m| m.size).sum::<u64>() + self.engine.asset().map_or(0, |a| a.size)
+        self.models.iter().map(|m| m.size).sum::<u64>() + self.engine.and_then(Engine::asset).map_or(0, |a| a.size)
     }
 }
 
@@ -251,7 +279,7 @@ mod tests {
     fn every_asset_is_pinned_and_hashed() {
         for id in PackId::ALL {
             let pack = Pack::get(id);
-            for asset in pack.models.iter().copied().chain(pack.engine.asset()) {
+            for asset in pack.models.iter().copied().chain(pack.engine.and_then(Engine::asset)) {
                 assert_eq!(asset.sha256.len(), 64, "{} thiếu SHA-256", asset.name);
                 assert!(asset.url.starts_with("https://"), "{}", asset.url);
                 // WHY: URL theo nhánh `main` đổi nội dung theo thời gian thì SHA-256 ghim sẽ sai.
@@ -265,7 +293,7 @@ mod tests {
     fn model_names_never_show_up_in_pack_names() {
         for id in PackId::ALL {
             let pack = Pack::get(id);
-            for word in ["Qwen", "Whisper", "llama", "GGUF"] {
+            for word in ["Qwen", "Whisper", "llama", "GGUF", "MODNet", "YuNet", "ONNX"] {
                 assert!(!pack.name.contains(word) && !pack.purpose.contains(word), "{word} lộ trong {}", pack.name);
             }
         }

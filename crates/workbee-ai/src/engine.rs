@@ -108,7 +108,7 @@ fn ensure(pack: PackId, cancelled: &dyn Fn() -> bool) -> Result<u16> {
         *guard = None;
     }
     let spec = Pack::get(pack);
-    if spec.engine != Engine::Llama {
+    if spec.engine != Some(Engine::Llama) {
         return Err(OfficeError::Invalid("Gói này không chạy trên máy chủ chữ/ảnh.".into()));
     }
     let program = store::engine_program(Engine::Llama)
