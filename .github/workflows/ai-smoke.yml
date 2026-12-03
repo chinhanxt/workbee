@@ -1,0 +1,53 @@
+name: ai-smoke
+
+# Chạy thật các tính năng AI trên Windows, macOS (Apple Silicon) và Linux như máy người dùng: tải gói thật
+# (kiểm SHA-256), chạy llama-server / tract thật trên CPU của máy CI (không có card đồ hoạ), kiểm kết quả.
+# Gói trợ lý nhẹ ~1,9 GB nên chỉ chạy tay, không chạy mỗi lần đẩy mã.
+on:
+  workflow_dispatch:
+    inputs:
+      packs:
+        description: Gói cần thử (photo, lite)
+        required: false
+        default: photo,lite
+
+permissions:
+  contents: read
+
+env:
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  # WHY: gói AI lưu đúng một chỗ biết trước để đọc nhật ký máy chủ khi lỗi.
+  WORKBEE_AI_DIR: ${{ github.workspace }}/../ai-data
+  # WHY: bảng điều khiển Windows mặc định cp1252, in chữ Việt và ✓ sẽ lỗi.
+  PYTHONUTF8: "1"
+
+jobs:
+  ai-smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        with:
+          toolchain: stable
+      - if: runner.os == 'Linux'
+        run: scripts/ci/setup-build-deps.sh
+      - if: runner.os == 'Windows'
+        run: ./scripts/ci/setup-windows-deps.ps1
+        shell: pwsh
+      - if: runner.os == 'macOS'
+        run: scripts/ci/setup-macos-deps.sh arm64
+      - run: cargo build --locked --release -p workbee-ai --example ai_tool
+      - shell: bash
+        run: |
+          tool=target/release/examples/ai_tool
+          [ -f "$tool.exe" ] && tool="$tool.exe"
+          py=python3; command -v python3 >/dev/null || py=python
+          "$py" scripts/ci/ai_smoke.py "$tool" "$RUNNER_TEMP/ai-smoke" --packs "${{ inputs.packs }}"
+      - if: failure()
+        shell: bash
+        run: tail -n 120 "$WORKBEE_AI_DIR/may-chu.log" || true
