@@ -2,9 +2,10 @@
 """Chạy thật các tính năng AI trên máy đang chạy (Windows / macOS / Linux) bằng example `ai_tool`:
 tải gói thật (kiểm SHA-256), chạy bộ máy thật, kiểm kết quả. Dùng trong .github/workflows/ai-smoke.yml.
 
-    python3 scripts/ci/ai_smoke.py <đường dẫn ai_tool> <thư mục làm việc> [--packs photo,lite]
+    python3 scripts/ci/ai_smoke.py <đường dẫn ai_tool> <thư mục làm việc> [--packs photo,lite,listen]
 """
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -42,6 +43,20 @@ def check(title: str, fn) -> None:
     except Exception as e:  # noqa: BLE001 — báo đủ mọi lỗi vào bảng tổng kết
         results.append((title, False, str(e)[-1500:], time.time() - started))
         print(f"✗ {title}: {e}", flush=True)
+
+
+def words(s: str) -> list[str]:
+    return re.sub(r"[^\w\s]", " ", unicodedata.normalize("NFC", s.lower())).split()
+
+
+def edits(r: list[str], h: list[str]) -> int:
+    prev = list(range(len(h) + 1))
+    for i, a in enumerate(r, 1):
+        cur = [i]
+        for j, b in enumerate(h, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a != b)))
+        prev = cur
+    return prev[-1]
 
 
 def norm(s: str) -> str:
@@ -140,6 +155,31 @@ def main() -> int:
             return " → ".join(s["label"] for s in r["steps"])
 
         check("Ra lệnh bằng lời: lập các bước", command)
+
+    if "listen" in packs:
+        def install_listener():
+            r = run(tool, "ai_install", {"pack": "listener"}, timeout=5400)
+            assert r["status"]["listener"], r["status"]
+            return "đã tải, SHA-256 khớp"
+
+        check("Gói nghe ghi âm: tải bộ máy + model", install_listener)
+
+        def listen():
+            d = work / "listen"
+            d.mkdir()
+            shutil.copy(FIXTURES / "nghien-cuu-ai.wav", d)
+            # Có gói trợ lý thì thêm dấu câu luôn: kiểm cả lớp chặn AI làm rơi chữ.
+            punct = "lite" in packs
+            r = run(tool, "ai_transcribe", {"files": [str(d / "nghien-cuu-ai.wav")], "outputs": ["txt"], "punctuate": punct})
+            rep = r["reports"][0]
+            assert rep["ok"], rep["message"]
+            hyp = re.sub(r"\[\d+:\d+(:\d+)?\]", " ", Path(rep["output"]).read_text(encoding="utf-8"))
+            ref = "Nghiên cứu Trí tuệ nhân tạo bao gồm tạo ra những cỗ máy tự động hóa các tác vụ đòi hỏi hành vi thông minh."
+            wer = edits(words(ref), words(hyp)) / len(words(ref))
+            assert wer <= 0.2, f"sai {wer:.0%}: {hyp.strip()}"
+            return f"sai {wer:.0%} từ{' (có dấu câu)' if punct else ''}: {hyp.strip()[:120]}"
+
+        check("Chép lời ghi âm tiếng Việt (giọng thật, FLEURS)", listen)
 
     summary = ["| Việc | Kết quả | Thời gian | Chi tiết |", "|---|---|---|---|"]
     for title, ok, detail, sec in results:

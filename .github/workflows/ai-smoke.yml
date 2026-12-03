@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       packs:
-        description: Gói cần thử (photo, lite)
+        description: Gói cần thử (photo, lite, listen)
         required: false
-        default: photo,lite
+        default: photo,lite,listen
 
 permissions:
   contents: read

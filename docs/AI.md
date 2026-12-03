@@ -38,6 +38,12 @@ Kết luận:
   (cờ `uma: 0`). Bản CPU chính thức quá chậm nên tự dựng bản Vulkan/Metal (`.github/workflows/whisper.yml`).
 - **Thêm dấu câu**: AI chỉ được thêm dấu; đoạn lệch quá 8% số từ giữ lời gốc. Lần đầu (không kiểm) AI tóm
   gọn, mất 26% số từ. Cả luồng 4 phút ghi âm: 38 s, 927/930 từ.
+- **Giọng người thật (02/12/2026, đúng đường chạy của app, máy 169)**: FLEURS vi_vn dev (Google, CC BY 4.0, 40 câu,
+  503 s, giọng nam nhiều vùng) sai 10,6% số từ; VIVOS test (ĐHQG-HCM, 40 câu, 19 người đọc có nữ) sai 4,2% (PhoWhisper
+  có thể đã học VIVOS nên số này lạc quan). Bật thêm dấu câu không làm rơi chữ (cùng 10,6% / 4,2%). Lỗi còn lại chủ
+  yếu: số đọc thành chữ ("1978" → "một nghìn chín trăm bảy tám", "21 - 20" → "hai mươi mốt, hai mươi") và tên riêng
+  nước ngoài phiên âm ("Mozambique" → "Mô Gia Bi"). Phòng thử: `~/ai-lab/asr_real.py`. WAV đã đúng 16 kHz mono 16-bit
+  chép thẳng, không cần ffmpeg.
 
 ## Tính năng
 

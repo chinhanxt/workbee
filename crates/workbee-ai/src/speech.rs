@@ -72,8 +72,38 @@ fn invalid(message: impl Into<String>) -> OfficeError {
     OfficeError::Invalid(message.into())
 }
 
+/// WAV đã đúng định dạng bộ nghe cần (PCM 16-bit, 16 kHz, một kênh): đọc đầu tệp RIFF.
+pub fn is_listener_wav(path: &Path) -> bool {
+    let Ok(mut file) = std::fs::File::open(path) else { return false };
+    let mut head = [0u8; 4096];
+    let n = std::io::Read::read(&mut file, &mut head).unwrap_or(0);
+    let head = &head[..n];
+    if n < 36 || &head[0..4] != b"RIFF" || &head[8..12] != b"WAVE" {
+        return false;
+    }
+    let mut at = 12;
+    while at + 8 <= head.len() {
+        let size = u32::from_le_bytes([head[at + 4], head[at + 5], head[at + 6], head[at + 7]]) as usize;
+        if &head[at..at + 4] == b"fmt " && at + 24 <= head.len() {
+            let f = &head[at + 8..];
+            let format = u16::from_le_bytes([f[0], f[1]]);
+            let channels = u16::from_le_bytes([f[2], f[3]]);
+            let rate = u32::from_le_bytes([f[4], f[5], f[6], f[7]]);
+            let bits = u16::from_le_bytes([f[14], f[15]]);
+            return format == 1 && channels == 1 && rate == 16_000 && bits == 16;
+        }
+        at += 8 + size + (size & 1);
+    }
+    false
+}
+
 /// Đổi âm thanh/video sang WAV 16 kHz mono (định dạng bộ nghe cần) bằng ffmpeg đi kèm.
+/// WAV đã đúng định dạng thì chép thẳng: máy chưa có ffmpeg vẫn chép lời được tệp ghi âm chuẩn.
 fn to_wav(input: &Path, wav: &Path) -> Result<()> {
+    if is_listener_wav(input) {
+        std::fs::copy(input, wav).map_err(|e| OfficeError::io(input, e))?;
+        return Ok(());
+    }
     let ffmpeg = workbee_core::find_ffmpeg().ok_or_else(|| invalid("Thiếu bộ xử lý âm thanh. Vào Cài đặt › Thành phần bổ sung để cài."))?;
     let mut command = hidden_command(&ffmpeg);
     command
@@ -551,6 +581,36 @@ pub fn transcribe(args: TranscribeArgs, ctx: &mut ToolContext<'_>, token: &mut d
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn wav_header(format: u16, channels: u16, rate: u32, bits: u16) -> Vec<u8> {
+        let mut v = b"RIFF\0\0\0\0WAVEfmt ".to_vec();
+        v.extend(16u32.to_le_bytes());
+        v.extend(format.to_le_bytes());
+        v.extend(channels.to_le_bytes());
+        v.extend(rate.to_le_bytes());
+        v.extend((rate * u32::from(channels) * u32::from(bits) / 8).to_le_bytes());
+        v.extend((channels * bits / 8).to_le_bytes());
+        v.extend(bits.to_le_bytes());
+        v.extend(b"data\0\0\0\0");
+        v
+    }
+
+    #[test]
+    fn only_16k_mono_pcm16_wav_skips_the_converter() {
+        let dir = tempfile::tempdir().unwrap();
+        let cases = [
+            (wav_header(1, 1, 16_000, 16), true),
+            (wav_header(3, 1, 16_000, 32), false), // số thực (FLEURS)
+            (wav_header(1, 2, 16_000, 16), false),
+            (wav_header(1, 1, 44_100, 16), false),
+            (b"ID3 not a wav at all, an mp3 file header...".to_vec(), false),
+        ];
+        for (i, (bytes, want)) in cases.iter().enumerate() {
+            let path = dir.path().join(format!("{i}.wav"));
+            std::fs::write(&path, bytes).unwrap();
+            assert_eq!(is_listener_wav(&path), *want, "trường hợp {i}");
+        }
+    }
 
     fn seg(a: u64, b: u64, t: &str) -> Segment {
         Segment { start_ms: a, end_ms: b, text: t.into() }
