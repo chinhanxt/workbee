@@ -21,6 +21,8 @@ tracing = "0.1.44"
 lopdf = { version = "0.45.0", default-features = false }
 image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "bmp", "tiff"] }
 ttf-parser = "0.20"
+qrcode = { version = "0.14", default-features = false }
+ab_glyph = "0.2"
 which = "8.0.6"
 flate2 = "1.1.10"
 

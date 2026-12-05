@@ -200,6 +200,15 @@ export const PAGES: readonly PageMeta[] = [
     keywords: "anh the 3x4 4x6 2x3 xoa nen tach nen doi nen xanh trang chan dung ho so in anh",
   },
   {
+    id: "qr",
+    title: "Tạo mã QR",
+    description: "Mã QR chuyển khoản VietQR (mọi app ngân hàng quét được, có sẵn số tiền), Wi-Fi, đường link, danh thiếp.",
+    icon: "qr_code_2",
+    tone: "red",
+    group: "PDF & ảnh",
+    keywords: "ma qr vietqr chuyen khoan ngan hang thanh toan wifi link danh thiep vcard quet ma in quay",
+  },
+  {
     id: "encoding",
     title: "Đổi mã & dọn tệp",
     description: "TCVN3, VNI ↔ Unicode cho cả file, chữ hoa/thường, gỡ mã lệnh tự động chứa virus.",

@@ -488,3 +488,9 @@
   width: 16px;
   height: 16px;
 }
+
+.qr-preview img {
+  width: min(100%, 360px);
+  max-height: 480px;
+  image-rendering: pixelated;
+}

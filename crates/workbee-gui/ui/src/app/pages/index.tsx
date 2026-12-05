@@ -10,6 +10,7 @@ import { ExcelToolsPage } from "./ExcelToolsPage";
 import { SettingsPage } from "./SettingsPage";
 import { OcrPage } from "./OcrPage";
 import { PdfPage } from "./PdfPage";
+import { QrPage } from "./QrPage";
 import { ExcelCheckPage } from "./ExcelCheckPage";
 import { DocCleanPage } from "./DocCleanPage";
 import { IdPhotoPage } from "./IdPhotoPage";
@@ -42,6 +43,7 @@ export const PAGE_COMPONENTS: Record<string, PageComponent> = {
   system: SystemPage,
   settings: SettingsPage,
   pdf: PdfPage,
+  qr: QrPage,
   "excel-check": ExcelCheckPage,
   "doc-clean": DocCleanPage,
   "id-photo": IdPhotoPage,
