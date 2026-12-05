@@ -79,6 +79,9 @@ pub fn run_tool(
         // Excel nâng cao: theo cột, gộp/tách, hiện sheet ẩn.
         "xl_inspect" => inspect::inspect(args(name, value)?).and_then(reply),
         "xl_column" => columns::run(args(name, value)?).and_then(reply),
+        "xl_audit" => crate::excel_tools::audit::run(args(name, value)?).and_then(reply),
+        "xl_reconcile" => crate::excel_tools::reconcile::run(args(name, value)?).and_then(reply),
+        "xl_summary" => crate::excel_tools::summary::run(args(name, value)?, ctx).and_then(reply),
         "xl_stack" => combine::stack(args(name, value)?, ctx).and_then(reply),
         "xl_combine_sheets" => combine::combine_sheets(args(name, value)?, ctx).and_then(reply),
         "xl_split_sheets" => combine::split_sheets(args(name, value)?, ctx).and_then(reply),

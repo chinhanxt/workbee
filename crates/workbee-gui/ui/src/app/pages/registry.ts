@@ -146,6 +146,15 @@ export const PAGES: readonly PageMeta[] = [
     keywords: "excel xlsx trang in so trang ngay thang khoa sheet",
   },
   {
+    id: "excel-check",
+    title: "Soát & đối chiếu Excel",
+    description: "Soát lỗi dữ liệu (SĐT, email, CCCD, ngày, số, trùng), đối chiếu hai bảng theo mã, tổng hợp báo cáo từ nhiều tệp.",
+    icon: "fact_check",
+    tone: "green",
+    group: "Bảng tính",
+    keywords: "soat loi kiem tra du lieu excel sdt email cccd trung doi chieu so sanh hai bang gia chenh lech tong hop bao cao nhom cong tong pivot",
+  },
+  {
     id: "excel-tools",
     title: "Excel nâng cao",
     description: "Tách họ tên, chuẩn hoá SĐT, tô trùng, gộp/tách file và sheet, nén ảnh.",

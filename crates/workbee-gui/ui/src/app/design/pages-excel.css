@@ -382,3 +382,112 @@
     flex-wrap: wrap;
   }
 }
+
+/* ---------------------------------------------------------------- Soát & đối chiếu Excel */
+.xc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.xc-chips .chip {
+  cursor: default;
+}
+
+.xc-chips button.chip {
+  cursor: pointer;
+}
+
+.chip--warn {
+  border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+  background: color-mix(in srgb, var(--warning) 10%, var(--surface));
+}
+
+.xc-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--error);
+  color: var(--on-error, #fff);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.xc-scroll {
+  max-height: 460px;
+  overflow: auto;
+}
+
+.xc-mono {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.xc-hint {
+  color: var(--success);
+}
+
+.xc-num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.xc-up {
+  color: var(--primary);
+}
+
+.xc-down {
+  color: var(--warning);
+}
+
+.xc-total td {
+  background: var(--surface-container);
+  font-weight: 600;
+}
+
+.xc-share {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 140px;
+}
+
+.xc-share span {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--primary);
+}
+
+.xc-share em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+}
+
+.xc-tiles-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@container (max-width: 860px) {
+  .xc-tiles-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.xc-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+@container (max-width: 700px) {
+  .xc-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

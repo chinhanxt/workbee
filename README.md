@@ -19,6 +19,7 @@ Workbee gộp các tính năng của **Tiện ích văn phòng v3.1** (bản Aut
 - **PDF:** Word/Excel/PowerPoint sang PDF (Microsoft Office trên Windows hoặc LibreOffice), gộp, tách, trích/xoay/xoá trang, đánh số trang, nén PDF; chữ chìm "MẬT", "BẢN NHÁP"... cho Word và PDF.
 - **OCR:** ảnh chụp, PDF scan → Word, TXT hoặc PDF tìm kiếm được (cần Tesseract có gói tiếng Việt).
 - **Excel nâng cao:** tách/ghép họ tên, đọc số thành chữ cả cột, chuẩn hoá họ tên và số điện thoại, tính tuổi/thâm niên, tô ô trùng (CCCD, mã), xoá dòng trống; gộp dữ liệu nhiều file, gộp sheet, tách mỗi sheet ra một file, hiện sheet ẩn; nén ảnh trong Word/Excel/PowerPoint.
+- **Soát & đối chiếu Excel:** soát lỗi dữ liệu cả bảng (tự nhận cột SĐT, email, CCCD, mã số thuế, ngày, số; bắt sai định dạng, mất số 0 đầu, số/ngày lưu dạng chữ, thừa khoảng trắng, ô trống, mã trùng, dòng trùng → bản tô vàng + danh sách lỗi có gợi ý sửa); đối chiếu hai bảng theo cột mã (khác nhau kèm chênh lệch, chỉ có ở A/B, mã trùng); tổng hợp báo cáo từ nhiều tệp cùng mẫu (gom theo một/hai cột, cột ngày gom theo tháng, cộng cột số, tỉ trọng).
 - **Tiện ích file:** so sánh hai văn bản (xuất bản so sánh Track Changes), đếm từ, đổi tên file hàng loạt có hoàn tác.
 - **Menu chuột phải trên file Word/Excel:** Sang PDF, Chuẩn hoá thể thức NĐ30, Trang in A4 vừa khổ, Ngày tháng dd/mm/yyyy, Đổi mã TCVN3/VNI → Unicode, Xoá thông tin cá nhân, Gỡ macro. Dòng lệnh: `workbee van-phong --action office:pdf file.docx`.
 

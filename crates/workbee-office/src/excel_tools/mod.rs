@@ -1,10 +1,13 @@
 //! Công cụ Excel nâng cao (thay các lệnh tương tác của add-in VnTools, chạy không cần Excel):
 //! xử lý theo cột, gộp/tách workbook, hiện sheet ẩn.
 
+pub mod audit;
 pub mod columns;
 pub mod combine;
 pub mod inspect;
 pub mod model;
+pub mod reconcile;
+pub mod summary;
 pub mod writer;
 
 use std::path::{Path, PathBuf};

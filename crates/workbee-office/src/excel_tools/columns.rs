@@ -528,7 +528,7 @@ fn find_duplicates(grid: &Grid, column: u32, rows: &[u32], date1904: bool) -> Ve
 }
 
 /// Thêm nền vàng đặc vào `fills`, trả id.
-fn add_yellow_fill(styles: &mut Element) -> u32 {
+pub(crate) fn add_yellow_fill(styles: &mut Element) -> u32 {
     let fills = styles.child_or_insert_ordered("fills", crate::excel::STYLESHEET);
     let p = fills.prefix().to_string();
     let q = |n: &str| {
@@ -548,7 +548,7 @@ fn add_yellow_fill(styles: &mut Element) -> u32 {
 }
 
 /// Nhân bản xf `index` của `cellXfs` với nền `fill_id`, trả chỉ số xf mới.
-fn clone_xf_with_fill(styles: &mut Element, index: u32, fill_id: u32) -> u32 {
+pub(crate) fn clone_xf_with_fill(styles: &mut Element, index: u32, fill_id: u32) -> u32 {
     let xfs = styles.child_or_insert_ordered("cellXfs", crate::excel::STYLESHEET);
     let name = xfs.sibling_name("xf");
     let mut xf = xfs
