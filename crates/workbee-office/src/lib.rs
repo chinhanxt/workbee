@@ -20,6 +20,7 @@ pub mod qr;
 pub mod rename;
 pub mod system;
 pub mod task;
+pub mod tidy;
 pub mod tools;
 pub mod vn;
 pub mod word;

@@ -492,3 +492,41 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---------------------------------------------------------------- Dọn thư mục */
+.tidy-cats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.tidy-cat {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-container);
+  animation: wb-rise-in var(--dur-long) var(--ease-emphasized-decel) both;
+}
+
+.tidy-cat__icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+}
+
+.tidy-cat__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.tidy-cat__n {
+  font-family: var(--font-display);
+  font-size: 20px;
+}

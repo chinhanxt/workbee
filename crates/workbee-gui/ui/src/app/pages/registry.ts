@@ -245,6 +245,15 @@ export const PAGES: readonly PageMeta[] = [
     keywords: "chuyen doi anh video am thanh nen zip giai nen webp mp4 mp3",
   },
   {
+    id: "tidy",
+    title: "Dọn thư mục",
+    description: "Xếp Downloads/Desktop theo loại: hoá đơn điện tử, tài liệu, ảnh, ảnh chụp màn hình…; tách tệp trùng; hoàn tác được.",
+    icon: "cleaning_services",
+    tone: "teal",
+    group: "Tệp",
+    keywords: "don dep thu muc downloads desktop sap xep file phan loai tep trung lap hoa don dien tu xml anh chup man hinh",
+  },
+  {
     id: "rename",
     title: "Đổi tên hàng loạt",
     description: "Đặt tên theo mẫu, số thứ tự, bỏ dấu, tìm/thay, hoàn tác được.",
