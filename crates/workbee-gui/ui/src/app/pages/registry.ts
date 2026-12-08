@@ -92,6 +92,15 @@ export const PAGES: readonly PageMeta[] = [
     keywords: "ra lenh bang loi tro ly lenh tu dong nhieu buoc gop chuyen pdf danh so trang nen chu chim tach xoay xoa trang",
   },
   {
+    id: "ai-cv",
+    title: "Sàng lọc CV",
+    description: "Rút tiêu chí từ tin tuyển dụng, chấm từng CV kèm câu trích làm bằng chứng, xếp hạng ra Excel.",
+    icon: "person_search",
+    tone: "purple",
+    group: "Trợ lý AI",
+    keywords: "sang loc cv ho so ung vien tuyen dung nhan su hr xep hang tieu chi phong van",
+  },
+  {
     id: "word",
     title: "Định dạng Word",
     description: "Font, lề, số trang, xoay trang, mục lục, đề mục NĐ30, sửa lỗi, bảo mật.",

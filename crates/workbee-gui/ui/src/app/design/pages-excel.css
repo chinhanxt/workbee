@@ -416,6 +416,7 @@
   font-weight: 600;
 }
 
+.table-scroll.xc-scroll,
 .xc-scroll {
   max-height: 460px;
   overflow: auto;

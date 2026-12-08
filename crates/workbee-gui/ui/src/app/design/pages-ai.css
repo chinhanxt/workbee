@@ -494,3 +494,94 @@
   max-height: 480px;
   image-rendering: pixelated;
 }
+
+/* ---------------------------------------------------------------- sàng lọc CV */
+.cv-crit {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+}
+
+.cv-crit__text {
+  min-height: 0;
+  resize: none;
+  line-height: 1.4;
+}
+
+.cv-crit .chip {
+  min-width: 96px;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cv-row {
+  cursor: pointer;
+}
+
+.cv-row:hover td {
+  background: color-mix(in srgb, var(--primary) 5%, transparent);
+}
+
+.cv-row--weak td {
+  color: var(--on-surface-variant);
+}
+
+.cv-table td.cv-met,
+.cv-met {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.cv-table td.cv-miss,
+.cv-miss {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.cv-unclear {
+  color: var(--on-surface-variant);
+}
+
+.cv-detail td {
+  background: var(--surface-container-low, var(--surface-container));
+}
+
+.cv-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-checks li {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.cv-checks q {
+  display: block;
+  margin-top: 2px;
+  font-style: italic;
+}
+
+.cv-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--surface-container-high, var(--surface-container));
+  font-size: 12px;
+  text-align: center;
+}
+
+.cv-table {
+  table-layout: fixed;
+}
+
+.cv-table td {
+  overflow-wrap: break-word;
+}

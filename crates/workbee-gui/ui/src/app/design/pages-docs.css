@@ -412,7 +412,9 @@
 
 /* ---------------------------------------------------------------- Bảng dữ liệu */
 .table-scroll {
-  overflow: hidden;
+  /* WHY clip, không hidden: hidden biến khung thành vùng cuộn, cùng overscroll-behavior: contain sẽ nuốt
+     lăn chuột trên bảng (trang không cuộn tiếp được). clip vẫn cắt góc bo tròn mà không tạo vùng cuộn. */
+  overflow: clip;
   border: 1px solid var(--divider);
   border-radius: var(--radius-md);
 }

@@ -85,6 +85,14 @@ Trạng thái (02/12/2026): ✅ đã làm và chạy thử thật trên máy 169
 26. Giải thích chỗ khác nhau giữa hai bản — ✅ nút Giải thích bằng AI trong So sánh văn bản: bắt đủ 5/5 thay đổi nội dung (ngày, đơn vị, hạn, kinh phí, thành phần), ghi cũ → mới.
 27. Trợ lý ra lệnh bằng lời — ✅ trang Trợ lý AI › Ra lệnh bằng lời: AI chỉ chọn trong 14 hành động (Word/Excel/PowerPoint → PDF, ảnh → PDF, ảnh chụp → PDF như scan, gộp/tách/đánh số/nén PDF, chữ chìm, xoay/xoá/lấy trang, nhận dạng chữ, nén ảnh, gộp dữ liệu Excel) kèm tuỳ chọn đã lọc; đường dẫn tệp do app cấp, chọn được cả thư mục. Người dùng xem các bước (app tự viết mô tả) rồi mới bấm Chạy; đầu ra bước trước là đầu vào bước sau, tệp trung gian tự dọn, tệp gốc giữ nguyên. App tự kiểm: bước nối không hợp loại tệp, thiếu chữ chìm/số trang → không cho chạy; gộp bước lặp; mẫu số trang gõ trong lệnh ("kiểu 1/10") thắng lựa chọn của AI; "nén mạnh" chỉ khi lệnh có ý đó. Đo 17 lệnh (Gói trợ lý 4B): đúng chuỗi bước + tuỳ chọn 15/17, ổn định 2 lần chạy; 2 lệnh ngoài khả năng (in, dịch) AI vẫn đặt bước nhưng đều bị lớp kiểm tra chặn, không chạy nhầm. Chạy thật: 2 Word → PDF → gộp → số trang "1/10" bỏ bìa → nén, 3,5 s. Phòng thử: máy 169 `~/ai-lab/cmd_eval.py`.
 
+## Sàng lọc CV (đo 05/12/2026, Gói trợ lý 4B, máy 169)
+
+Tin tuyển Kế toán tổng hợp (3 tiêu chí bắt buộc, 3 ưu tiên) + 8 CV Word có đáp án (đủ chuẩn; 2 năm; 8 năm nhưng SAP không MISA;
+trái ngành; cao đẳng; mới tốt nghiệp…) + tin tuyển dụng lẫn trong thư mục: rút đúng 6 tiêu chí và cờ bắt buộc; đủ/thiếu tiêu chí
+bắt buộc đúng 8/8, top 3 đúng; tin tuyển dụng tự loại (không có họ tên, SĐT, email); 36 s cho 8 CV. "Đạt" phải có câu trích
+thật trong CV (không thấy → Chưa rõ). Số năm kinh nghiệm tính bằng luật từ các mốc thời gian (AI đếm sai: 3 thay vì 11,5).
+Phòng thử: `~/ai-lab/mk_cv.py`, `~/ai-lab/cv_eval.py`.
+
 ## Chữ viết tay (30 dòng thật, HenryBui/vietnamese_handwriting_line_ocr phần test)
 
 | Model | Đúng ký tự |

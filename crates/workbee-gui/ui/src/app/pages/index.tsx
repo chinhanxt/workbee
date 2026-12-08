@@ -15,6 +15,7 @@ import { ExcelCheckPage } from "./ExcelCheckPage";
 import { DocCleanPage } from "./DocCleanPage";
 import { IdPhotoPage } from "./IdPhotoPage";
 import { AiCommandPage } from "./AiCommandPage";
+import { AiCvPage } from "./AiCvPage";
 import { RenamePage } from "./RenamePage";
 import { SpecPage } from "./SpecPage";
 import { TemplatesPage } from "./TemplatesPage";
@@ -48,6 +49,7 @@ export const PAGE_COMPONENTS: Record<string, PageComponent> = {
   "doc-clean": DocCleanPage,
   "id-photo": IdPhotoPage,
   "ai-command": AiCommandPage,
+  "ai-cv": AiCvPage,
   ocr: OcrPage,
   compare: ComparePage,
   rename: RenamePage,
