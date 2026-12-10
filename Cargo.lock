@@ -6794,7 +6794,7 @@ checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
 
 [[package]]
 name = "workbee-ai"
-version = "0.1.7"
+version = "0.2.0"
 dependencies = [
  "base64 0.22.1",
  "flate2",
@@ -6815,7 +6815,7 @@ dependencies = [
 
 [[package]]
 name = "workbee-cli"
-version = "0.1.7"
+version = "0.2.0"
 dependencies = [
  "assert_cmd",
  "clap",
@@ -6840,7 +6840,7 @@ dependencies = [
 
 [[package]]
 name = "workbee-core"
-version = "0.1.7"
+version = "0.2.0"
 dependencies = [
  "base64 0.22.1",
  "csv",
@@ -6870,7 +6870,7 @@ dependencies = [
 
 [[package]]
 name = "workbee-gui"
-version = "0.1.7"
+version = "0.2.0"
 dependencies = [
  "clap",
  "gtk",
@@ -6898,7 +6898,7 @@ dependencies = [
 
 [[package]]
 name = "workbee-ipc"
-version = "0.1.7"
+version = "0.2.0"
 dependencies = [
  "directories",
  "interprocess",
@@ -6909,7 +6909,7 @@ dependencies = [
 
 [[package]]
 name = "workbee-office"
-version = "0.1.7"
+version = "0.2.0"
 dependencies = [
  "ab_glyph",
  "base64 0.22.1",
@@ -6935,7 +6935,7 @@ dependencies = [
 
 [[package]]
 name = "workbee-shell"
-version = "0.1.7"
+version = "0.2.0"
 dependencies = [
  "image",
  "tempfile",

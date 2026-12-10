@@ -19,7 +19,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   // WHY: Facebook và Zalo cần URL tuyệt đối cho og:image; metadataBase biến "/og-image.png" thành URL đầy đủ.
   metadataBase: new URL("https://morphix.neuro.io.vn"),
-  title: "Workbee — Đổi định dạng, nén & xử lý file 100% Offline (v0.1.7)",
+  title: "Workbee — Đổi định dạng, nén & xử lý file 100% Offline (v0.2.0)",
   description:
     "Chuyển đổi định dạng, nén, tối ưu hoá ảnh, video, âm thanh, tài liệu ngay trên máy của bạn (Windows & Linux). 100% Offline, không gửi dữ liệu ra ngoài.",
   keywords: [

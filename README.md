@@ -87,7 +87,7 @@ Lệnh cài giống nhau cho mọi bản. Khác nhau là thư viện hệ thốn
 - **Tray (icon khay) trên GNOME:** GNOME Fedora, Debian, Arch và openSUSE không có sẵn AppIndicator. Lệnh cài curl hỏi rồi tự cài và bật (trừ openSUSE, không có gói: cài từ extensions.gnome.org); cài xong đăng nhập lại. Không muốn cài thì dùng `workbee tray`.
 - **Kiểm tra lại:** `workbee doctor` liệt kê từng tích hợp và báo đúng lệnh còn thiếu.
 
-Cài một phiên bản cụ thể: `curl -fsSL …/install.sh | WORKBEE_VERSION=v0.1.7 sh`.
+Cài một phiên bản cụ thể: `curl -fsSL …/install.sh | WORKBEE_VERSION=v0.2.0 sh`.
 
 ## Gỡ cài đặt
 
