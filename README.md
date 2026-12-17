@@ -4,6 +4,12 @@ Trợ lý văn phòng chạy ngay trên máy (Windows, macOS, Linux), không g�
 
 **Tải về:** https://github.com/chinhanxt/workbee/releases
 
+## Video giới thiệu
+
+[![Xem video giới thiệu Workbee (1:41)](promo/video-gioi-thieu/video/thumb.jpg)](promo/video-gioi-thieu/video/workbee-gioi-thieu.mp4)
+
+▶ [Xem video giới thiệu (1:41, MP4)](promo/video-gioi-thieu/video/workbee-gioi-thieu.mp4) · [mã nguồn dựng video](promo/video-gioi-thieu/)
+
 Hỗ trợ: ảnh (JPG, PNG, WebP, AVIF, GIF, TIFF, BMP, sang PDF), âm thanh và video (MP3, M4A, WAV, FLAC, OGG, OPUS, MP4, MKV, WebM, MOV, AVI, GIF), văn bản và phụ đề (TXT, MD, SRT, VTT, CSV, TSV, HTML, DOCX), PDF sang TXT hoặc MD, nén/giải nén ZIP, TAR.GZ, 7Z.
 
 ## Tiện ích văn phòng
