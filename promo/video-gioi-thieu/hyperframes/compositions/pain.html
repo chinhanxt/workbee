@@ -1,0 +1,163 @@
+<template>
+  <style>
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Regular.ttf"); font-weight: 400; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Medium.ttf"); font-weight: 500; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-ExtraBold.ttf"); font-weight: 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "BVP", sans-serif; color: #202124; }
+    #p-ground { position: absolute; inset: 0; background: #eeece7; }
+    .p-sheet { position: absolute; left: 560px; top: 230px; width: 800px; height: 760px; border-radius: 18px; background: #fff; box-shadow: 0 18px 50px rgba(32,33,36,.16); overflow: hidden; }
+    .p-ghost { padding: 120px 60px; }
+    .p-ghost i { display: block; height: 22px; margin: 0 0 26px; border-radius: 6px; background: #e3e5e8; }
+    #p-page .h-bar2 { height: 66px; display: flex; align-items: center; gap: 14px; padding: 0 24px; background: #f3f4f6; border-bottom: 1px solid #e3e4e8; font-size: 26px; font-weight: 600; color: #3c4043; }
+    #p-page .h-wbadge { width: 38px; height: 38px; border-radius: 8px; background: #2b579a; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 24px; }
+    #p-page .h-doc { padding: 34px 52px; font-size: 25px; line-height: 1.5; }
+    #p-page .h-c { text-align: center; font-weight: 700; }
+    #p-page .h-r { text-align: right; font-style: italic; }
+    #p-page .h-p { margin-top: 6px; }
+    #p-page .h-blue { color: #1a56db; }
+    #p-clock { position: absolute; left: 1060px; top: 330px; width: 640px; text-align: center; font-size: 190px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: #202124; }
+    #p-clocklab { position: absolute; left: 1060px; top: 580px; width: 640px; text-align: center; font-size: 46px; font-weight: 600; color: #5f6368; }
+    .p-row { position: absolute; left: 540px; height: 124px; display: flex; align-items: center; gap: 48px; }
+    .p-glyph { position: relative; width: 124px; height: 124px; border-radius: 24px; background: #fff; box-shadow: 0 10px 30px rgba(32,33,36,.12); overflow: hidden; }
+    .p-txt { font-size: 68px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+    .p-tw { display: inline-block; }
+    .p-ln { position: absolute; left: 24px; height: 12px; border-radius: 6px; background: #c4c8ce; }
+    .p-caret { position: absolute; width: 4px; height: 26px; background: #1a56db; }
+    .p-pdf { position: absolute; top: 24px; width: 54px; height: 72px; border-radius: 8px; background: #fff; border: 3px solid #d93025; color: #d93025; font-size: 15px; font-weight: 800; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; }
+    .p-cell { position: absolute; width: 30px; height: 30px; border: 2px solid #c4c8ce; background: #f8f9fa; }
+    #p-hit { position: absolute; width: 30px; height: 30px; border: 4px solid #d93025; border-radius: 3px; }
+    .p-wv { position: absolute; bottom: 0; width: 8px; border-radius: 4px; background: #9aa0a6; }
+    #p-head { position: absolute; left: 22px; width: 4px; top: 22px; height: 80px; background: #1a56db; }
+    #p-browser { position: absolute; left: 400px; top: 250px; width: 1120px; height: 640px; border-radius: 18px; background: #fff; box-shadow: 0 30px 80px rgba(32,33,36,.22); overflow: hidden; }
+    .p-bbar { height: 78px; background: #f1f3f4; display: flex; align-items: center; gap: 14px; padding: 0 26px; border-bottom: 1px solid #dadce0; }
+    .p-dot { width: 16px; height: 16px; border-radius: 50%; background: #dadce0; }
+    .p-url { margin-left: 18px; flex: 1; height: 50px; border-radius: 25px; background: #fff; display: flex; align-items: center; padding: 0 24px; font-size: 26px; color: #5f6368; }
+    .p-drop { position: absolute; left: 60px; right: 60px; top: 130px; height: 300px; border: 4px dashed #c4c8ce; border-radius: 22px; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 600; color: #80868b; }
+    #p-prog { position: absolute; left: 60px; right: 60px; top: 480px; height: 18px; border-radius: 9px; background: #e8eaed; overflow: hidden; }
+    #p-progfill { position: absolute; inset: 0; background: #d93025; transform-origin: 0 50%; }
+    #p-proglab { position: absolute; left: 60px; top: 520px; font-size: 28px; color: #5f6368; font-weight: 500; }
+    .p-chip { position: absolute; left: 0; top: 0; width: 440px; white-space: nowrap; height: 96px; border-radius: 16px; background: #fff; box-shadow: 0 12px 30px rgba(32,33,36,.18); display: flex; align-items: center; gap: 16px; padding: 0 20px; font-size: 26px; font-weight: 600; }
+    #p-warn { position: absolute; left: 0; right: 0; top: 120px; text-align: center; font-size: 72px; font-weight: 800; color: #c5221f; letter-spacing: -0.02em; }
+  </style>
+  <div id="root" data-composition-id="pain" data-width="1920" data-height="1080">
+    <div id="p-ground"></div>
+
+    <div id="p-stack">
+      <div class="p-sheet p-ghost" id="p-g5"><i style="width:70%"></i><i></i><i style="width:85%"></i><i></i><i style="width:60%"></i></div>
+      <div class="p-sheet p-ghost" id="p-g4"><i style="width:70%"></i><i></i><i style="width:85%"></i><i></i><i style="width:60%"></i></div>
+      <div class="p-sheet p-ghost" id="p-g3"><i style="width:70%"></i><i></i><i style="width:85%"></i><i></i><i style="width:60%"></i></div>
+      <div class="p-sheet p-ghost" id="p-g2"><i style="width:70%"></i><i></i><i style="width:85%"></i><i></i><i style="width:60%"></i></div>
+      <div class="p-sheet p-ghost" id="p-g1"><i style="width:70%"></i><i></i><i style="width:85%"></i><i></i><i style="width:60%"></i></div>
+      <div class="p-sheet" id="p-page">
+        <div class="h-bar2"><div class="h-wbadge">W</div><span>chup-cong-van-ai.docx</span></div>
+        <div class="h-doc">
+          <div class="h-c">CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+          <div class="h-c">Độc lập - Tự do - Hạnh phúc</div>
+          <div class="h-r">Hà Nội, ngày 15 tháng 11 năm 2026</div>
+          <div class="h-c h-blue">CÔNG VĂN</div>
+          <div class="h-c" style="font-weight:500">V/v triển khai kế hoạch chuyển đổi số năm 2027</div>
+          <div class="h-p">Kính gửi: Các phòng, ban chuyên môn thuộc Ủy ban nhân dân quận.</div>
+          <div class="h-p">Thực hiện Quyết định số 1234/QĐ-UBND ngày 02/10/2026 về việc phê duyệt kế hoạch chuyển đổi số, Ủy ban nhân dân quận đề nghị các đơn vị khẩn trương rà soát hồ sơ, số hoá tài liệu lưu trữ và báo cáo kết quả trước ngày 20/12/2026.</div>
+          <div class="h-p">Đề nghị Thủ trưởng các đơn vị nghiêm túc thực hiện./.</div>
+        </div>
+      </div>
+    </div>
+    <div id="p-clock">08:00</div>
+    <div id="p-clocklab">lặp đi lặp lại, mỗi ngày</div>
+
+    <div id="p-list">
+      <div class="p-row" id="p-r1" style="top:200px">
+        <div class="p-glyph"><div class="p-ln" id="p-l1" style="top:30px;width:76px"></div><div class="p-ln" id="p-l2" style="top:56px;width:62px"></div><div class="p-ln" id="p-l3" style="top:82px;width:40px"></div><div class="p-caret" id="p-car" style="left:68px;top:75px"></div></div>
+        <div class="p-txt"><span class="p-tw">Gõ</span> <span class="p-tw">lại</span> <span class="p-tw">văn</span> <span class="p-tw">bản</span></div>
+      </div>
+      <div class="p-row" id="p-r2" style="top:374px">
+        <div class="p-glyph"><div class="p-pdf" id="p-pdfa" data-layout-allow-overlap data-layout-allow-occlusion style="left:10px">PDF</div><div class="p-pdf" id="p-pdfb" data-layout-allow-overlap data-layout-allow-occlusion style="left:60px">PDF</div></div>
+        <div class="p-txt"><span class="p-tw">Gộp</span> <span class="p-tw">file</span> <span class="p-tw">PDF</span></div>
+      </div>
+      <div class="p-row" id="p-r3" style="top:548px">
+        <div class="p-glyph">
+          <div class="p-cell" style="left:17px;top:17px"></div><div class="p-cell" style="left:47px;top:17px"></div><div class="p-cell" style="left:77px;top:17px"></div>
+          <div class="p-cell" style="left:17px;top:47px"></div><div class="p-cell" style="left:47px;top:47px"></div><div class="p-cell" style="left:77px;top:47px"></div>
+          <div class="p-cell" style="left:17px;top:77px"></div><div class="p-cell" style="left:47px;top:77px"></div><div class="p-cell" style="left:77px;top:77px"></div>
+          <div id="p-hit" style="left:17px;top:17px"></div>
+        </div>
+        <div class="p-txt"><span class="p-tw">Dò</span> <span class="p-tw">lỗi</span> <span class="p-tw">từng</span> <span class="p-tw">ô</span> <span class="p-tw">Excel</span></div>
+      </div>
+      <div class="p-row" id="p-r4" style="top:722px">
+        <div class="p-glyph" style="padding:0">
+          <div style="position:absolute;left:18px;right:18px;top:30px;bottom:30px">
+            <div class="p-wv" style="left:0;height:30%"></div><div class="p-wv" style="left:11px;height:70%"></div><div class="p-wv" style="left:22px;height:45%"></div><div class="p-wv" style="left:33px;height:90%"></div><div class="p-wv" style="left:44px;height:55%"></div><div class="p-wv" style="left:55px;height:80%"></div><div class="p-wv" style="left:66px;height:35%"></div><div class="p-wv" style="left:77px;height:65%"></div>
+          </div>
+          <div id="p-head"></div>
+        </div>
+        <div class="p-txt"><span class="p-tw">Nghe</span> <span class="p-tw">lại</span> <span class="p-tw">ghi</span> <span class="p-tw">âm</span> <span class="p-tw">cả</span> <span class="p-tw">buổi</span> <span class="p-tw">họp</span></div>
+      </div>
+    </div>
+
+    <div id="p-warn">Lo lộ thông tin</div>
+    <div id="p-browser">
+      <div class="p-bbar"><div class="p-dot"></div><div class="p-dot"></div><div class="p-dot"></div><div class="p-url">chuyen-doi-file-mien-phi.net</div></div>
+      <div class="p-drop">Kéo tệp vào đây để tải lên</div>
+      <div id="p-prog"><div id="p-progfill"></div></div>
+      <div id="p-proglab">Đang tải lên máy chủ…</div>
+    </div>
+    <div class="p-chip" id="p-chip"><div style="width:44px;height:44px;border-radius:9px;background:#2b579a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">W</div>bao-cao-noi-bo.docx</div>
+    <div class="p-chip" id="p-leak1"><div style="width:44px;height:44px;border-radius:9px;background:#2b579a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">W</div>bao-cao-noi-bo.docx</div>
+    <div class="p-chip" id="p-leak2"><div style="width:44px;height:44px;border-radius:9px;background:#2b579a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">W</div>bao-cao-noi-bo.docx</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // colour flood to the tired world
+      tl.fromTo("#p-ground", { backgroundColor: "#eeece7" }, { backgroundColor: "#d6d8dc", duration: 0.5, ease: "power2.inOut" }, 0.1);
+      // page shrinks into a pile
+      const pile = { x: -330, y: -40, scale: 0.5 };
+      tl.fromTo("#p-page", { x: 0, y: 0, scale: 1 }, { x: pile.x, y: pile.y, scale: pile.scale, duration: 0.9, ease: "power2.inOut" }, 0.2);
+      const ghosts = ["#p-g1", "#p-g2", "#p-g3", "#p-g4", "#p-g5"];
+      const rot = [3, -4, 5, -2, 6];
+      ghosts.forEach((g, i) => {
+        tl.fromTo(g, { x: pile.x, y: pile.y - 260, scale: pile.scale, rotation: 0, opacity: 0 }, { x: pile.x + (i % 2 ? -14 : 12), y: pile.y - 18 * (i + 1), scale: pile.scale, rotation: rot[i], opacity: 1, duration: 0.45, ease: "expo.out" }, 1.25 + i * 0.22);
+      });
+      // clock running all day
+      tl.fromTo("#p-clock", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.3);
+      const clk = { m: 480 };
+      tl.fromTo(clk, { m: 480 }, { m: 1050, duration: 2.0, ease: "power1.inOut", onUpdate: () => {
+        const m = Math.round(clk.m); const hh = String(Math.floor(m / 60)).padStart(2, "0"); const mm = String(m % 60).padStart(2, "0");
+        document.querySelector("#p-clock").textContent = hh + ":" + mm;
+      } }, 1.5);
+      tl.fromTo("#p-clocklab", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 2.0);
+      tl.to(["#p-stack", "#p-clock", "#p-clocklab"], { opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power2.in" }, 4.25);
+
+      // four chores, each on its word
+      const rows = [["#p-r1", 4.62], ["#p-r2", 6.0], ["#p-r3", 6.9], ["#p-r4", 8.5]];
+      rows.forEach(([r, t]) => {
+        tl.fromTo(r + " .p-glyph", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, t - 0.05);
+        gsap.utils.toArray(r + " .p-tw").forEach((w, i) => tl.fromTo(w, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out" }, t + i * 0.12));
+      });
+      // glyph acting
+      tl.fromTo("#p-l3", { scaleX: 0.1, transformOrigin: "0 50%" }, { scaleX: 1, duration: 2.6, ease: "steps(9)" }, 4.7);
+      tl.fromTo("#p-car", { x: -36 }, { x: 0, duration: 2.6, ease: "steps(9)" }, 4.7);
+      tl.fromTo("#p-pdfa", { x: -6 }, { x: 18, duration: 0.7, ease: "power2.inOut" }, 6.1);
+      tl.fromTo("#p-pdfb", { x: 6 }, { x: -18, duration: 0.7, ease: "power2.inOut" }, 6.1);
+      const cells = [[47, 17], [77, 17], [17, 47], [47, 47], [77, 47], [17, 77], [47, 77]];
+      cells.forEach(([x, y], i) => tl.to("#p-hit", { x: x - 17, y: y - 17, duration: 0.05 }, 7.5 + i * 0.32));
+      tl.fromTo("#p-head", { x: 0 }, { x: 78, duration: 2.6, ease: "none" }, 9.0);
+      // tired: the list greys
+      tl.to("#p-list .p-txt", { color: "#80868b", duration: 0.4, ease: "power2.inOut" }, 10.9);
+      tl.to("#p-list", { opacity: 0, y: -30, filter: "blur(10px)", duration: 0.28, ease: "power3.in" }, 11.55);
+
+      // strange website
+      tl.fromTo("#p-browser", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, 11.9);
+      tl.fromTo("#p-chip", { x: -420, y: 420, opacity: 0, rotation: -8 }, { x: 780, y: 400, opacity: 1, rotation: 0, duration: 0.7, ease: "expo.out" }, 12.6);
+      tl.fromTo("#p-progfill", { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: "power1.inOut" }, 13.25);
+      tl.to("#p-chip", { opacity: 0, scale: 0.7, duration: 0.25, ease: "power3.in" }, 13.3);
+      tl.fromTo("#p-warn", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 14.55);
+      tl.fromTo("#p-leak1", { x: 1100, y: 520, opacity: 0 }, { x: 1700, y: 160, opacity: 1, duration: 0.9, ease: "power2.out" }, 14.7);
+      tl.fromTo("#p-leak2", { x: 1100, y: 560, opacity: 0 }, { x: 1620, y: 900, opacity: 1, duration: 0.9, ease: "power2.out" }, 14.85);
+      tl.to(["#p-leak1", "#p-leak2"], { opacity: 0, duration: 0.4 }, 15.9);
+      window.__timelines["pain"] = tl;
+    })();
+  </script>
+</template>

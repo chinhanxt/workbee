@@ -1,0 +1,128 @@
+{
+ "L01": {
+  "take": 0,
+  "wer": 0.0,
+  "heard": "Bạn vẫn đang gõ lại giấy tờ bằng tay à?",
+  "dur": 2.06,
+  "sps": 4.85
+ },
+ "L02": {
+  "take": 0,
+  "wer": 0.125,
+  "heard": "Một tấm ảnh chụp và nó đã thành file uốt.",
+  "dur": 2.32,
+  "sps": 4.31
+ },
+ "L03": {
+  "take": 0,
+  "wer": 0.0,
+  "heard": "Mỗi ngày đi làm, ta mất hàng giờ cho những việc lặp đi lặp lại.",
+  "dur": 3.35,
+  "sps": 4.48
+ },
+ "L04": {
+  "take": 1,
+  "wer": 0.105,
+  "heard": "Gõ lại văn bản, gộp file PDF, dò lỗi từng ô Excel, nghe lại thi âm cả buổi họp để viết biên bản.",
+  "dur": 5.92,
+  "sps": 4.39
+ },
+ "L05": {
+  "take": 1,
+  "wer": 0.0,
+  "heard": "Còn đưa tài liệu lên những trang web lạ thì lại lo lộ thông tin.",
+  "dur": 3.26,
+  "sps": 4.61
+ },
+ "L06": {
+  "take": 0,
+  "wer": 0.286,
+  "heard": "Ủa vi gom tất cả vào một phần mềm",
+  "dur": 1.9,
+  "sps": 4.73
+ },
+ "L07": {
+  "take": 1,
+  "wer": 0.0,
+  "heard": "Chạy ngay trên máy tính của bạn có trí tuệ nhân tạo đi kèm và tài liệu không bao giờ rời khỏi máy.",
+  "dur": 5.33,
+  "sps": 4.32
+ },
+ "L08": {
+  "take": 2,
+  "wer": 0.077,
+  "heard": "Ảnh chụp giấy tò được cắt thẳng khử bóng, sạch như bản quét.",
+  "dur": 3.15,
+  "sps": 4.13
+ },
+ "L09": {
+  "take": 0,
+  "wer": 0.133,
+  "heard": "Chữ trong ảnh được đọc ra út, giữ nguyên bảng biểu, hóa đơn thành bảng kê Excel.",
+  "dur": 4.55,
+  "sps": 3.96
+ },
+ "L10": {
+  "take": 0,
+  "wer": 0.095,
+  "heard": "Trợ lý văn bản giúp bạn tóm tắt, trả lời công văn, soạn thảo đúng thể thức nghị định 30.",
+  "dur": 4.81,
+  "sps": 4.37
+ },
+ "L11": {
+  "take": 0,
+  "wer": 0.056,
+  "heard": "Sửa lỗi chính tả có theo dõi thay đổi và dịch nguyên cả file uốt mà vẫn giữ định dạng.",
+  "dur": 4.6,
+  "sps": 4.35
+ },
+ "L12": {
+  "take": 0,
+  "wer": 0.077,
+  "heard": "Ghi âm cuộc họp, Wobi chép lời tiếng Việt rồi lập luôn biên bản.",
+  "dur": 3.65,
+  "sps": 4.11
+ },
+ "L13": {
+  "take": 0,
+  "wer": 0.15,
+  "heard": "Với bảng tính, UAPI soát lôi dữ liệu, đối chiếu 2 bảng giá và tổng hợp báo cáo từ nhiều tệp.",
+  "dur": 5.09,
+  "sps": 4.33
+ },
+ "L14": {
+  "take": 0,
+  "wer": 0.042,
+  "heard": "Không muốn đi tìm công cụ, cứ gõ việc cần làm như dặn đồng nghiệp.  Wobi tự lên các bước, bạn chỉ việc bấm chạy.",
+  "dur": 5.84,
+  "sps": 4.45
+ },
+ "L15": {
+  "take": 0,
+  "wer": 0.095,
+  "heard": "Làm ảnh thẻ nền xanh, sàng lọc hồ sơ ứng viên, tạo má QA chuyển khoản, dọn sạch thư mục tải về.",
+  "dur": 5.72,
+  "sps": 4.02
+ },
+ "L16": {
+  "take": 1,
+  "wer": 0.0,
+  "heard": "Và còn nhiều công cụ khác, tất cả trong một ứng dụng.",
+  "dur": 2.87,
+  "sps": 4.19
+ },
+ "L17": {
+  "take": 1,
+  "wer": 0.071,
+  "heard": "Warby làm phần việc nhàm chán để bạn dành thời gian cho việc quan trọng.",
+  "dur": 3.6,
+  "sps": 4.45
+ },
+ "L18": {
+  "take": 0,
+  "wer": 0.5,
+  "heard": "Tải Wubi cho Windows, Mac OS và Linux ngay hôm nay.",
+  "dur": 3.18,
+  "sps": 4.71
+ }
+}

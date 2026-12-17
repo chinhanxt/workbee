@@ -1,0 +1,5 @@
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Regular.ttf"); font-weight: 400; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Medium.ttf"); font-weight: 500; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-ExtraBold.ttf"); font-weight: 800; }

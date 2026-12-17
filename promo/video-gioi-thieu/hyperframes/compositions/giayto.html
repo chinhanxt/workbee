@@ -1,0 +1,102 @@
+<template>
+  <style>
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Regular.ttf"); font-weight: 400; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Medium.ttf"); font-weight: 500; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-ExtraBold.ttf"); font-weight: 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #e9e7e1; font-family: "BVP", sans-serif; color: #202124; }
+    #g-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    .g-win { position: absolute; left: 192px; top: 48px; width: 1536px; height: 984px; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 30px 80px rgba(32,33,36,.20); }
+    .g-win img { position: absolute; left: 0; top: 0; width: 1536px; height: 984px; }
+    .g-line { position: absolute; left: 0; top: 0; width: 100px; height: 5px; background: #fbbc04; box-shadow: 0 0 18px 4px rgba(251,188,4,.55); transform-origin: 0 0; }
+    #g-cur { position: absolute; left: 0; top: 0; width: 46px; height: 46px; }
+    #g-xl { position: absolute; left: 110px; top: 690px; width: 1700px; border-radius: 20px; background: #fff; box-shadow: 0 30px 80px rgba(32,33,36,.28); padding: 22px 26px 26px; }
+    .g-xh { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 600; color: #3c4043; margin-bottom: 16px; }
+    .g-xb { width: 40px; height: 40px; border-radius: 8px; background: #1d6f42; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 24px; }
+    .g-tb { display: grid; grid-template-columns: 140px 140px 175px 1fr 180px 160px 110px 140px 160px; border: 2px solid #c8ccd0; border-radius: 8px; overflow: hidden; }
+    .g-th, .g-td { padding: 10px 12px; font-size: 24px; border-right: 1px solid #d6d9dc; }
+    .g-th { background: #1d6f42; color: #fff; font-weight: 600; font-size: 26px; }
+    .g-td { font-size: 26px; font-family: "BVP", sans-serif; font-weight: 500; background: #fff; }
+    .g-num { text-align: right; font-variant-numeric: tabular-nums; }
+  </style>
+  <div id="root" data-composition-id="giayto" data-width="1920" data-height="1080">
+    <div id="g-cam">
+      <div class="g-win" id="g-win">
+        <img id="g-dc0" src="assets/ui/dc-picked.png" alt="" />
+        <img id="g-dc1c" style="opacity:0" src="assets/ui/dc-done.png" alt="" />
+        <img id="g-dc1" style="opacity:0" src="assets/ui/dc-done.png" alt="" />
+        <img id="g-oc0" style="opacity:0" src="assets/ui/ocr-mid.png" alt="" />
+        <img id="g-oc1c" style="opacity:0" src="assets/ui/ocr-done.png" alt="" />
+        <img id="g-oc1" style="opacity:0" src="assets/ui/ocr-done.png" alt="" />
+        <img id="g-in0" style="opacity:0" src="assets/ui/inv-pick.png" alt="" />
+        <img id="g-in1c" style="opacity:0" src="assets/ui/inv-done.png" alt="" />
+        <img id="g-in1" style="opacity:0" src="assets/ui/inv-done.png" alt="" />
+        <div class="g-line" id="g-ln" style="opacity:0"></div>
+      </div>
+      <svg id="g-cur" viewBox="0 0 24 24"><path d="M4 2 L4 19 L8.5 15 L11.5 22 L14.5 20.8 L11.5 14 L18 14 Z" fill="#fff" stroke="#202124" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </div>
+
+    <div id="g-xl">
+      <div class="g-xh"><div class="g-xb">X</div>bang-ke-hoa-don.xlsx</div>
+      <div class="g-tb">
+        <div class="g-th g-c">Ký hiệu</div><div class="g-th g-c">Số</div><div class="g-th g-c">Ngày</div><div class="g-th g-c">Đơn vị bán</div><div class="g-th g-c">MST</div><div class="g-th g-c">Tiền hàng</div><div class="g-th g-c">Thuế %</div><div class="g-th g-c">Tiền thuế</div><div class="g-th g-c">Tổng cộng</div>
+        <div class="g-td g-c">1C26TAA</div><div class="g-td g-c">0004521</div><div class="g-td g-c">28/11/2026</div><div class="g-td g-c">CÔNG TY TNHH VĂN PHÒNG PHẨM HOÀNG MAI</div><div class="g-td g-c">0109876543</div><div class="g-td g-num g-c">3050000</div><div class="g-td g-num g-c">8</div><div class="g-td g-num g-c">244000</div><div class="g-td g-num g-c">3294000</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const F = (lx, ly, z) => ({ x: 960 - z * (192 + lx * 1.2), y: 540 - z * (48 + ly * 1.2), scale: z });
+      const C = (lx, ly) => ({ x: 192 + lx * 1.2 - 7.7, y: 48 + ly * 1.2 - 3.8 });
+      const show = (sel, t) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.01 }, t);
+      const hide = (sel, t) => tl.to(sel, { opacity: 0, duration: 0.01 }, t);
+      const wipe = (sel, r, t, d) => {
+        const W = 1280, H = 820, top = r[1] / H * 100, left = r[0] / W * 100, right = (W - r[2]) / W * 100, bot = (H - r[3]) / H * 100;
+        tl.fromTo(sel, { clipPath: `inset(${top}% ${right}% ${100 - top}% ${left}%)`, opacity: 1 }, { clipPath: `inset(${top}% ${right}% ${bot}% ${left}%)`, opacity: 1, duration: d, ease: "power2.inOut", immediateRender: false }, t);
+        tl.fromTo("#g-ln", { x: r[0] * 1.2, y: r[1] * 1.2, scaleX: (r[2] - r[0]) * 1.2 / 100, opacity: 1 }, { y: r[3] * 1.2, opacity: 1, duration: d, ease: "power2.inOut", immediateRender: false }, t);
+        tl.to("#g-ln", { opacity: 0, duration: 0.1 }, t + d);
+      };
+      const click = (t) => { tl.to("#g-cur", { scale: 0.82, duration: 0.06, transformOrigin: "17% 8%" }, t); tl.to("#g-cur", { scale: 1, duration: 0.12 }, t + 0.07); };
+      // initial states
+
+      // 1. clean a phone photo
+      tl.fromTo("#g-cam", { scale: 1.03, x: -28.8, y: -16.2 }, { scale: 1, x: 0, y: 0, duration: 0.45, ease: "expo.out" }, 0);
+      const p0 = C(100, 282), p1 = C(1164, 762);
+      tl.fromTo("#g-cur", { x: p0.x, y: p0.y }, { x: p1.x, y: p1.y, duration: 0.8, ease: "power3.inOut" }, 0.1);
+      click(0.95);
+      wipe("#g-dc1c", [752, 175, 1236, 545], 1.0, 0.75);
+      show("#g-dc1", 1.76);
+      tl.to("#g-cam", { ...F(990, 360, 1.75), duration: 0.65, ease: "power2.inOut" }, 1.1);
+
+      // 2. read the text out to Word
+      tl.to("#g-cam", { x: 0, y: 0, scale: 1, duration: 0.5, ease: "power2.inOut" }, 3.95);
+      const p2 = C(124, 206);
+      tl.to("#g-cur", { x: p2.x, y: p2.y, duration: 0.55, ease: "power3.inOut" }, 3.9);
+      click(4.5);
+      show("#g-oc0", 4.55);
+      tl.fromTo("#g-cam", { scale: 1.03, x: -28.8, y: -16.2 }, { scale: 1, x: 0, y: 0, duration: 0.4, ease: "expo.out", immediateRender: false }, 4.55);
+      wipe("#g-oc1c", [748, 282, 1236, 735], 5.45, 0.9);
+      show("#g-oc1", 6.36);
+      tl.to("#g-cam", { ...F(990, 470, 1.55), duration: 0.6, ease: "power2.inOut" }, 5.3);
+
+      // 3. invoice -> Excel
+      tl.to("#g-cam", { x: 0, y: 0, scale: 1, duration: 0.45, ease: "power2.inOut" }, 7.45);
+      const p3 = C(732, 183);
+      tl.to("#g-cur", { x: p3.x, y: p3.y, duration: 0.5, ease: "power3.inOut" }, 7.4);
+      click(7.92);
+      show("#g-in0", 7.95);
+      wipe("#g-in1c", [748, 282, 1232, 620], 8.05, 0.6);
+      tl.fromTo("#g-in1c", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.01 }, 0);
+      show("#g-in1", 8.66);
+      tl.to("#g-cur", { opacity: 0, duration: 0.2 }, 8.3);
+      tl.fromTo("#g-xl", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, 8.35);
+      tl.fromTo("#g-xl .g-td", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.25, ease: "power4.out", stagger: 0.07 }, 8.7);
+      tl.fromTo("#g-xl .g-th", { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.03 }, 8.5);
+      tl.to("#g-xl", { y: 60, opacity: 0, duration: 0.25, ease: "power2.in" }, 10.6);
+      tl.to("#g-cur", { opacity: 1, duration: 0.15 }, 10.6);
+      window.__timelines["giayto"] = tl;
+    })();
+  </script>
+</template>

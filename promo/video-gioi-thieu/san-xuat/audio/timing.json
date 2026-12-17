@@ -1,0 +1,128 @@
+[
+ {
+  "id": "L01",
+  "beat": "hook",
+  "text": "Bạn vẫn đang gõ lại giấy tờ bằng tay à?",
+  "start": 0.35,
+  "end": 3.033
+ },
+ {
+  "id": "L02",
+  "beat": "hook",
+  "text": "Một tấm ảnh chụp, và nó đã thành file Word.",
+  "start": 3.583,
+  "end": 6.544
+ },
+ {
+  "id": "L03",
+  "beat": "pain",
+  "text": "Mỗi ngày đi làm, ta mất hàng giờ cho những việc lặp đi lặp lại.",
+  "start": 7.544,
+  "end": 11.616
+ },
+ {
+  "id": "L04",
+  "beat": "pain",
+  "text": "Gõ lại văn bản, gộp file PDF, dò lỗi từng ô Excel, nghe lại ghi âm cả buổi họp để viết biên bản.",
+  "start": 12.166,
+  "end": 19.032
+ },
+ {
+  "id": "L05",
+  "beat": "pain",
+  "text": "Còn đưa tài liệu lên những trang web lạ, thì lại lo lộ thông tin.",
+  "start": 19.582,
+  "end": 23.562
+ },
+ {
+  "id": "L06",
+  "beat": "reveal",
+  "text": "Workbee gom tất cả vào một phần mềm.",
+  "start": 24.562,
+  "end": 27.07
+ },
+ {
+  "id": "L07",
+  "beat": "reveal",
+  "text": "Chạy ngay trên máy tính của bạn, có trí tuệ nhân tạo đi kèm, và tài liệu không bao giờ rời khỏi máy.",
+  "start": 27.62,
+  "end": 33.846
+ },
+ {
+  "id": "L08",
+  "beat": "giay-to",
+  "text": "Ảnh chụp giấy tờ được cắt thẳng, khử bóng, sạch như bản scan.",
+  "start": 34.846,
+  "end": 38.704
+ },
+ {
+  "id": "L09",
+  "beat": "giay-to",
+  "text": "Chữ trong ảnh được đọc ra Word, giữ nguyên bảng biểu. Hoá đơn thành bảng kê Excel.",
+  "start": 39.254,
+  "end": 44.628
+ },
+ {
+  "id": "L10",
+  "beat": "van-ban",
+  "text": "Trợ lý văn bản giúp bạn tóm tắt, trả lời công văn, soạn thảo đúng thể thức Nghị định 30.",
+  "start": 45.628,
+  "end": 51.289
+ },
+ {
+  "id": "L11",
+  "beat": "van-ban",
+  "text": "Sửa lỗi chính tả có theo dõi thay đổi, và dịch nguyên cả file Word mà vẫn giữ định dạng.",
+  "start": 51.839,
+  "end": 57.272
+ },
+ {
+  "id": "L12",
+  "beat": "hop",
+  "text": "Ghi âm cuộc họp, Workbee chép lời tiếng Việt, rồi lập luôn biên bản.",
+  "start": 58.272,
+  "end": 62.675
+ },
+ {
+  "id": "L13",
+  "beat": "excel",
+  "text": "Với bảng tính, Workbee soát lỗi dữ liệu, đối chiếu hai bảng giá, và tổng hợp báo cáo từ nhiều tệp.",
+  "start": 63.675,
+  "end": 69.641
+ },
+ {
+  "id": "L14",
+  "beat": "lenh",
+  "text": "Không muốn đi tìm công cụ? Cứ gõ việc cần làm như dặn đồng nghiệp. Workbee tự lên các bước, bạn chỉ việc bấm chạy.",
+  "start": 70.641,
+  "end": 77.424
+ },
+ {
+  "id": "L15",
+  "beat": "tien-ich",
+  "text": "Làm ảnh thẻ nền xanh, sàng lọc hồ sơ ứng viên, tạo mã QR chuyển khoản, dọn sạch thư mục tải về.",
+  "start": 78.424,
+  "end": 85.087
+ },
+ {
+  "id": "L16",
+  "beat": "tien-ich",
+  "text": "Và còn nhiều công cụ khác, tất cả trong một ứng dụng.",
+  "start": 85.637,
+  "end": 89.192
+ },
+ {
+  "id": "L17",
+  "beat": "claim",
+  "text": "Workbee làm phần việc nhàm chán, để bạn dành thời gian cho việc quan trọng.",
+  "start": 90.192,
+  "end": 94.539
+ },
+ {
+  "id": "L18",
+  "beat": "cta",
+  "text": "Tải Workbee cho Windows, macOS và Linux ngay hôm nay.",
+  "start": 95.539,
+  "end": 99.439
+ }
+]

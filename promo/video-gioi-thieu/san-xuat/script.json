@@ -1,0 +1,20 @@
+[
+  {"id": "L01", "beat": "hook", "text": "Bạn vẫn đang gõ lại giấy tờ bằng tay à?", "say": "Bạn vẫn đang gõ lại giấy tờ bằng tay à?"},
+  {"id": "L02", "beat": "hook", "text": "Một tấm ảnh chụp, và nó đã thành file Word.", "say": "Một tấm ảnh chụp, và nó đã thành phai Uốt."},
+  {"id": "L03", "beat": "pain", "text": "Mỗi ngày đi làm, ta mất hàng giờ cho những việc lặp đi lặp lại.", "say": "Mỗi ngày đi làm, ta mất hàng giờ cho những việc lặp đi lặp lại."},
+  {"id": "L04", "beat": "pain", "text": "Gõ lại văn bản, gộp file PDF, dò lỗi từng ô Excel, nghe lại ghi âm cả buổi họp để viết biên bản.", "say": "Gõ lại văn bản, gộp phai pê đê ép, dò lỗi từng ô ếch xeo, nghe lại ghi âm cả buổi họp để viết biên bản."},
+  {"id": "L05", "beat": "pain", "text": "Còn đưa tài liệu lên những trang web lạ, thì lại lo lộ thông tin.", "say": "Còn đưa tài liệu lên những trang web lạ, thì lại lo lộ thông tin."},
+  {"id": "L06", "beat": "reveal", "text": "Workbee gom tất cả vào một phần mềm.", "say": "Uơ bi gom tất cả vào một phần mềm."},
+  {"id": "L07", "beat": "reveal", "text": "Chạy ngay trên máy tính của bạn, có trí tuệ nhân tạo đi kèm, và tài liệu không bao giờ rời khỏi máy.", "say": "Chạy ngay trên máy tính của bạn, có trí tuệ nhân tạo đi kèm, và tài liệu không bao giờ rời khỏi máy."},
+  {"id": "L08", "beat": "giay-to", "text": "Ảnh chụp giấy tờ được cắt thẳng, khử bóng, sạch như bản scan.", "say": "Ảnh chụp giấy tờ được cắt thẳng, khử bóng, sạch như bản quét."},
+  {"id": "L09", "beat": "giay-to", "text": "Chữ trong ảnh được đọc ra Word, giữ nguyên bảng biểu. Hoá đơn thành bảng kê Excel.", "say": "Chữ trong ảnh được đọc ra Uốt, giữ nguyên bảng biểu. Hoá đơn thành bảng kê ếch xeo."},
+  {"id": "L10", "beat": "van-ban", "text": "Trợ lý văn bản giúp bạn tóm tắt, trả lời công văn, soạn thảo đúng thể thức Nghị định 30.", "say": "Trợ lý văn bản giúp bạn tóm tắt, trả lời công văn, soạn thảo đúng thể thức Nghị định ba mươi."},
+  {"id": "L11", "beat": "van-ban", "text": "Sửa lỗi chính tả có theo dõi thay đổi, và dịch nguyên cả file Word mà vẫn giữ định dạng.", "say": "Sửa lỗi chính tả có theo dõi thay đổi, và dịch nguyên cả phai Uốt mà vẫn giữ định dạng."},
+  {"id": "L12", "beat": "hop", "text": "Ghi âm cuộc họp, Workbee chép lời tiếng Việt, rồi lập luôn biên bản.", "say": "Ghi âm cuộc họp, Uơ bi chép lời tiếng Việt, rồi lập luôn biên bản."},
+  {"id": "L13", "beat": "excel", "text": "Với bảng tính, Workbee soát lỗi dữ liệu, đối chiếu hai bảng giá, và tổng hợp báo cáo từ nhiều tệp.", "say": "Với bảng tính, Uơ bi soát lỗi dữ liệu, đối chiếu hai bảng giá, và tổng hợp báo cáo từ nhiều tệp."},
+  {"id": "L14", "beat": "lenh", "text": "Không muốn đi tìm công cụ? Cứ gõ việc cần làm như dặn đồng nghiệp. Workbee tự lên các bước, bạn chỉ việc bấm chạy.", "say": "Không muốn đi tìm công cụ? Cứ gõ việc cần làm như dặn đồng nghiệp. Uơ bi tự lên các bước, bạn chỉ việc bấm chạy."},
+  {"id": "L15", "beat": "tien-ich", "text": "Làm ảnh thẻ nền xanh, sàng lọc hồ sơ ứng viên, tạo mã QR chuyển khoản, dọn sạch thư mục tải về.", "say": "Làm ảnh thẻ nền xanh, sàng lọc hồ sơ ứng viên, tạo mã kiu a chuyển khoản, dọn sạch thư mục tải về."},
+  {"id": "L16", "beat": "tien-ich", "text": "Và còn nhiều công cụ khác, tất cả trong một ứng dụng.", "say": "Và còn nhiều công cụ khác, tất cả trong một ứng dụng."},
+  {"id": "L17", "beat": "claim", "text": "Workbee làm phần việc nhàm chán, để bạn dành thời gian cho việc quan trọng.", "say": "Uơ bi làm phần việc nhàm chán, để bạn dành thời gian cho việc quan trọng."},
+  {"id": "L18", "beat": "cta", "text": "Tải Workbee cho Windows, macOS và Linux ngay hôm nay.", "say": "Tải Uơ bi cho Uyn đâu, mắc ô ét và Li nớt ngay hôm nay."}
+]

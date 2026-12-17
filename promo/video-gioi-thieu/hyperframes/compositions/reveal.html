@@ -1,0 +1,81 @@
+<template>
+  <style>
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Regular.ttf"); font-weight: 400; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Medium.ttf"); font-weight: 500; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-ExtraBold.ttf"); font-weight: 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "BVP", sans-serif; color: #202124; }
+    #r-ground { position: absolute; inset: 0; background: #fafaf7; }
+    #r-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    .r-win { position: absolute; left: 192px; top: 48px; width: 1536px; height: 984px; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 30px 80px rgba(32,33,36,.20); }
+    .r-win img { position: absolute; left: 0; top: 0; width: 1536px; height: 984px; }
+    #r-ring { position: absolute; left: 10px; top: 140px; width: 286px; height: 452px; border: 5px solid #fbbc04; border-radius: 18px; }
+    #r-hex { position: absolute; left: 840px; top: 420px; width: 240px; height: 240px; }
+    #r-logo { position: absolute; left: 497px; top: 350px; width: 240px; height: 240px; }
+    #r-word { position: absolute; left: 775px; top: 362px; font-size: 172px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; }
+    #r-sub { position: absolute; left: 0; right: 0; top: 650px; text-align: center; font-size: 54px; font-weight: 600; letter-spacing: -0.01em; }
+    .r-sw { display: inline-block; color: #bdc1c6; }
+    #r-pill { position: absolute; left: 0; right: 0; top: 880px; display: flex; justify-content: center; }
+    .r-pillin { display: flex; align-items: center; gap: 20px; padding: 26px 44px; border-radius: 999px; background: #202124; color: #fff; font-size: 40px; font-weight: 600; box-shadow: 0 20px 50px rgba(32,33,36,.3); }
+    #r-cur { position: absolute; left: 0; top: 0; width: 46px; height: 46px; }
+  </style>
+  <div id="root" data-composition-id="reveal" data-width="1920" data-height="1080">
+    <div id="r-ground"></div>
+    <div id="r-cam">
+      <div class="r-win" id="r-win">
+        <img src="assets/ui/home.png" alt="" />
+        <div id="r-ring"></div>
+      </div>
+      <svg id="r-cur" viewBox="0 0 24 24"><path d="M4 2 L4 19 L8.5 15 L11.5 22 L14.5 20.8 L11.5 14 L18 14 Z" fill="#fff" stroke="#202124" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </div>
+    <svg id="r-hex" viewBox="0 0 40 40"><path fill="#fbbc04" d="M17.5 2.9a5 5 0 0 1 5 0l11.6 6.7a5 5 0 0 1 2.5 4.33v13.4a5 5 0 0 1-2.5 4.33L22.5 38.3a5 5 0 0 1-5 0L5.9 31.66a5 5 0 0 1-2.5-4.33v-13.4a5 5 0 0 1 2.5-4.33Z"/></svg>
+    <img id="r-logo" src="assets/logo.svg" alt="" />
+    <div id="r-word">Workbee</div>
+    <div id="r-sub"><span class="r-sw">Gom</span> <span class="r-sw">tất</span> <span class="r-sw">cả</span> <span class="r-sw">vào</span> <span class="r-sw">một</span> <span class="r-sw">phần</span> <span class="r-sw">mềm.</span></div>
+    <div id="r-pill"><div class="r-pillin" id="r-pillin">
+      <svg width="40" height="40" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="#fbbc04"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="#fbbc04" stroke-width="2.2"/></svg>
+      Chạy ngay trên máy, không gửi tệp ra ngoài.
+    </div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const F = (lx, ly, z) => ({ x: 960 - z * (192 + lx * 1.2), y: 540 - z * (48 + ly * 1.2), scale: z });
+      const C = (lx, ly) => ({ x: 192 + lx * 1.2 - 7.7, y: 48 + ly * 1.2 - 3.8 });
+
+      tl.fromTo("#r-ground", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      tl.to("#r-ground", { opacity: 1, duration: 0.01 }, 0.55);
+      tl.fromTo("#r-cam", { opacity: 0, x: 0, y: 0, scale: 1 }, { opacity: 0, x: 0, y: 0, scale: 1, duration: 0.01 }, 0);
+      // honey hexagon becomes the world, then the mark
+      tl.fromTo("#r-hex", { scale: 0.04, x: 0, y: 0 }, { scale: 14, duration: 0.55, ease: "power3.in" }, 0);
+      tl.to("#r-hex", { scale: 1, x: -343, y: -70, duration: 0.8, ease: "expo.out" }, 0.55);
+      tl.fromTo("#r-logo", { opacity: 0, x: 0, y: 0, scale: 1 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 1.1);
+      tl.to("#r-hex", { opacity: 0, duration: 0.01 }, 1.32);
+      tl.fromTo("#r-word", { clipPath: "inset(0 100% 0 0)", x: -30 }, { clipPath: "inset(0 0% 0 0)", x: 0, duration: 0.5, ease: "expo.out" }, 1.15);
+      tl.fromTo("#r-sub", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 1.05);
+      gsap.utils.toArray("#r-sub .r-sw").forEach((w, i) => tl.to(w, { color: "#202124", duration: 0.1 }, 1.12 + [0, 0.62, 0.8, 0.98, 1.16, 1.3, 1.46][i]));
+      // carry: the mark docks inside the real app
+      tl.to(["#r-word", "#r-sub"], { opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power2.in" }, 3.3);
+      tl.to("#r-ground", { backgroundColor: "#e9e7e1", duration: 0.5, ease: "power2.inOut" }, 3.4);
+      tl.to("#r-logo", { x: 230.4 - 617, y: 86.4 - 470, scale: 38 / 240, duration: 0.8, ease: "power2.inOut" }, 3.4);
+      tl.fromTo("#r-win", { scale: 1.06, opacity: 0, transformOrigin: "3% 4%" }, { scale: 1, opacity: 1, duration: 0.75, ease: "power2.inOut" }, 3.45);
+      tl.to("#r-cam", { opacity: 1, duration: 0.01 }, 3.45);
+      tl.to("#r-logo", { opacity: 0, duration: 0.08 }, 4.2);
+      // AI built in
+      tl.to("#r-cam", { ...F(420, 300, 1.6), duration: 0.6, ease: "power2.inOut" }, 5.15);
+      tl.fromTo("#r-ring", { clipPath: "inset(0 0 100% 0)", opacity: 1 }, { clipPath: "inset(0 0 0% 0)", opacity: 1, duration: 0.5, ease: "power2.out" }, 5.6);
+      tl.to("#r-ring", { opacity: 0, duration: 0.2 }, 7.15);
+      // never leaves the machine
+      tl.to("#r-cam", { x: 0, y: 0, scale: 1, duration: 0.6, ease: "power2.inOut" }, 7.25);
+      tl.fromTo("#r-pillin", { y: 50, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 7.55);
+      tl.to("#r-pillin", { y: 30, opacity: 0, duration: 0.25, ease: "power2.in" }, 10.15);
+      // cursor opens the next tool
+      const a = C(100, 282);
+      tl.fromTo("#r-cur", { x: 1500, y: 1120 }, { x: a.x, y: a.y, duration: 0.8, ease: "power3.out" }, 9.4);
+      tl.to("#r-cur", { scale: 0.82, duration: 0.06, transformOrigin: "17% 8%" }, 10.45);
+      tl.to("#r-cur", { scale: 1, duration: 0.12 }, 10.52);
+      window.__timelines["reveal"] = tl;
+    })();
+  </script>
+</template>

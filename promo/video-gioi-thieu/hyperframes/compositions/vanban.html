@@ -1,0 +1,100 @@
+<template>
+  <style>
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Regular.ttf"); font-weight: 400; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Medium.ttf"); font-weight: 500; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-ExtraBold.ttf"); font-weight: 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #e9e7e1; font-family: "BVP", sans-serif; color: #202124; }
+    #v-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    .v-win { position: absolute; left: 192px; top: 48px; width: 1536px; height: 984px; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 30px 80px rgba(32,33,36,.20); }
+    .v-win img { position: absolute; left: 0; top: 0; width: 1536px; height: 984px; }
+    #v-blank { position: absolute; left: 902px; top: 398px; width: 572px; height: 512px; background: #fff; transform-origin: 50% 100%; }
+    #v-ln { position: absolute; left: 902px; top: 398px; width: 572px; height: 5px; background: #fbbc04; box-shadow: 0 0 18px 4px rgba(251,188,4,.55); }
+    .v-pill { position: absolute; left: 0; top: 0; width: 120px; height: 48px; border-radius: 24px; border: 4px solid #fbbc04; background: rgba(251,188,4,.16); transform-origin: 0 0; }
+    #v-nd { position: absolute; left: 691px; top: 270px; padding: 6px 14px; border-radius: 10px; background: #202124; color: #fff; font-size: 22px; font-weight: 600; white-space: nowrap; }
+    #v-cur { position: absolute; left: 0; top: 0; width: 46px; height: 46px; }
+    #v-doc { position: absolute; left: 240px; top: 150px; width: 1440px; height: 780px; border-radius: 20px; background: #fff; box-shadow: 0 30px 80px rgba(32,33,36,.22); overflow: hidden; }
+    .v-dbar { height: 72px; display: flex; align-items: center; gap: 14px; padding: 0 28px; background: #f3f4f6; border-bottom: 1px solid #e3e4e8; font-size: 28px; font-weight: 600; color: #3c4043; }
+    .v-wb { width: 42px; height: 42px; border-radius: 8px; background: #2b579a; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 26px; }
+    .v-tag { margin-left: auto; font-size: 28px; color: #188038; font-weight: 600; }
+    .v-body { position: relative; padding: 56px 90px; font-size: 44px; line-height: 1.75; }
+    .v-title { text-align: center; font-weight: 800; font-size: 46px; margin-bottom: 18px; }
+    #v-bar { position: absolute; left: 60px; top: 150px; width: 5px; height: 240px; background: #c58af9; transform-origin: 50% 0; }
+    .v-del { position: relative; display: inline-block; }
+    .v-strike { position: absolute; left: -2px; right: -2px; top: 54%; height: 4px; background: #d93025; transform-origin: 0 50%; }
+    .v-ins { display: inline-block; overflow: hidden; vertical-align: bottom; white-space: nowrap; color: #188038; text-decoration: underline; text-decoration-thickness: 3px; }
+  </style>
+  <div id="root" data-composition-id="vanban" data-width="1920" data-height="1080">
+    <div id="v-cam">
+      <div class="v-win">
+        <img id="v-as" src="assets/ui/as-done.png" alt="" />
+        <img id="v-wd" style="opacity:0" src="assets/ui/wd-done.png" alt="" />
+        <div id="v-blank"></div>
+        <div id="v-ln" style="opacity:0"></div>
+        <div class="v-pill" id="v-pill"></div>
+        <div class="v-pill" id="v-pill2" style="opacity:0"></div>
+        <div id="v-nd">Đúng thể thức Nghị định 30</div>
+      </div>
+      <svg id="v-cur" viewBox="0 0 24 24"><path d="M4 2 L4 19 L8.5 15 L11.5 22 L14.5 20.8 L11.5 14 L18 14 Z" fill="#fff" stroke="#202124" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </div>
+
+    <div id="v-doc">
+      <div class="v-dbar"><div class="v-wb">W</div>thong-bao-theo-doi-sua.docx<span class="v-tag" id="v-tag">Theo dõi thay đổi</span></div>
+      <div class="v-body">
+        <div id="v-bar"></div>
+        <div class="v-title">THÔNG BÁO</div>
+        <div>Kính <span class="v-del">gữi<i class="v-strike" id="v-s1"></i></span><span class="v-ins" id="v-i1">gửi</span> các phòng ban. Hiện nay tình hình <span class="v-del">triễn<i class="v-strike" id="v-s2"></i></span><span class="v-ins" id="v-i2">triển</span> khai còn chậm <span class="v-del">chệ<i class="v-strike" id="v-s3"></i></span><span class="v-ins" id="v-i3">chạp</span>, đề nghị các đơn vị khẩn <span class="v-del">chương<i class="v-strike" id="v-s4"></i></span><span class="v-ins" id="v-i4">trương</span> hoàn thành.</div>
+        <div>Báo cáo gửi về Phòng Hành chính trước ngày 20/12/2026, nghiêm túc thực hiện./.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const F = (lx, ly, z) => ({ x: 960 - z * (192 + lx * 1.2), y: 540 - z * (48 + ly * 1.2), scale: z });
+      const C = (lx, ly) => ({ x: 192 + lx * 1.2 - 7.7, y: 48 + ly * 1.2 - 3.8 });
+      const P = (x0, x1, y) => ({ x: (x0 - 12) * 1.2, y: (y - 20) * 1.2, scaleX: (x1 - x0 + 24) * 1.2 / 120 });
+      const click = (t) => { tl.to("#v-cur", { scale: 0.82, duration: 0.06, transformOrigin: "17% 8%" }, t); tl.to("#v-cur", { scale: 1, duration: 0.12 }, t + 0.07); };
+
+      // summarise
+      tl.fromTo("#v-cam", { scale: 1.03, x: -28.8, y: -16.2 }, { scale: 1, x: 0, y: 0, duration: 0.45, ease: "expo.out" }, 0);
+      const a = C(732, 183), b = C(1172, 762);
+      tl.fromTo("#v-cur", { x: a.x, y: a.y }, { x: b.x, y: b.y, duration: 0.5, ease: "power3.inOut" }, 0.05);
+      click(0.57);
+      tl.fromTo("#v-blank", { scaleY: 1 }, { scaleY: 0, duration: 0.85, ease: "power2.inOut" }, 0.65);
+      tl.fromTo("#v-ln", { y: 0, opacity: 1 }, { y: 512, opacity: 1, duration: 0.85, ease: "power2.inOut", immediateRender: false }, 0.65);
+      tl.to("#v-ln", { opacity: 0, duration: 0.1 }, 1.5);
+      tl.to("#v-cam", { ...F(990, 520, 1.5), duration: 0.6, ease: "power2.inOut" }, 0.8);
+      tl.to("#v-cur", { opacity: 0, duration: 0.2 }, 1.2);
+
+      // reply, draft to Decree 30
+      tl.to("#v-cam", { ...F(560, 205, 1.8), duration: 0.5, ease: "power2.inOut" }, 2.05);
+      tl.fromTo("#v-pill", { ...P(300, 350, 186), opacity: 0 }, { opacity: 1, duration: 0.15 }, 2.3);
+      tl.to("#v-pill", { ...P(449, 551, 186), duration: 0.35, ease: "power3.inOut" }, 2.46);
+      tl.to("#v-pill", { ...P(576, 662, 186), duration: 0.35, ease: "power3.inOut" }, 3.74);
+      tl.fromTo("#v-nd", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 4.8);
+
+      // proofread with tracked changes
+      tl.to("#v-cam", { x: F(560, 205, 1.8).x - 2400, filter: "blur(12px)", duration: 0.4, ease: "power3.in" }, 6.25);
+      tl.fromTo("#v-doc", { x: 2000, opacity: 1, filter: "blur(12px)" }, { x: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 6.45);
+      tl.fromTo("#v-bar", { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "power2.out" }, 6.85);
+      tl.fromTo("#v-tag", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 6.85);
+      [["#v-s1", "#v-i1", 6.9], ["#v-s2", "#v-i2", 7.35], ["#v-s3", "#v-i3", 7.8], ["#v-s4", "#v-i4", 8.25]].forEach(([s, i, t]) => {
+        tl.fromTo(s, { scaleX: 0 }, { scaleX: 1, duration: 0.18, ease: "power2.out" }, t);
+        tl.fromTo(i, { maxWidth: 0, opacity: 0 }, { maxWidth: 240, opacity: 1, duration: 0.3, ease: "power2.out" }, t + 0.14);
+      });
+
+      // translate a whole Word file
+      tl.to("#v-doc", { x: -2000, filter: "blur(12px)", duration: 0.4, ease: "power3.in" }, 8.95);
+      tl.set("#v-wd", { opacity: 1 }, 9.1);
+      tl.set(["#v-pill", "#v-nd"], { opacity: 0 }, 9.1);
+      tl.fromTo("#v-cam", { ...F(480, 246, 1.8), x: F(480, 246, 1.8).x + 2400, filter: "blur(12px)" }, { ...F(480, 246, 1.8), filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 9.15);
+      tl.fromTo("#v-pill2", { ...P(313, 407, 246), opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, 9.55);
+      tl.to("#v-pill2", { ...P(547, 705, 246), duration: 0.4, ease: "power3.inOut" }, 9.75);
+      tl.to("#v-pill2", { opacity: 0, duration: 0.2 }, 10.7);
+      tl.to("#v-cam", { ...F(990, 610, 1.55), duration: 0.6, ease: "power2.inOut" }, 10.6);
+      window.__timelines["vanban"] = tl;
+    })();
+  </script>
+</template>

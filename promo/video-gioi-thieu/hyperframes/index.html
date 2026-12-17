@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #e9e7e1; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+      #ground { position: absolute; inset: 0; background: #e9e7e1; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="101.5" data-width="1920" data-height="1080">
+      <div id="ground"></div>
+
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="7.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <div id="pain" data-composition-id="pain" data-composition-src="compositions/pain.html" data-start="7.4" data-duration="17" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>
+      <div id="reveal" data-composition-id="reveal" data-composition-src="compositions/reveal.html" data-start="23.8" data-duration="10.7" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:3"></div>
+      <div id="giayto" data-composition-id="giayto" data-composition-src="compositions/giayto.html" data-start="34.4" data-duration="10.9" data-track-index="4" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:4"></div>
+      <div id="vanban" data-composition-id="vanban" data-composition-src="compositions/vanban.html" data-start="45.2" data-duration="12.8" data-track-index="5" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="hop" data-composition-id="hop" data-composition-src="compositions/hop.html" data-start="57.9" data-duration="5.6" data-track-index="6" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:6"></div>
+      <div id="excel" data-composition-id="excel" data-composition-src="compositions/excel.html" data-start="63.4" data-duration="6.9" data-track-index="7" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:7"></div>
+      <div id="lenh" data-composition-id="lenh" data-composition-src="compositions/lenh.html" data-start="70.2" data-duration="8" data-track-index="8" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:8"></div>
+      <div id="tienich" data-composition-id="tienich" data-composition-src="compositions/tienich.html" data-start="78.1" data-duration="12" data-track-index="9" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:9"></div>
+      <div id="claim" data-composition-id="claim" data-composition-src="compositions/claim.html" data-start="89.9" data-duration="5.4" data-track-index="10" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="95.1" data-duration="6.4" data-track-index="11" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:11"></div>
+
+      <audio id="a-vo" class="clip" src="assets/audio/vo.wav" data-start="0" data-duration="100.44" data-track-index="20" data-volume="1"></audio>
+      <audio id="a-bed" class="clip" src="assets/audio/bed.wav" data-start="0" data-duration="101.5" data-track-index="21" data-volume="0.22" data-fade-out="2"></audio>
+
+      <audio id="s-type1" class="clip" src="assets/audio/typing.mp3" data-start="0.3" data-duration="1.5" data-track-index="22" data-volume="0.35"></audio>
+      <audio id="s-type2" class="clip" src="assets/audio/typing.mp3" data-start="1.8" data-duration="1.4" data-track-index="22" data-volume="0.3"></audio>
+      <audio id="s-spark1" class="clip" src="assets/audio/sparkle.mp3" data-start="5.28" data-duration="1.8" data-track-index="23" data-volume="0.45"></audio>
+      <audio id="s-impact" class="clip" src="assets/audio/impact-bass-1.mp3" data-start="24.3" data-duration="2.1" data-track-index="24" data-volume="0.55"></audio>
+      <audio id="s-c1" class="clip" src="assets/audio/click-soft.mp3" data-start="34.27" data-duration="0.36" data-track-index="25" data-volume="0.6"></audio>
+      <audio id="s-c2" class="clip" src="assets/audio/click-soft.mp3" data-start="35.37" data-duration="0.36" data-track-index="25" data-volume="0.6"></audio>
+      <audio id="s-c3" class="clip" src="assets/audio/click-soft.mp3" data-start="38.92" data-duration="0.36" data-track-index="25" data-volume="0.6"></audio>
+      <audio id="s-c4" class="clip" src="assets/audio/click-soft.mp3" data-start="45.77" data-duration="0.36" data-track-index="25" data-volume="0.6"></audio>
+      <audio id="s-w1" class="clip" src="assets/audio/whoosh.mp3" data-start="51.45" data-duration="0.57" data-track-index="26" data-volume="0.4"></audio>
+      <audio id="s-w2" class="clip" src="assets/audio/whoosh-cinematic.mp3" data-start="54.05" data-media-start="0.2" data-duration="0.9" data-track-index="26" data-volume="0.3"></audio>
+      <audio id="s-c5" class="clip" src="assets/audio/click-soft.mp3" data-start="58.32" data-duration="0.36" data-track-index="25" data-volume="0.6"></audio>
+      <audio id="s-c6" class="clip" src="assets/audio/click-soft.mp3" data-start="66.6" data-duration="0.36" data-track-index="25" data-volume="0.6"></audio>
+      <audio id="s-c7" class="clip" src="assets/audio/click-soft.mp3" data-start="68.22" data-duration="0.36" data-track-index="25" data-volume="0.6"></audio>
+      <audio id="s-type3" class="clip" src="assets/audio/typing.mp3" data-start="72.5" data-duration="1.5" data-track-index="22" data-volume="0.35"></audio>
+      <audio id="s-pop" class="clip" src="assets/audio/pop.mp3" data-start="75.0" data-duration="0.7" data-track-index="23" data-volume="0.35"></audio>
+      <audio id="s-c8" class="clip" src="assets/audio/click-soft.mp3" data-start="77.14" data-duration="0.36" data-track-index="25" data-volume="0.6"></audio>
+      <audio id="s-w3" class="clip" src="assets/audio/whoosh.mp3" data-start="79.18" data-duration="0.57" data-track-index="26" data-volume="0.35"></audio>
+      <audio id="s-w4" class="clip" src="assets/audio/whoosh-cinematic.mp3" data-start="81.0" data-media-start="0.2" data-duration="0.8" data-track-index="26" data-volume="0.28"></audio>
+      <audio id="s-w5" class="clip" src="assets/audio/whoosh.mp3" data-start="82.72" data-duration="0.57" data-track-index="26" data-volume="0.3"></audio>
+      <audio id="s-spark2" class="clip" src="assets/audio/sparkle.mp3" data-start="95.55" data-duration="1.8" data-track-index="23" data-volume="0.45"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+<template>
+  <style>
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Regular.ttf"); font-weight: 400; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Medium.ttf"); font-weight: 500; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-ExtraBold.ttf"); font-weight: 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #eeece7; font-family: "BVP", sans-serif; color: #202124; }
+    #h-head { position: absolute; left: 0; right: 0; top: 64px; text-align: center; font-size: 68px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .h-line { position: absolute; left: 0; right: 0; top: 0; }
+    .h-w { display: inline-block; }
+    .h-mk { position: relative; display: inline-block; padding: 0 10px; isolation: isolate; }
+    .h-mkbg { position: absolute; left: 0; right: 0; top: 10%; bottom: 4%; background: #fbbc04; border-radius: 10px; z-index: -1; }
+    #h-photo { position: absolute; left: 110px; top: 250px; width: 840px; height: 630px; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 28px 70px rgba(32,33,36,.22); }
+    #h-photo img { position: absolute; left: 0; top: 0; width: 840px; height: 630px; }
+    #h-scanwrap { position: absolute; inset: 0; background: #fff; }
+    #h-scan { position: absolute; left: 0; top: 18px; width: 840px; height: 594px; }
+    #h-bar { position: absolute; left: -20px; right: -20px; top: 0; height: 6px; background: #fbbc04; box-shadow: 0 0 24px 6px rgba(251,188,4,.55); }
+    #h-tag { position: absolute; left: 24px; bottom: 22px; padding: 10px 18px; border-radius: 999px; background: rgba(32,33,36,.82); color: #fff; font-size: 26px; font-weight: 600; }
+    #h-page { position: absolute; left: 1010px; top: 230px; width: 800px; height: 760px; border-radius: 18px; background: #fff; overflow: hidden; box-shadow: 0 28px 70px rgba(32,33,36,.22); }
+    .h-bar2 { height: 66px; display: flex; align-items: center; gap: 14px; padding: 0 24px; background: #f3f4f6; border-bottom: 1px solid #e3e4e8; font-size: 26px; font-weight: 600; color: #3c4043; }
+    .h-wbadge { width: 38px; height: 38px; border-radius: 8px; background: #2b579a; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 24px; }
+    .h-doc { padding: 34px 52px; font-size: 25px; line-height: 1.5; color: #202124; }
+    .h-c { text-align: center; font-weight: 700; }
+    .h-r { text-align: right; font-style: italic; }
+    .h-t { display: inline-block; white-space: nowrap; }
+    .h-p { margin-top: 6px; }
+    .h-blue { color: #1a56db; }
+    .h-fill { opacity: 0; }
+    #h-scanwrap { clip-path: inset(0 0 100% 0); }
+    #h-bar { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div id="h-head">
+      <div id="h-l1" class="h-line"><span class="h-w">Bạn</span> <span class="h-w">vẫn</span> <span class="h-w">đang</span> <span class="h-w">gõ</span> <span class="h-w">lại</span> <span class="h-w">giấy</span> <span class="h-w">tờ</span> <span class="h-mk" id="h-mk1"><span class="h-mkbg" id="h-mkbg1"></span><span class="h-w">bằng</span> <span class="h-w">tay</span></span><span class="h-w">?</span></div>
+      <div id="h-l2" class="h-line"><span class="h-w2 h-w">Một</span> <span class="h-w2 h-w">tấm</span> <span class="h-w2 h-w">ảnh</span> <span class="h-w2 h-w">chụp</span> <span class="h-w2 h-w">→</span> <span class="h-mk" id="h-mk2"><span class="h-mkbg" id="h-mkbg2"></span><span class="h-w2 h-w">file</span> <span class="h-w2 h-w">Word</span></span></div>
+    </div>
+
+    <div id="h-photo">
+      <img id="h-photoimg" src="assets/doc/chup-cong-van.jpg" alt="" />
+      <div id="h-scanwrap"><img id="h-scan" src="assets/doc/cong-van-scan.jpg" alt="" /></div>
+      <div id="h-bar"></div>
+      <div id="h-tag">chup-cong-van.jpg</div>
+    </div>
+
+    <div id="h-page">
+      <div class="h-bar2"><div class="h-wbadge">W</div><span>chup-cong-van-ai.docx</span></div>
+      <div class="h-doc">
+        <div class="h-c"><span class="h-t" id="h-t1">CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM</span></div>
+        <div class="h-c"><span class="h-t" id="h-t2">Độc lập - Tự do - Hạnh phúc</span></div>
+        <div class="h-r h-fill">Hà Nội, ngày 15 tháng 11 năm 2026</div>
+        <div class="h-c h-blue h-fill">CÔNG VĂN</div>
+        <div class="h-c h-fill" style="font-weight:500">V/v triển khai kế hoạch chuyển đổi số năm 2027</div>
+        <div class="h-p h-fill">Kính gửi: Các phòng, ban chuyên môn thuộc Ủy ban nhân dân quận.</div>
+        <div class="h-p h-fill">Thực hiện Quyết định số 1234/QĐ-UBND ngày 02/10/2026 về việc phê duyệt kế hoạch chuyển đổi số, Ủy ban nhân dân quận đề nghị các đơn vị khẩn trương rà soát hồ sơ, số hoá tài liệu lưu trữ và báo cáo kết quả trước ngày 20/12/2026.</div>
+        <div class="h-p h-fill">Đề nghị Thủ trưởng các đơn vị nghiêm túc thực hiện./.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const w1 = gsap.utils.toArray("#h-l1 .h-w");
+      const t1 = [0.0, 0.56, 0.76, 0.96, 1.16, 1.38, 1.68, 1.86, 2.06, 2.3];
+      w1.forEach((el, i) => tl.fromTo(el, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, t1[i]));
+      tl.fromTo("#h-mkbg1", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.35, ease: "expo.out" }, 2.1);
+      // L01 out, L02 in
+      tl.to("#h-l1", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 3.22);
+      const w2 = gsap.utils.toArray("#h-l2 .h-w2");
+      const t2 = [3.36, 3.7, 3.9, 4.06, 4.38, 5.56, 5.74];
+      w2.forEach((el, i) => tl.fromTo(el, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, t2[i]));
+      tl.fromTo("#h-mkbg2", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.35, ease: "expo.out" }, 5.58);
+
+      // cards arrive
+      tl.fromTo("#h-photo", { rotation: -2 }, { rotation: -2, duration: 0.01 }, 0);
+      // typing by hand, slow
+      tl.fromTo("#h-t1", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 2.1, ease: "steps(34)" }, 0.3);
+      tl.fromTo("#h-t2", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 55% 0 0)", duration: 0.9, ease: "steps(12)" }, 2.45);
+
+      // photo -> clean scan
+      tl.fromTo("#h-bar", { opacity: 0 }, { opacity: 1, duration: 0.08, immediateRender: false }, 3.6);
+      tl.fromTo("#h-bar", { y: -10 }, { y: 640, duration: 0.85, ease: "power2.inOut" }, 3.62);
+      tl.to("#h-bar", { opacity: 0, duration: 0.12 }, 4.47);
+      tl.fromTo("#h-scanwrap", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.85, ease: "power2.inOut" }, 3.62);
+      tl.fromTo("#h-scan", { rotation: -6.2, scale: 0.8 }, { rotation: 0, scale: 1, duration: 0.6, ease: "expo.out" }, 4.5);
+      tl.to("#h-photo", { rotation: 0, duration: 0.6, ease: "expo.out" }, 4.5);
+      tl.to("#h-tag", { opacity: 0, duration: 0.15 }, 3.6);
+
+      // -> Word, instantly
+      tl.to("#h-t2", { clipPath: "inset(0 0% 0 0)", duration: 0.12, ease: "power2.out" }, 5.3);
+      tl.fromTo(".h-fill", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "expo.out", stagger: 0.05, immediateRender: false }, 5.32);
+
+      // carry: page to centre, photo leaves
+      tl.to("#h-head", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 6.5);
+      tl.to("#h-photo", { x: -520, opacity: 0, filter: "blur(10px)", duration: 0.5, ease: "power3.in" }, 6.3);
+      tl.to("#h-page", { x: -450, duration: 0.85, ease: "power2.inOut" }, 6.35);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

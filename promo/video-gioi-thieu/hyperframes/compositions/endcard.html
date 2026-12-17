@@ -1,0 +1,48 @@
+<template>
+  <style>
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Regular.ttf"); font-weight: 400; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Medium.ttf"); font-weight: 500; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-ExtraBold.ttf"); font-weight: 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #fafaf7; font-family: "BVP", sans-serif; color: #202124; }
+    .e-mark { position: absolute; left: 548px; top: 290px; width: 220px; height: 220px; }
+    #e-word { position: absolute; left: 800px; top: 318px; font-size: 156px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; }
+    #e-cta { position: absolute; left: 0; right: 0; top: 590px; text-align: center; font-size: 54px; font-weight: 600; letter-spacing: -0.01em; }
+    .e-w { display: inline-block; }
+    .e-os { display: inline-block; font-weight: 800; }
+    #e-btnrow { position: absolute; left: 0; right: 0; top: 720px; display: flex; justify-content: center; }
+    #e-btn { display: flex; align-items: center; gap: 20px; height: 96px; padding: 0 48px; border-radius: 48px; background: #fbbc04; font-size: 38px; font-weight: 700; box-shadow: 0 16px 40px rgba(251,188,4,.35); }
+    #e-ver { position: absolute; left: 0; right: 0; top: 850px; text-align: center; font-size: 30px; color: #5f6368; font-weight: 500; }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
+    <svg class="e-mark" id="e-fill" viewBox="0 0 40 40"><path fill="#fbbc04" d="M17.5 2.9a5 5 0 0 1 5 0l11.6 6.7a5 5 0 0 1 2.5 4.33v13.4a5 5 0 0 1-2.5 4.33L22.5 38.3a5 5 0 0 1-5 0L5.9 31.66a5 5 0 0 1-2.5-4.33v-13.4a5 5 0 0 1 2.5-4.33Z"/></svg>
+    <svg class="e-mark" id="e-line" viewBox="0 0 40 40"><path id="e-path" pathLength="1" fill="none" stroke="#202124" stroke-width="0.8" stroke-dasharray="1" d="M17.5 2.9a5 5 0 0 1 5 0l11.6 6.7a5 5 0 0 1 2.5 4.33v13.4a5 5 0 0 1-2.5 4.33L22.5 38.3a5 5 0 0 1-5 0L5.9 31.66a5 5 0 0 1-2.5-4.33v-13.4a5 5 0 0 1 2.5-4.33Z"/></svg>
+    <img class="e-mark" id="e-logo" src="assets/logo.svg" alt="" />
+    <div id="e-word">Workbee</div>
+    <div id="e-cta"><span class="e-w">Tải</span> <span class="e-w">Workbee</span> <span class="e-w">cho</span> <span class="e-os">Windows,</span> <span class="e-os">macOS</span> <span class="e-w">và</span> <span class="e-os">Linux</span></div>
+    <div id="e-btnrow"><div id="e-btn">
+      <svg width="42" height="42" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16" fill="none" stroke="#202124" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      github.com/chinhanxt/workbee/releases
+    </div></div>
+    <div id="e-ver">Phiên bản 0.2.0</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // the mark is drawn, then filled
+      tl.fromTo("#e-path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, 0.05);
+      tl.fromTo("#e-fill", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 0.5, ease: "power2.inOut" }, 0.4);
+      tl.fromTo("#e-logo", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.88);
+      tl.to("#e-line", { opacity: 0, duration: 0.15 }, 0.9);
+      tl.fromTo("#e-word", { clipPath: "inset(0 100% 0 0)", x: -30 }, { clipPath: "inset(0 0% 0 0)", x: 0, duration: 0.5, ease: "expo.out" }, 0.95);
+      // the call to action, on the spoken words
+      const cta = gsap.utils.toArray("#e-cta > span");
+      const ct = [0.18, 0.56, 0.82, 1.06, 2.12, 2.62, 3.04];
+      cta.forEach((w, i) => tl.fromTo(w, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, ct[i]));
+      tl.fromTo("#e-btn", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.5)" }, 3.3);
+      tl.fromTo("#e-ver", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.6);
+      window.__timelines["endcard"] = tl;
+    })();
+  </script>
+</template>
