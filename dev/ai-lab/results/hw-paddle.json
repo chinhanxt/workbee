@@ -1,0 +1,188 @@
+{
+ "model": "paddle",
+ "cer_tb": 0.3856,
+ "chinh_xac_ky_tu": 0.6144,
+ "giay": 8.1,
+ "rows": [
+  {
+   "img": "hw0000.jpg",
+   "ref": "BẢN CHẤT CỦA THÀNH CÔNG",
+   "out": "BAſN CHAſT CUẢ THÁNH CÔNG",
+   "cer": 0.304
+  },
+  {
+   "img": "hw0001.jpg",
+   "ref": "Đã bao giờ bạn tự hỏi thành công là gì mà bao kẻ bỏ cả cuộc đời mình theo đuổi? Phải chăng",
+   "out": "42 bao guơ ban tú hoỉ thanh công bơ gi ma bao ke² bo² ca cuội đời mình theo đươi? Phải chàng",
+   "cer": 0.244
+  },
+  {
+   "img": "hw0002.jpg",
+   "ref": "đó là kết quả hoàn hảo trong công việc, sự chính xác đến từng chi tiết? Hay đó là cách nói",
+   "out": "ేశ్ లేం కోట్‌ qua² ఖాన్ హాల్ త్రస్త్యంగ విేక్, su? chųn̯b x̯c̯c̯do̯n̯' t̯ing chi̯tie̯f ? thay̯do̯s ba̯oo̯ch n̯o̯s.",
+   "cer": 0.833
+  },
+  {
+   "img": "hw0003.jpg",
+   "ref": "khác của từ thành đạt, nghĩa là có được một cuộc sống giàu sang, được mọi người nể phục?",
+   "out": "khác cuối tủ thanh đất, nghỉ lộ có thúc cuối sông grau sang, thê mọi ngươi nề phục !",
+   "cer": 0.33
+  },
+  {
+   "img": "hw0004.jpg",
+   "ref": "Vậy thì bạn hãy dành chút thời gian để lặng mình suy ngẫm.",
+   "out": "Vay thi ban hay danh chuế thợ gian đế lăng minh suy ngăm.",
+   "cer": 0.224
+  },
+  {
+   "img": "hw0005.jpg",
+   "ref": "Cuộc sống sẽ chỉ cho bạn có những người thành đạt được thành công theo một cách giản dị đến bất",
+   "out": "Guoc song se chu cho ban co' nhuing nguo' thanks that thunb cong thomot cach gian dion tai",
+   "cer": 0.4
+  },
+  {
+   "img": "hw0006.jpg",
+   "ref": "ngờ",
+   "out": "ago3",
+   "cer": 1.0
+  },
+  {
+   "img": "hw0007.jpg",
+   "ref": "Thành công là khi bố và con trai có dũng khí bước vào bếp, nấu những món ăn mẹ thích nhân",
+   "out": "Thành công lã khí bô' vai contrai có dùng khí bức vào bếp, nâu nhưng món ảo me. Thích nhào",
+   "cer": 0.213
+  },
+  {
+   "img": "hw0008.jpg",
+   "ref": "ngày 8 - 3. Món canh có thể hơi mặn, món cá sốt đáng lẽ phải có màu đỏ sậm thì lại ngả sang",
+   "out": "ngay 8-3. Món canh có thể hỏi mắn, mắn cái sót đang le phou có măn đò sớm thì lại ngả sang",
+   "cer": 0.176
+  },
+  {
+   "img": "hw0009.jpg",
+   "ref": "màu... đen cháy. Nhưng nhìn mâm cơm, mẹ vẫn cười. Bởi vì hai bố con không thể thành",
+   "out": "maú... den chay. Nhung nhin mais corn, me ván cát. Bò vì hai bô' con khẳng thê² thanh",
+   "cer": 0.301
+  },
+  {
+   "img": "hw0040.jpg",
+   "ref": "thủ tục hành chính. Kiên quyết chấn chỉnh bộ máy hành chính các cấp,",
+   "out": "thú túc hanā chín. kien quyết chăn chín bò máy hanā chín các cáp",
+   "cer": 0.235
+  },
+  {
+   "img": "hw0041.jpg",
+   "ref": "nhanh chóng khắc phục tình trạng quan liêu, cửa quyền, hách dịch.",
+   "out": "nhau, chòng khắc phục tĩnh trang quan liễu, của quyền, hạch dịch.",
+   "cer": 0.123
+  },
+  {
+   "img": "hw0042.jpg",
+   "ref": "Xây dựng và phát triển đội ngũ CB - CC có chất lượng chuyên môn cao, có phẩm",
+   "out": "Xay chung va phá triển đòi ngũ CB-CE co' chai lương chuyên môn cao, co' phăm",
+   "cer": 0.237
+  },
+  {
+   "img": "hw0043.jpg",
+   "ref": "chất, đạo đức. Kiểm tra, xử lý kiên quyết các vụ tham nhũng, lãng phí,",
+   "out": "chai', đạo đức'. kiểm tra, xử lý kiện quyết các vũ tham nhũng, lãng phí,",
+   "cer": 0.1
+  },
+  {
+   "img": "hw0044.jpg",
+   "ref": "làm thất thoát tài sản nhà nước... Về kinh tế : Tập trung mọi nỗ lực",
+   "out": "làm thai' thoa't tai' sa' na- nuóc'.... Ve' kiến te': tập trung mơ' nọ lu- lực",
+   "cer": 0.426
+  },
+  {
+   "img": "hw0045.jpg",
+   "ref": "nhằm tháo gỡ sản xuất kinh doanh, đưa tốc độ tăng trưởng GDP trên địa",
+   "out": "nhăm thao gỗ san xuôi kins doans, đưa tóc đồ tang trưởng GDP trên dia",
+   "cer": 0.188
+  },
+  {
+   "img": "hw0046.jpg",
+   "ref": "bàn TP đạt 12% năm 2004 và trên 12% năm 2005. Phát triển nhanh",
+   "out": "ban TP đất 12% nam 2004 và trên 12% năm 2005 .Phá triển nhỏ",
+   "cer": 0.145
+  },
+  {
+   "img": "hw0047.jpg",
+   "ref": "các ngành dịch vụ, tái cấu trúc các ngành công nghiệp.",
+   "out": "các ngân dịch vụ, tải cấu trúc các ngân công nghiệp.",
+   "cer": 0.093
+  },
+  {
+   "img": "hw0048.jpg",
+   "ref": "Tiếp tục nhân rộng các mô hình huy động vốn đầu tư. Tập trung khai thác",
+   "out": "Tiếp tục nhan rộng các mô hình. huy động với đấu tù. Tập trung khai thác",
+   "cer": 0.085
+  },
+  {
+   "img": "hw0049.jpg",
+   "ref": "các nguồn vốn cho ngân sách. Tổng kết quá trình cổ phần hóa doanh",
+   "out": "caó nguôn vón cho gàn sách. Tổng kếi quá trĩns có phân hoa doan",
+   "cer": 0.2
+  },
+  {
+   "img": "hw0080.jpg",
+   "ref": "lâu ngày đến vậy? Tôi không phải là người trong lĩnh vực chuyên môn nhưng",
+   "out": "lui ngay đèn 'vaj ? tai hỏang pha rà da ngươi tray linh wus chungin man nhung",
+   "cer": 0.438
+  },
+  {
+   "img": "hw0081.jpg",
+   "ref": "có thể hình dung công trình đường liên cảng A5 chắc là nhằm phục vụ hoạt động của",
+   "out": "co' thi ' bình dung ứng bình dĩn hàn cây A S chắc nhắc đi phụng văn haai đông can,",
+   "cer": 0.494
+  },
+  {
+   "img": "hw0082.jpg",
+   "ref": "các nhà đầu tư trong Khu chế xuất Tân Thuận. Vậy thì khi không khắc phục ngay",
+   "out": "a c m h a t d m l u s f s y k h u d i x u i t t o n th u m. V a r th u l h a m y l h a i't place npy",
+   "cer": 0.857
+  },
+  {
+   "img": "hw0083.jpg",
+   "ref": "mà còn để con đường xuống cấp thê thảm, có phải là góp thêm phần",
+   "out": "Ma con ele con during xuan/ cóy thi-chan, so phai/kó/ gọi thêm phân",
+   "cer": 0.453
+  },
+  {
+   "img": "hw0084.jpg",
+   "ref": "làm xấu đi môi trường đầu tư của thành phố hay không, và cũng",
+   "out": "làm xin đi mai tương đối tức của Chính phủ thay kháng lại mở uỷ",
+   "cer": 0.377
+  },
+  {
+   "img": "hw0085.jpg",
+   "ref": "đồng nghĩa với việc mất đi bao nhiêu cơ hội làm việc và cải thiện cuộc sống",
+   "out": "day nghĩa vai vực mai đi bao nhiêu và hai bên vực và cả thiên của nam",
+   "cer": 0.347
+  },
+  {
+   "img": "hw0086.jpg",
+   "ref": "của người lao động - đồng bào - hay không?",
+   "out": "cua' negua bois don't bus - do you have - do you know?",
+   "cer": 0.881
+  },
+  {
+   "img": "hw0087.jpg",
+   "ref": "Chúng ta \" hoan nghênh và biểu dương những việc làm tốt của công nhân",
+   "out": "Chung La “hasn’t enough to do” during when you’ve’ll be like I’m not what",
+   "cer": 0.725
+  },
+  {
+   "img": "hw0088.jpg",
+   "ref": "xây dựng trong việc thông tin, phản ánh sai phạm của công trình đường",
+   "out": "xuy during long voiceth an jing plan and their pham cua's only think chios",
+   "cer": 0.551
+  },
+  {
+   "img": "hw0089.jpg",
+   "ref": "liên cảng A5 \", nhưng chắc là không có hình thức hoan nghênh và biểu",
+   "out": "his long AS 71, phung that is phung to high. Their has a giventh va l'an'",
+   "cer": 0.588
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "model": "qwen4b",
+ "cong-van": {
+  "cer": 0.0,
+  "sec": 35.6,
+  "tps": 5.8,
+  "out": "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nHà Nội, ngày 15 tháng 11 năm 2026\nCÔNG VĂN\nV/v triển khai kế hoạch chuyển đổi số năm 2027\nKính gửi: Các phòng, ban chuyên môn thuộc Ủy ban nhân dân quận.\nThực hiện Quyết định số 1234/QĐ-UBND ngày 02/10/2026 về việc phê duyệt\nkế hoạch chuyển đổi số, Ủy ban nhân dân quận đề nghị các đơn vị khẩn trương\nrà soát hồ sơ, số hoá tài liệu lưu trữ và báo cáo kết quả trước ngày 20/12/2026.\nĐề nghị Thủ trưởng các đơn vị nghiêm túc thực hiện./."
+ },
+ "cong-van-chup": {
+  "cer": 0.0,
+  "sec": 36.82,
+  "tps": 5.7,
+  "out": "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nHà Nội, ngày 15 tháng 11 năm 2026\nCÔNG VĂN\nV/v triển khai kế hoạch chuyển đổi số năm 2027\nKính gửi: Các phòng, ban chuyên môn thuộc Ủy ban nhân dân quận.\nThực hiện Quyết định số 1234/QĐ-UBND ngày 02/10/2026 về việc phê duyệt\nkế hoạch chuyển đổi số, Ủy ban nhân dân quận đề nghị các đơn vị khẩn trương\nrà soát hồ sơ, số hoá tài liệu lưu trữ và báo cáo kết quả trước ngày 20/12/2026.\nĐề nghị Thủ trưởng các đơn vị nghiêm túc thực hiện./."
+ },
+ "bang": {
+  "cells_found": 25,
+  "cells": 25,
+  "sec": 33.06,
+  "out": "| STT | Họ và tên | Ngày sinh | Chức vụ | Lương (đồng) |\n| --- | --- | --- | --- | --- |\n| 1 | Nguyễn Thị Hồng Nhung | 12/03/1990 | Trưởng phòng | 18.500.000 |\n| 2 | Trần Văn Đức | 05/07/1987 | Phó phòng | 15.200.000 |\n| 3 | Lê Hoàng Yến | 21/11/1995 | Chuyên viên | 11.750.000 |\n| 4 | Phạm Quốc Bảo | 30/01/1999 | Nhân viên | 9.800.000 |"
+ },
+ "hoa_don": {
+  "dung": 5,
+  "tong": 5,
+  "sec": 17.99,
+  "out": "{\n  \"so\": \"0004521\",\n  \"ngay\": \"28/11/2026\",\n  \"mst_ban\": \"0109876543\",\n  \"tong\": \"3294000\",\n  \"thue\": \"244000\"\n}"
+ },
+ "tom_tat": {
+  "sec": 14.57,
+  "tps": 6.1,
+  "out": "- Rà soát và số hóa toàn bộ hồ sơ tài liệu lưu trữ thuộc phạm vi quản lý của các phòng, ban chuyên môn.\n- Báo cáo kết quả thực hiện công việc số hóa đến Ủy ban nhân dân quận trước ngày 20/12/2026.\n- Thủ trưởng các đơn vị phải nghiêm túc chỉ đạo và đảm bảo hoàn thành nhiệm vụ theo yêu cầu."
+ },
+ "soan": {
+  "sec": 179.65,
+  "tps": 5.0,
+  "out": "**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập – Tự do – Hạnh phúc**\n---\n**ĐIỀU KIỆN**\n**CỘNG"
+ },
+ "sua_loi": {
+  "sec": 7.23,
+  "tps": 6.5,
+  "out": "Kính gửi các phòng ban. Hiện nay tình hình triển khai còn chậm trễ, đề nghị các đơn vị khẩn trương hoàn thành và báo cáo sớm nhất."
+ },
+ "dich": {
+  "sec": 7.17,
+  "tps": 6.0,
+  "out": "It is requested that the heads of units strictly implement the aforementioned requirements and submit reports no later than December 20, 2026."
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "model": "minicpm46",
+ "cong-van": {
+  "cer": 0.1104,
+  "sec": 1.38,
+  "tps": 217.4,
+  "out": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nHà Nội, ngày 15 tháng 11 năm 2026\nCỘNG VÂN\nV/v tríên khai kế hoạch chuyển đổi số năm 2027\nKinh gửi: Các phòng, ban chuyển mônthuróc Uy ban nhân dân quàn.\nThúc hiên Quyết định số 1234/QD-UBND ngày 02/10/2026 về việc phè duyết\nkế hoạch chuyển đổi số, Uy ban nhân dân quàn de nghi các don vi khán truong\nrã soát hô so, số hoà tại lieu luu trù và báo cáo kết quả trùc ngày 20/12/2026.\nDe nghi Thụ truong các don vi nghièm tứcthurc hiên/."
+ },
+ "cong-van-chup": {
+  "cer": 0.1707,
+  "sec": 1.45,
+  "tps": 214.8,
+  "out": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nHà Nội, ngày 15 tháng 11 năm 2026\nCỘNG VÂN\nV/v trí tên khaike hoach chayen doi sô năm 2027\nKính gửi: Các phòng, ban chayen mônthursock Uy ban nhân dân quàn.\nThurchhiен Quyết định số 1234/QD-UBND ngày 02/10/2026 về việc phát yết\nkê hoach chayen doi sô. Uy ban nhân dân quàn de nghi các don vi khán truong\nrã soát hô so, sô hoà tai lieu luu trù và bāo cao ket quà trùc ngày 20/12/2026.\nDe nghi Thù truong các don vi nghiêm túc thurchhiен./"
+ },
+ "bang": {
+  "cells_found": 14,
+  "cells": 25,
+  "sec": 1.18,
+  "out": "```markdown\n| STT | Hoiren ten | Ngày sinh | Chicu vu | Luong (đồng) |\n|---|-----------|----------|---------|-------------|\n| 1 | Nguyenén Thi Hồng Nhung | 12/03/1990 | Truong phong | 18.500.000 |\n| 2 | Trán Văn Đức | 05/07/1987 | Pho phong | 15.200.000 |\n| 3 | Lê Hoàng Yén | 21/11/1995 | Chuyen vién | 11.750.000 |\n| 4 | Pham Quoc Bao | 30/01/1999 | Nahn vién | 9.800.000 |\n```"
+ },
+ "hoa_don": {
+  "dung": 4,
+  "tong": 5,
+  "sec": 0.91,
+  "out": "{\n  \"so\": 3.294,\n  \"ngay\": \"28/11/2026\",\n  \"mst_ban\": \"0109876543\",\n  \"tong\": \"3.294.000\",\n  \"thue\": \"244.000\"\n}"
+ },
+ "tom_tat": {
+  "sec": 0.41,
+  "tps": 218.7,
+  "out": "Dòng 1: Must làm là thực hiện quyết định về kế hoạch chuyển đổi số.  \nDòng 2: Must làm là rà soát hồ sơ, số hoá tài liệu và báo cáo kết quả trước ngày 20/12/2026.  \nDòng 3: Must làm là nghiêm túc thực hiện đề nghị Thủ trưởng các đơn vị."
+ },
+ "soan": {
+  "sec": 0.36,
+  "tps": 219.9,
+  "out": "Phòng Tài chính đề nghị các phòng nộp dự toán ngân sách 2027 trước 10/12/2026. Noped dự toán ngân sách qua email, kèm theo bản giấy và file Excel. Liên hệ chị Lan số: 0912 345 678."
+ },
+ "sua_loi": {
+  "sec": 0.22,
+  "tps": 217.9,
+  "out": "Kính gữi các phòng ban. Hiện nay, tình hình triễn khai còn chậm chể, đề nghị các đơn vị khẩn chương hoàn thành và báo cáo sớm nhứt."
+ },
+ "dich": {
+  "sec": 0.19,
+  "tps": 215.9,
+  "out": "The request is to ensure that the heads of the units strictly carry out and report the results before December 20, 2026."
+ }
+}

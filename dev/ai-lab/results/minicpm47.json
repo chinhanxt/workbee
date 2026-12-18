@@ -1,0 +1,47 @@
+{
+ "model": "minicpm47",
+ "cong-van": {
+  "cer": 0.0442,
+  "sec": 1.14,
+  "tps": 246.6,
+  "out": "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hành phúc\nHà Nội, ngày 15 tháng 11 năm 2026\nCỘNG VÂN\nV/v triển khai kế hoạch chuyển đổi số năm 2027\nKính gửi: Các phòng, ban chuyên môn thuộc Ủy ban nhân dân quán.\nThúc hiện Quyết định số 1234/QD-UBND ngày 02/10/2026 về việc phê duyệt kế hoạch chuyển đổi số, Ủy ban nhân dân quán để nghị các đơn vị khác tương ứng ra soát hồ sơ, số hóa tài liệu lưu trữ và bảo cáo kết quả trước ngày 20/12/2026.\nĐế nghị Thử trưởng các đơn vị nghiêm túc thực hiện/."
+ },
+ "cong-van-chup": {
+  "cer": 0.0301,
+  "sec": 1.13,
+  "tps": 248.1,
+  "out": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nHà Nội, ngày 15 tháng 11 năm 2026\nCỘNG VÂN\nV/v triển khai kế hoạch chuyển đổi số năm 2027\nKính gửi: Các phòng, ban chuyên môn thuộc Ủy ban nhân dân quán.\nThúc hiện Quyết định số 1234/QB-UBND ngày 02/10/2026 về việc phê duyệt kế hoạch chuyển đổi số, Ủy ban nhân dân quán để nghị các đơn vị khác tương\nrà soát hồ sơ, số hoja tài liệu lưu trữ và báo cáo kết quả trước ngày 20/12/2026.\nĐế nghị Thủ trưởng các đơn vị nghiêm túc thực hiện./."
+ },
+ "bang": {
+  "cells_found": 18,
+  "cells": 25,
+  "sec": 1.0,
+  "out": "| STT |Hp và tên | Ngày sinh | Chic vu | Luong (đồng) |\n|:---|:---|:---|:---|:---|\n| 1 | Nguyễn Thị Hồng Ngung | 12/03/1990 | Trường phòng | 18.500.000 |\n| 2 | Trần Văn Đức | 05/07/1987 | Pho phòng | 15.200.000 |\n| 3 | Lê Hoàng Yén | 21/11/1995 | Chuyên viên | 11.750.000 |\n| 4 | Phạm Quốc Bảo | 30/01/1999 | Nhân viên | 9.800.000 |"
+ },
+ "hoa_don": {
+  "dung": 4,
+  "tong": 5,
+  "sec": 0.77,
+  "out": "{\n    \"so\": \"004521\",\n    \"ngay\": \"28/11/2026\",\n    \"mst_ban\": \"0109876543\",\n    \"tong\": \"3294000\",\n    \"thue\": \"244000\"\n}"
+ },
+ "tom_tat": {
+  "sec": 0.33,
+  "tps": 240.9,
+  "out": "Gạch đầu dòng: Công văn về triển khai kế hoạch chuyển đổi số năm 2027.  \nGạch đầu dòng: Must rà soát hồ sơ, số hóa tài liệu trước ngày 20/12/2026.  \nGạch đầu dòng: Thủ trưởng phải nghiêm túc thực hiện."
+ },
+ "soan": {
+  "sec": 0.31,
+  "tps": 248.4,
+  "out": "DRAFT  \n- Phòng Tài chính đề nghị các phòng nộp dự toán ngân sách 2027 trước 10/12/2026.  \n- Nộp bản giấy và file Excel qua email.  \n- Liên hệ chị Lan 0912 345 678."
+ },
+ "sua_loi": {
+  "sec": 0.17,
+  "tps": 244.5,
+  "out": "Kính gửi các phòng ban. Hiện nay, tình hình triển khai còn chậm, đề nghị các đơn vị promptly hoàn thành và báo cáo sớm."
+ },
+ "dich": {
+  "sec": 0.15,
+  "tps": 245.5,
+  "out": "Please request the Chief of each unit to strictly carry out and report the results before December 20, 2026."
+ }
+}

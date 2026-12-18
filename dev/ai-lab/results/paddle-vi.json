@@ -1,0 +1,21 @@
+{
+ "model": "paddle-vi",
+ "cong-van": {
+  "cer": 0.004,
+  "sec": 1.3,
+  "tps": 318.5,
+  "out": "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc\nHà Nội, ngày 15 tháng 11 năm 2026\nCÔNG VĂN\nV/v triển khai kế hoạch chuyển đổi số năm 2027\nKính gửi: Các phòng, ban chuyên môn thuộc Ủy ban nhân dân quận.\nThực hiện Quyết định số 1234/QĐ-UBND ngày 02/10/2026 về việc phê duyệt kế hoạch chuyển đổi số, Ủy ban nhân dân quận đề nghị các đơn vị khẩn trương rà soát hổ sơ, số hoá tài liệu lưu trữ và báo cáo kết quả trước ngày 20/12/2026. Để nghị Thủ trưởng các đơn vị nghiêm túc thực hiện./."
+ },
+ "cong-van-chup": {
+  "cer": 0.008,
+  "sec": 1.3,
+  "tps": 313.6,
+  "out": "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc Hà Nội, ngày 15 tháng 11 năm 2026 CÔNG VĂN V/v triển khai kế hoạch chuyển đổi số năm 2027 Kính gửi: Các phòng, ban chuyên môn thuộc Ủy ban nhân dân quận. Thực hiện Quyết định số 1234/QĐ-UBND ngày 02/10/2026 về việc phế duyệt kế hoạch chuyển đổi số, Ủy ban nhân dân quận để nghị các đơn vị khẩn trương rà soát hổ sơ, số hoá tài liệu lưu trữ và báo cáo kết quả trước ngày 20/12/2026. Đế nghị Thủ trưởng các đơn vị nghiêm túc thực hiện./."
+ },
+ "bang": {
+  "cells_found": 24,
+  "cells": 25,
+  "sec": 0.82,
+  "out": "<fcel>STT<fcel>Họ và tên<fcel>Ngày sinh<fcel>Chức vụ<fcel>Lương (đồng)<nl><fcel>1<fcel>Nguyễn Thị Hồng Nhung<fcel>12/03/1990<fcel>Trưởng phòng<fcel>18.500.000<nl><fcel>2<fcel>Trấn Văn Đức<fcel>05/07/1987<fcel>Phó phòng<fcel>15.200.000<nl><fcel>3<fcel>Lê Hoàng Yến<fcel>21/11/1995<fcel>Chuyên viên<fcel>11.750.000<nl><fcel>4<fcel>Phạm Quốc Bảo<fcel>30/01/1999<fcel>Nhân viên<fcel>9.800.000<nl>"
+ }
+}

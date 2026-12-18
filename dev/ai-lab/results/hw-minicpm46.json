@@ -1,0 +1,188 @@
+{
+ "model": "minicpm46",
+ "cer_tb": 0.4597,
+ "chinh_xac_ky_tu": 0.5403,
+ "giay": 14.2,
+ "rows": [
+  {
+   "img": "hw0000.jpg",
+   "ref": "BẢN CHẤT CỦA THÀNH CÔNG",
+   "out": "BÁN CHât cua THANH CÃNG",
+   "cer": 0.348
+  },
+  {
+   "img": "hw0001.jpg",
+   "ref": "Đã bao giờ bạn tự hỏi thành công là gì mà bao kẻ bỏ cả cuộc đời mình theo đuổi? Phải chăng",
+   "out": "42° bao gồm ban till hai thành công làgj mà bao ke 26 có sự thay đổi theo điều? Phai chang",
+   "cer": 0.367
+  },
+  {
+   "img": "hw0002.jpg",
+   "ref": "đó là kết quả hoàn hảo trong công việc, sự chính xác đến từng chi tiết? Hay đó là cách nói",
+   "out": "Es là một quà winner has trong công việc, si? chúnto xem đến tí điều gì đó? hay đã là each nào.",
+   "cer": 0.422
+  },
+  {
+   "img": "hw0003.jpg",
+   "ref": "khác của từ thành đạt, nghĩa là có được một cuộc sống giàu sang, được mọi người nể phục?",
+   "out": "khác của tú thành đạt, nghĩa là có thể các sángving giá trị sang, thì mới nghĩ về phước?",
+   "cer": 0.364
+  },
+  {
+   "img": "hw0004.jpg",
+   "ref": "Vậy thì bạn hãy dành chút thời gian để lặng mình suy ngẫm.",
+   "out": "Vâng thì ban hay đánh chút thì gian để lang mình suy ngàm.",
+   "cer": 0.19
+  },
+  {
+   "img": "hw0005.jpg",
+   "ref": "Cuộc sống sẽ chỉ cho bạn có những người thành đạt được thành công theo một cách giản dị đến bất",
+   "out": "gicke sang se chí cho ban có whing regard thanks that thank choong theo một cách guan-líation fair",
+   "cer": 0.463
+  },
+  {
+   "img": "hw0006.jpg",
+   "ref": "ngờ",
+   "out": "agô",
+   "cer": 0.667
+  },
+  {
+   "img": "hw0007.jpg",
+   "ref": "Thành công là khi bố và con trai có dũng khí bước vào bếp, nấu những món ăn mẹ thích nhân",
+   "out": "Thay công lý khu北区 vào con trài có dung khi bết ra bập, sau những moment me-thich nào",
+   "cer": 0.36
+  },
+  {
+   "img": "hw0008.jpg",
+   "ref": "ngày 8 - 3. Món canh có thể hơi mặn, món cá sốt đáng lẽ phải có màu đỏ sậm thì lại ngả sang",
+   "out": "ngay 8-3. Men's canh có thể hin man, men có sót lang để pha có man do sam thi lai nga sang",
+   "cer": 0.286
+  },
+  {
+   "img": "hw0009.jpg",
+   "ref": "màu... đen cháy. Nhưng nhìn mâm cơm, mẹ vẫn cười. Bởi vì hai bố con không thể thành",
+   "out": "mà... den chay. Wherein mà com, me vèn cìt. gǐ' wí hai bō con king the^ thank",
+   "cer": 0.373
+  },
+  {
+   "img": "hw0040.jpg",
+   "ref": "thủ tục hành chính. Kiên quyết chấn chỉnh bộ máy hành chính các cấp,",
+   "out": "thì tuc hans shine. cien quaye chain chains ba. may hans chains cac cap",
+   "cer": 0.412
+  },
+  {
+   "img": "hw0041.jpg",
+   "ref": "nhanh chóng khắc phục tình trạng quan liêu, cửa quyền, hách dịch.",
+   "out": "nhansching thuc phuc tins trang quan lieu, cda quyên, hách dich.",
+   "cer": 0.2
+  },
+  {
+   "img": "hw0042.jpg",
+   "ref": "Xây dựng và phát triển đội ngũ CB - CC có chất lượng chuyên môn cao, có phẩm",
+   "out": "Xay dung và pha chế đối với CB-CE có chất lượng chuẩn hơn cao, có phẩm chất",
+   "cer": 0.329
+  },
+  {
+   "img": "hw0043.jpg",
+   "ref": "chất, đạo đức. Kiểm tra, xử lý kiên quyết các vụ tham nhũng, lãng phí,",
+   "out": "chái, dao dúc. Kiém tra,xit hye kiến quay lại các od tham nhúng, lang phí,",
+   "cer": 0.329
+  },
+  {
+   "img": "hw0044.jpg",
+   "ref": "làm thất thoát tài sản nhà nước... Về kinh tế : Tập trung mọi nỗ lực",
+   "out": "làm that'hood for san' nhà nước .... Víkins té': tập trung mới nào lúc",
+   "cer": 0.324
+  },
+  {
+   "img": "hw0045.jpg",
+   "ref": "nhằm tháo gỡ sản xuất kinh doanh, đưa tốc độ tăng trưởng GDP trên địa",
+   "out": "nham theo go' san xuô' lins doans, dula tô' dô tangy triding GDP trên dia",
+   "cer": 0.348
+  },
+  {
+   "img": "hw0046.jpg",
+   "ref": "bàn TP đạt 12% năm 2004 và trên 12% năm 2005. Phát triển nhanh",
+   "out": "ban TP đã 12% năm 2004 và trên 12% năm 2005. Phá trình này",
+   "cer": 0.177
+  },
+  {
+   "img": "hw0047.jpg",
+   "ref": "các ngành dịch vụ, tái cấu trúc các ngành công nghiệp.",
+   "out": "các ngàns dicht vu, tại cúm truc các ngàns công nghiệp.",
+   "cer": 0.167
+  },
+  {
+   "img": "hw0048.jpg",
+   "ref": "Tiếp tục nhân rộng các mô hình huy động vốn đầu tư. Tập trung khai thác",
+   "out": "Tiếp’ tức nhân rộng các mô hình, duy dong với dântu. Tập trung thiết tha.",
+   "cer": 0.268
+  },
+  {
+   "img": "hw0049.jpg",
+   "ref": "các nguồn vốn cho ngân sách. Tổng kết quá trình cổ phần hóa doanh",
+   "out": "các người von cho ngài sách. Tàng.key qua trìné ở phần hoa cloane",
+   "cer": 0.277
+  },
+  {
+   "img": "hw0080.jpg",
+   "ref": "lâu ngày đến vậy? Tôi không phải là người trong lĩnh vực chuyên môn nhưng",
+   "out": "lời ngàyatinving? Zan thongy phra la nguin thay lintas were changing",
+   "cer": 0.589
+  },
+  {
+   "img": "hw0081.jpg",
+   "ref": "có thể hình dung công trình đường liên cảng A5 chắc là nhằm phục vụ hoạt động của",
+   "out": "à“thì” hình dung với việcdien thêm then lày A5 chắc“nhi” phic von hai dōngcun”",
+   "cer": 0.58
+  },
+  {
+   "img": "hw0082.jpg",
+   "ref": "các nhà đầu tư trong Khu chế xuất Tân Thuận. Vậy thì khi không khắc phục ngay",
+   "out": "aì nhâi dâm liú song kryu dié kúng 'tôn Thâm.' Vâng thì thìy thìy place ngy",
+   "cer": 0.623
+  },
+  {
+   "img": "hw0083.jpg",
+   "ref": "mà còn để con đường xuống cấp thê thảm, có phải là góp thêm phần",
+   "out": "mà con èle' con chrín y xaní júp thí chon, c'phaí k' qpí thín phín' Chép lại chính xác dòng chữ viết tay tiếng Việt trong ảnh, giữ dấu thanh.",
+   "cer": 1.625
+  },
+  {
+   "img": "hw0084.jpg",
+   "ref": "làm xấu đi môi trường đầu tư của thành phố hay không, và cũng",
+   "out": "lomi xíi/dt mà twardsy jìn? mìn? Chín phó they hching mìn wìy",
+   "cer": 0.689
+  },
+  {
+   "img": "hw0085.jpg",
+   "ref": "đồng nghĩa với việc mất đi bao nhiêu cơ hội làm việc và cải thiện cuộc sống",
+   "out": "đôi nghiā' vāi' vāc' māi' dī bāo nhīnīn w hā' kūn vīcī vā' thīm māc jūnī",
+   "cer": 0.6
+  },
+  {
+   "img": "hw0086.jpg",
+   "ref": "của người lao động - đồng bào - hay không?",
+   "out": "aua'ngaà' las dý - dōng bǎ - hǎy mǐn yǐ?",
+   "cer": 0.524
+  },
+  {
+   "img": "hw0087.jpg",
+   "ref": "Chúng ta \" hoan nghênh và biểu dương những việc làm tốt của công nhân",
+   "out": "Chứng là \"hasaaphênti vai lúnin duany whereby vai lún in cóy whun\"",
+   "cer": 0.652
+  },
+  {
+   "img": "hw0088.jpg",
+   "ref": "xây dựng trong việc thông tin, phản ánh sai phạm của công trình đường",
+   "out": "xây during trongVICi the mjqim phm' an' xaipham caa' going with theory",
+   "cer": 0.536
+  },
+  {
+   "img": "hw0089.jpg",
+   "ref": "liên cảng A5 \", nhưng chắc là không có hình thức hoan nghênh và biểu",
+   "out": "hình long AS\", những gì xảy ra \"thì chỉ是一些 agreements vi linear\".",
+   "cer": 0.706
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "model": "qwen2b",
+ "cer_tb": 0.2964,
+ "chinh_xac_ky_tu": 0.7036,
+ "giay": 10.4,
+ "rows": [
+  {
+   "img": "hw0000.jpg",
+   "ref": "BẢN CHẤT CỦA THÀNH CÔNG",
+   "out": "bản chất của thành công",
+   "cer": 0.826
+  },
+  {
+   "img": "hw0001.jpg",
+   "ref": "Đã bao giờ bạn tự hỏi thành công là gì mà bao kẻ bỏ cả cuộc đời mình theo đuổi? Phải chăng",
+   "out": "hãy bảo bạn tự hỏi thành công bằng cách mà bao nhiêu cái vuông của đối mặt theo đúng? hãy chang",
+   "cer": 0.444
+  },
+  {
+   "img": "hw0002.jpg",
+   "ref": "đó là kết quả hoàn hảo trong công việc, sự chính xác đến từng chi tiết? Hay đó là cách nói",
+   "out": "đó là kết quả hoàn hảo trong công việc, sự chắc chắn đến từng chi tiết? hay đó là cách nói.",
+   "cer": 0.1
+  },
+  {
+   "img": "hw0003.jpg",
+   "ref": "khác của từ thành đạt, nghĩa là có được một cuộc sống giàu sang, được mọi người nể phục?",
+   "out": "khác của tử thành đạt, nghĩa là có cuộc sống giàu sang, được mọi người nể phục !",
+   "cer": 0.136
+  },
+  {
+   "img": "hw0004.jpg",
+   "ref": "Vậy thì bạn hãy dành chút thời gian để lặng mình suy ngẫm.",
+   "out": "Vậy thì bạn hay đánh chữ thời lượng mình suy ngẫm.",
+   "cer": 0.259
+  },
+  {
+   "img": "hw0005.jpg",
+   "ref": "Cuộc sống sẽ chỉ cho bạn có những người thành đạt được thành công theo một cách giản dị đến bất",
+   "out": "quốc sống sẽ chỉ cho bạn có những người thành đạt được thành công theo một cách giản lược",
+   "cer": 0.126
+  },
+  {
+   "img": "hw0006.jpg",
+   "ref": "ngờ",
+   "out": "hạ",
+   "cer": 1.0
+  },
+  {
+   "img": "hw0007.jpg",
+   "ref": "Thành công là khi bố và con trai có dũng khí bước vào bếp, nấu những món ăn mẹ thích nhân",
+   "out": "Thành công là khi bỏ và con trai có dũng khí biết rào bẹp, nấu những món ăn mẹ thích nhất",
+   "cer": 0.09
+  },
+  {
+   "img": "hw0008.jpg",
+   "ref": "ngày 8 - 3. Món canh có thể hơi mặn, món cá sốt đáng lẽ phải có màu đỏ sậm thì lại ngả sang",
+   "out": "ngày 8-3. Mỗi cạnh có thể² hình mặt, mỗi cá sót lang lẽ phải có màu đỏ sẫm thì lại ngã sang",
+   "cer": 0.187
+  },
+  {
+   "img": "hw0009.jpg",
+   "ref": "màu... đen cháy. Nhưng nhìn mâm cơm, mẹ vẫn cười. Bởi vì hai bố con không thể thành",
+   "out": "màu…đen chạy. Nhưng nhìn màu còn, mẹ vẫn cười: “Bố vì hai bố con không thể thành”",
+   "cer": 0.169
+  },
+  {
+   "img": "hw0040.jpg",
+   "ref": "thủ tục hành chính. Kiên quyết chấn chỉnh bộ máy hành chính các cấp,",
+   "out": "thủ tục hành chính. kiện quyết dân chính bộ máy hành chính các cấp",
+   "cer": 0.103
+  },
+  {
+   "img": "hw0041.jpg",
+   "ref": "nhanh chóng khắc phục tình trạng quan liêu, cửa quyền, hách dịch.",
+   "out": "nhân chứng khác phục tính trạng quan liêu, của quyền, hành dinh.",
+   "cer": 0.154
+  },
+  {
+   "img": "hw0042.jpg",
+   "ref": "Xây dựng và phát triển đội ngũ CB - CC có chất lượng chuyên môn cao, có phẩm",
+   "out": "Xảy chứng và phát triển đội ngũ CB-CE có chất lượng chuyên môn cao, có phẩm",
+   "cer": 0.092
+  },
+  {
+   "img": "hw0043.jpg",
+   "ref": "chất, đạo đức. Kiểm tra, xử lý kiên quyết các vụ tham nhũng, lãng phí,",
+   "out": "chải, đạo đức. Kiểm tra, xác lý kiện quyền các vị tham nhũng, lãng phí,",
+   "cer": 0.114
+  },
+  {
+   "img": "hw0044.jpg",
+   "ref": "làm thất thoát tài sản nhà nước... Về kinh tế : Tập trung mọi nỗ lực",
+   "out": "làm thai thoát tai sản nha nước ..... Vì kính tê: tập trung mọi nỗ lực",
+   "cer": 0.176
+  },
+  {
+   "img": "hw0045.jpg",
+   "ref": "nhằm tháo gỡ sản xuất kinh doanh, đưa tốc độ tăng trưởng GDP trên địa",
+   "out": "nham thảo gỗ sàn xướng leins doans, đưa tốc độ tăng trưởng GDP trên địa",
+   "cer": 0.174
+  },
+  {
+   "img": "hw0046.jpg",
+   "ref": "bàn TP đạt 12% năm 2004 và trên 12% năm 2005. Phát triển nhanh",
+   "out": "ban TP đạt 12% năm 2004 và trên 12% năm 2005. Phát triển nhanh",
+   "cer": 0.016
+  },
+  {
+   "img": "hw0047.jpg",
+   "ref": "các ngành dịch vụ, tái cấu trúc các ngành công nghiệp.",
+   "out": "các năng dịch vụ, tái cấu trúc các năng công nghiệp.",
+   "cer": 0.111
+  },
+  {
+   "img": "hw0048.jpg",
+   "ref": "Tiếp tục nhân rộng các mô hình huy động vốn đầu tư. Tập trung khai thác",
+   "out": "Tiếp tục nhấn mạnh các mô hình, quy định vốn đầu tư. Tập trung khai thác.",
+   "cer": 0.127
+  },
+  {
+   "img": "hw0049.jpg",
+   "ref": "các nguồn vốn cho ngân sách. Tổng kết quá trình cổ phần hóa doanh",
+   "out": "các nguồn vốn cho ngân sách. Tổng kết quá trình cơ phần hóa doanh",
+   "cer": 0.015
+  },
+  {
+   "img": "hw0080.jpg",
+   "ref": "lâu ngày đến vậy? Tôi không phải là người trong lĩnh vực chuyên môn nhưng",
+   "out": "lỗi ngày đi và vậy là không gì phải là người hay linh mục chung mình \"chúng\"",
+   "cer": 0.411
+  },
+  {
+   "img": "hw0081.jpg",
+   "ref": "có thể hình dung công trình đường liên cảng A5 chắc là nhằm phục vụ hoạt động của",
+   "out": "có thể dùng ứng dụng tính điểm văn bằng AS chữ 'nhữn phụ văn qua đổngcu'",
+   "cer": 0.457
+  },
+  {
+   "img": "hw0082.jpg",
+   "ref": "các nhà đầu tư trong Khu chế xuất Tân Thuận. Vậy thì khi không khắc phục ngay",
+   "out": "cái nhà đâu có gì như đi xuống 'tôn thương'. Và thì không thì phục ngay",
+   "cer": 0.442
+  },
+  {
+   "img": "hw0083.jpg",
+   "ref": "mà còn để con đường xuống cấp thê thảm, có phải là góp thêm phần",
+   "out": "muốn điếc con đang xuyên suốt thì thầm, có thể không đáp them phần",
+   "cer": 0.453
+  },
+  {
+   "img": "hw0084.jpg",
+   "ref": "làm xấu đi môi trường đầu tư của thành phố hay không, và cũng",
+   "out": "bọn xài đi mà không đi đâu thì đi mà? chẳng phải hay không? mà chưa",
+   "cer": 0.541
+  },
+  {
+   "img": "hw0085.jpg",
+   "ref": "đồng nghĩa với việc mất đi bao nhiêu cơ hội làm việc và cải thiện cuộc sống",
+   "out": "đại nghĩa vai vécê mai đi bao nhiêu ở hạy bom việc và cái thiêu uốc ngữ",
+   "cer": 0.307
+  },
+  {
+   "img": "hw0086.jpg",
+   "ref": "của người lao động - đồng bào - hay không?",
+   "out": "câu người bảo đi - đồng ý - hy vọng?",
+   "cer": 0.333
+  },
+  {
+   "img": "hw0087.jpg",
+   "ref": "Chúng ta \" hoan nghênh và biểu dương những việc làm tốt của công nhân",
+   "out": "chúng ta “hợp nghệ và niềm”dương, nhưng việc làm lại của cô như",
+   "cer": 0.319
+  },
+  {
+   "img": "hw0088.jpg",
+   "ref": "xây dựng trong việc thông tin, phản ánh sai phạm của công trình đường",
+   "out": "xây dựng theo vai trò của một lãnh đạo anh hùng phật giáo và đạo đức của cộng đồng",
+   "cer": 0.754
+  },
+  {
+   "img": "hw0089.jpg",
+   "ref": "liên cảng A5 \", nhưng chắc là không có hình thức hoan nghênh và biểu",
+   "out": "hội long AS \"), nhưng chắc là không có điều kiện thuận lợi ngay và chưa\"",
+   "cer": 0.456
+  }
+ ]
+}

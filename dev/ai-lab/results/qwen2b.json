@@ -1,0 +1,47 @@
+{
+ "model": "qwen2b",
+ "cong-van": {
+  "cer": 0.01,
+  "sec": 2.34,
+  "tps": 182.0,
+  "out": "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\n\nHà Nội, ngày 15 tháng 11 năm 2026\n\nCỘNG VẰN\n\nV/v triển khai kế hoạch chuyển đổi số năm 2027\n\nKính gửi: Các phòng, ban chuyên môn thuộc Ủy ban nhân dân quận.\n\nThực hiện Quyết định số 1234/QĐ-UBND ngày 02/10/2026 về việc phê duyệt kế hoạch chuyển đổi số, Ủy ban nhân dân quận đề nghị các đơn vị khẩn trương rà soát hồ sơ, số hóa tài liệu lưu trữ và báo cáo kết quả trước ngày 20/12/2026.\n\nĐề nghị Thủ trưởng các đơn vị nghiêm túc thực hiện./"
+ },
+ "cong-van-chup": {
+  "cer": 0.008,
+  "sec": 1.43,
+  "tps": 188.5,
+  "out": "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\n\nHà Nội, ngày 15 tháng 11 năm 2026\n\nCỘNG VÂN\n\nV/v triển khai kế hoạch chuyển đổi số năm 2027\n\nKính gửi: Các phòng, ban chuyên môn thuộc Ủy ban nhân dân quân.\n\nThực hiện Quyết định số 1234/QĐ-UBND ngày 02/10/2026 về việc phê duyệt kế hoạch chuyển đổi số, Ủy ban nhân dân quân đề nghị các đơn vị khẩn trương rà soát hồ sơ, số hoá tài liệu lưu trữ và báo cáo kết quả trước ngày 20/12/2026.\n\nĐề nghị Thủ trưởng các đơn vị nghiêm túc thực hiện./."
+ },
+ "bang": {
+  "cells_found": 25,
+  "cells": 25,
+  "sec": 1.17,
+  "out": "| STT | Họ và tên | Ngày sinh | Chức vụ | Lương (đồng) |\n| --- | --- | --- | --- | --- |\n| 1 | Nguyễn Thị Hồng Nhung | 12/03/1990 | Trưởng phòng | 18.500.000 |\n| 2 | Trần Văn Đức | 05/07/1987 | Phó phòng | 15.200.000 |\n| 3 | Lê Hoàng Yến | 21/11/1995 | Chuyên viên | 11.750.000 |\n| 4 | Phạm Quốc Bảo | 30/01/1999 | Nhân viên | 9.800.000 |"
+ },
+ "hoa_don": {
+  "dung": 5,
+  "tong": 5,
+  "sec": 0.9,
+  "out": "{\n  \"so\": \"0004521\",\n  \"ngay\": \"28/11/2026\",\n  \"mst_ban\": \"0109876543\",\n  \"tong\": \"3294000\",\n  \"thue\": \"244000\"\n}"
+ },
+ "tom_tat": {
+  "sec": 0.55,
+  "tps": 184.6,
+  "out": "1. **Việc phải làm**: Các phòng, ban chuyên môn thuộc Ủy ban nhân dân quận cần rà soát hồ sơ và số hóa tài liệu lưu trữ.\n2. **Hạn chót**: Hoàn thành công việc báo cáo kết quả trước ngày **20/12/2026**.\n3. **Yêu cầu**: Đề nghị Thủ trưởng các đơn vị nghiêm túc thực hiện nhiệm vụ đã giao."
+ },
+ "soan": {
+  "sec": 1.59,
+  "tps": 185.2,
+  "out": "**CÔNG VĂN**\n\n**Số: 01/CT-TT-2026**\n\n**Kính gửi:** Ban Lãnh đạo Phòng Tài chính, Kế toán;\n**Kính gửi:** Các phòng ban, bộ phận thuộc Phòng Tài chính, Kế toán;\n\n**Nội dung:**\n\nPhòng Tài chính đề nghị các phòng ban, bộ phận thuộc Phòng Tài chính, Kế toán nộp dự toán ngân sách năm 2027 trước ngày **10/12/2026**.\n\nCác đơn vị cần thực hiện các nội dung sau:\n1. Nộp bản giấy dự toán ngân sách và file Excel (dạng Word hoặc Excel) qua email.\n2. Gửi email đến địa chỉ: **lanh@phongtaiphinh.gov.vn** (hoặc địa chỉ email chính thức của phòng).\n3. Liên hệ trực tiếp với chị Lan, số điện thoại: **0912 345 678** để nhận hướng dẫn chi tiết về định dạng file và quy trình nộp.\n\nTrân trọng mong nhận được sự hợp tác và hỗ trợ của các phòng ban, bộ phận.\n\n**Trân trọng kính gửi:**\n**Ban Lãnh đạo Phòng Tài chính, Kế toán**\n\n**Phòng Tài chính, Kế toán**\n\n**Ngày: 25/10/2026**"
+ },
+ "sua_loi": {
+  "sec": 0.24,
+  "tps": 179.8,
+  "out": "Kính gửi các phòng ban. Hiện nay tình hình triển khai còn chậm trễ, đề nghị các đơn vị khẩn trương hoàn thành và báo cáo sớm nhất."
+ },
+ "dich": {
+  "sec": 0.24,
+  "tps": 182.9,
+  "out": "It is requested that the Heads of the respective units carry out the measures stipulated and report the results prior to December 20, 2026."
+ }
+}
