@@ -105,3 +105,61 @@ Gỡ chương trình và các mục menu; dữ liệu của bạn (`~/.local/sha
 ## Dòng lệnh
 
 `workbee --help` liệt kê mọi lệnh, ví dụ `workbee convert --to webp ảnh.png`, `workbee doctor` để kiểm tra cài đặt.
+
+## Phát triển và dựng lại từ đầu
+
+Toàn bộ mã nguồn, công cụ dev và video giới thiệu đều nằm trong repo này, không máy nào giữ bản riêng. Dựng lại trên một máy Linux mới (Ubuntu 22.04/24.04):
+
+### 1. Chuẩn bị máy
+
+```bash
+git clone https://github.com/chinhanxt/workbee.git ~/workbee && cd ~/workbee
+curl --proto '=https' -sSf https://sh.rustup.rs | sh -s -- -y      # Rust stable (CI dùng stable)
+# Node 22 (CI dùng 22; 24 cũng chạy) — cài qua nvm hoặc gói của distro
+bash scripts/ci/setup-build-deps.sh   # apt: webkit2gtk-4.1, appindicator, rsvg, xdo...; tải PDFium đã ghim vào third_party/pdfium
+```
+
+Biến môi trường khi dựng/chạy bản dev:
+
+```bash
+export PATH=$HOME/.local/bin:$HOME/.cargo/bin:$PATH
+export WORKBEE_PDFIUM_DIR=$HOME/workbee/third_party/pdfium/lib   # PDFium cho bản dev (bản phát hành đóng gói sẵn)
+export CARGO_PROFILE_DEV_DEBUG=0                                  # bỏ debuginfo: target/ ~23 GB → nhỏ hơn nhiều
+```
+
+### 2. Dựng và kiểm
+
+`dev/build-169.sh` chạy đủ bộ: UI (`npm ci`, `npm run build`, `vitest`), `cargo clippy -D warnings`, `cargo test --workspace`, rồi dựng GUI + CLI.
+
+```bash
+cd crates/workbee-gui/ui && npm ci && npm run build && cd ../../..
+touch crates/workbee-gui/build.rs
+cargo build -p workbee-gui -p workbee-cli --features workbee-gui/custom-protocol
+./target/debug/workbee-gui      # app;   ./target/debug/workbee --help  (dòng lệnh)
+```
+
+Lưu ý: `cargo test`/`clippy` ghi đè `target/debug/workbee-gui` bằng bản **không** có `custom-protocol` → app báo "Could not connect to localhost". Luôn dựng lại với `--features workbee-gui/custom-protocol` trước khi mở app.
+
+### 3. Phát hành
+
+- Phiên bản ghi ở 2 chỗ và phải khớp: `version` trong `[workspace.package]` của `Cargo.toml` và `crates/workbee-gui/tauri.conf.json` (`scripts/ci/check_version.py` kiểm).
+- `git tag vX.Y.Z && git push origin vX.Y.Z` → `release.yml` chạy lại test, dựng `WorkbeeSetup.exe`, 2 bản `.dmg` (arm64, x64), `workbee-x86_64-linux.tar.gz`, `install.sh` kèm `.sha256`, kiểm thử app thật trên Windows/macOS rồi đăng Release.
+- Chỉ muốn dựng + kiểm 3 nền tảng mà không đăng: `gh workflow run release.yml --ref main`.
+- `ci.yml` chạy mỗi lần push lên `main`; commit chỉ đổi tài liệu/media thêm `[skip ci]`.
+- Workflow chạy tay khác: `ai-smoke` (thử gói AI thật: `photo`, `lite`, `listen`), `smoke-windows`, `whisper` (dựng whisper.cpp Vulkan/Metal, đính vào release `whisper-<tag>-workbee.<rev>`), `ffmpeg` (ffmpeg rút gọn).
+
+### 4. AI chạy trên máy
+
+- App **không** đóng gói model; người dùng bấm "Tải gói AI" trong Cài đặt, app tải từ các URL + SHA-256 ghim trong `crates/workbee-ai/src/catalog.rs` và lưu vào `~/.local/share/workbee/ai` (Linux):
+  llama.cpp `b12893` (Vulkan/Metal), whisper.cpp từ release `whisper-1.9.6-workbee.1` của repo này, Qwen3.5-4B / 2B (Gói trợ lý), PhoWhisper medium (Gói nghe), MODNet + YuNet (ảnh thẻ).
+- Đổi model/bộ máy: sửa URL + SHA-256 trong `catalog.rs`, chạy `ai-smoke`. Lý do chọn từng model và số đo: [`docs/AI.md`](docs/AI.md).
+- Phòng thử model: `dev/ai-lab/`. Các script giả định nằm ở `~/ai-lab` → `cp -r dev/ai-lab ~/ai-lab && cd ~/ai-lab && mkdir -p bin models && bash fetch.sh && bash fetch2.sh` (tải ~19 GB model ứng viên), rồi `eval.py`, `asr_real.py`, `cv_eval.py`, `cmd_eval.py`…; `mk_demo.py`, `mk_cv.py` tạo bộ tài liệu demo.
+
+### 5. Chụp giao diện để QA / làm video
+
+`dev/qa/hd.sh` (chụp 2×, 2560×1640) và `dev/qa/qa.sh` chạy app thật trên Xvfb; cần `xvfb xdotool xclip ffmpeg dbus`.
+Dùng: `. dev/qa/hd.sh; start; go "tên công cụ"; snap ten-anh` → ảnh ở `~/qa/hd/`. Script đặt app ở `~/workbee`. Kiểm Xvfb bằng `pgrep -a -x Xvfb | grep " :78"` (`pgrep -f` tự khớp chính lệnh).
+
+### 6. Video giới thiệu
+
+Mã nguồn dựng (HyperFrames), kịch bản, lồng tiếng và MP4 ở [`promo/video-gioi-thieu/`](promo/video-gioi-thieu/) — cách dựng lại xem README trong đó.
