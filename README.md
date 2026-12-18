@@ -158,7 +158,7 @@ Lưu ý: `cargo test`/`clippy` ghi đè `target/debug/workbee-gui` bằng bản 
 ### 5. Chụp giao diện để QA / làm video
 
 `dev/qa/hd.sh` (chụp 2×, 2560×1640) và `dev/qa/qa.sh` chạy app thật trên Xvfb; cần `xvfb xdotool xclip ffmpeg dbus`.
-Dùng: `. dev/qa/hd.sh; start; go "tên công cụ"; snap ten-anh` → ảnh ở `~/qa/hd/`. Script đặt app ở `~/workbee`. Kiểm Xvfb bằng `pgrep -a -x Xvfb | grep " :78"` (`pgrep -f` tự khớp chính lệnh).
+Dùng: `mkdir -p ~/qa/hd; . dev/qa/hd.sh; start; go "tên công cụ"; snap ten-anh` → ảnh ở `~/qa/hd/`. Script đặt app ở `~/workbee`. Kiểm Xvfb bằng `pgrep -a -x Xvfb | grep " :78"` (`pgrep -f` tự khớp chính lệnh).
 
 ### 6. Video giới thiệu
 
